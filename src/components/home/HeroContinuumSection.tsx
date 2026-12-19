@@ -100,7 +100,7 @@ export default function HeroContinuumSection() {
             </Link>
             <Link
               href="/portfolio"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-3 rounded-[10px] bg-white/[0.04] hover:bg-white/[0.1] border border-white/35 text-white text-[14.5px] font-medium backdrop-blur-sm transition-all"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-3 rounded-[10px] bg-white/[0.04] hover:bg-white/[0.1] border border-white/35 text-white text-[14.5px] font-medium transition-all"
             >
               <span>View Case Studies</span>
             </Link>
@@ -125,7 +125,7 @@ export default function HeroContinuumSection() {
           </div>
 
           {/* Divanex Production Architecture Blueprint Card */}
-          <div className="anim-fade-up-d2 relative max-w-[1160px] mx-auto rounded-2xl border border-white/12 bg-gradient-to-b from-[#0E1A3B]/90 to-[#070E24]/95 p-4 sm:p-6 shadow-[0_24px_80px_rgba(0,0,0,0.55)] backdrop-blur-md">
+          <div className="anim-fade-up-d2 relative max-w-[1160px] mx-auto rounded-2xl border border-white/12 bg-gradient-to-b from-[#0E1A3B]/90 to-[#070E24]/95 p-4 sm:p-6 shadow-[0_24px_80px_rgba(0,0,0,0.55)]">
             <div className="flex items-center justify-between border-b border-white/10 pb-3.5 mb-5">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#EF4444]/80" />

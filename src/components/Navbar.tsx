@@ -307,7 +307,7 @@ export default function Navbar({ onOpenConsultation: _onOpenConsultation }: Navb
 
       {/* Main Frosted Glass Navigation Bar */}
       <div
-        className={`transition-all duration-200 bg-white/92 backdrop-blur-xl ${
+        className={`transition-all duration-200 bg-white/95 ${
           scrolled
             ? "border-b border-[#E5E7EB] shadow-[0_8px_30px_rgba(15,23,42,0.07)] py-2.5"
             : "border-b border-[#F3F4F6] py-3.5"
@@ -486,7 +486,7 @@ export default function Navbar({ onOpenConsultation: _onOpenConsultation }: Navb
         <div
           onMouseEnter={() => handleMouseEnter("services")}
           onMouseLeave={handleMouseLeave}
-          className="anim-pop-in hidden lg:block absolute left-0 right-0 top-full bg-white/98 backdrop-blur-xl border-b border-[#E5E7EB] shadow-[0_24px_64px_rgba(15,23,42,0.12)]"
+          className="anim-pop-in hidden lg:block absolute left-0 right-0 top-full bg-white/98 border-b border-[#E5E7EB] shadow-[0_24px_64px_rgba(15,23,42,0.12)]"
         >
           <div className="max-w-[1440px] mx-auto px-8 py-7">
             <div className="grid grid-cols-12 gap-5">
@@ -599,7 +599,7 @@ export default function Navbar({ onOpenConsultation: _onOpenConsultation }: Navb
         <div
           onMouseEnter={() => handleMouseEnter("ai")}
           onMouseLeave={handleMouseLeave}
-          className="anim-pop-in hidden lg:block absolute left-0 right-0 top-full bg-white/98 backdrop-blur-xl border-b border-[#E5E7EB] shadow-[0_24px_60px_rgba(15,23,42,0.12)]"
+          className="anim-pop-in hidden lg:block absolute left-0 right-0 top-full bg-white/98 border-b border-[#E5E7EB] shadow-[0_24px_60px_rgba(15,23,42,0.12)]"
         >
           <div className="max-w-[1320px] mx-auto px-8 py-6 grid grid-cols-12 gap-6">
             <div className="col-span-4 rounded-2xl bg-[#050B1E] text-white p-6 relative overflow-hidden flex flex-col justify-between">
@@ -673,7 +673,7 @@ export default function Navbar({ onOpenConsultation: _onOpenConsultation }: Navb
         <div
           onMouseEnter={() => handleMouseEnter(openDropdown)}
           onMouseLeave={handleMouseLeave}
-          className="anim-pop-in hidden lg:block absolute left-0 right-0 top-full bg-white/98 backdrop-blur-xl border-b border-[#E5E7EB] shadow-[0_24px_60px_rgba(15,23,42,0.12)]"
+          className="anim-pop-in hidden lg:block absolute left-0 right-0 top-full bg-white/98 border-b border-[#E5E7EB] shadow-[0_24px_60px_rgba(15,23,42,0.12)]"
         >
           <div className="max-w-[1320px] mx-auto px-8 py-6">
             <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2563EB] mb-4">

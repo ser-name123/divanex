@@ -363,9 +363,7 @@ h3 *, h4 *, h5 *, h6 *,
 
 /* Glassmorphism & Custom Gradient Utilities */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.97);
   border: 1px solid rgba(223, 226, 230, 0.9);
   box-shadow: 0 4px 20px -2px rgba(10, 17, 48, 0.05);
 }
@@ -413,35 +411,34 @@ h3 *, h4 *, h5 *, h6 *,
 }
 
 /* Ambient glow */
+/* The radial-gradient already fades to transparent, so it reads as a soft
+   ambient orb on its own. The extra filter: blur(60px) was redundant and one
+   of the most expensive paint operations on mobile — dropped. */
 .glow-orb-blue {
   position: absolute;
   border-radius: 9999px;
-  background: radial-gradient(circle, rgba(0, 8, 56, 0.1) 0%, rgba(0, 8, 56, 0) 70%);
-  filter: blur(60px);
+  background: radial-gradient(circle, rgba(0, 8, 56, 0.1) 0%, rgba(0, 8, 56, 0) 72%);
   pointer-events: none;
 }
 
 .glow-orb-cyan {
   position: absolute;
   border-radius: 9999px;
-  background: radial-gradient(circle, rgba(15, 118, 112, 0.12) 0%, rgba(15, 118, 112, 0) 70%);
-  filter: blur(60px);
+  background: radial-gradient(circle, rgba(15, 118, 112, 0.12) 0%, rgba(15, 118, 112, 0) 72%);
   pointer-events: none;
 }
 
 .glow-orb-orange {
   position: absolute;
   border-radius: 9999px;
-  background: radial-gradient(circle, rgba(92, 149, 86, 0.12) 0%, rgba(92, 149, 86, 0) 70%);
-  filter: blur(60px);
+  background: radial-gradient(circle, rgba(92, 149, 86, 0.12) 0%, rgba(92, 149, 86, 0) 72%);
   pointer-events: none;
 }
 
 .glow-orb-green {
   position: absolute;
   border-radius: 9999px;
-  background: radial-gradient(circle, rgba(92, 149, 86, 0.12) 0%, rgba(92, 149, 86, 0) 70%);
-  filter: blur(60px);
+  background: radial-gradient(circle, rgba(92, 149, 86, 0.12) 0%, rgba(92, 149, 86, 0) 72%);
   pointer-events: none;
 }
 
@@ -502,8 +499,6 @@ h3 *, h4 *, h5 *, h6 *,
 .hologram-card {
   position: relative;
   background: #ffffff;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(223, 226, 230, 0.9);
   box-shadow: 0 4px 20px -2px rgba(10, 17, 48, 0.05);
   transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
@@ -703,8 +698,6 @@ main section .space-y-14 > :not([hidden]) ~ :not([hidden]) {
   letter-spacing: 0.025em;
   color: #0a1130 !important;
   background: #ffffff;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(200, 204, 210, 0.9);
   box-shadow: 0 2px 8px rgba(10, 17, 48, 0.04);
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
