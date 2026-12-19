@@ -16,8 +16,8 @@ const TINTS = [
 export default function WhyChooseUs() {
   const pageContent = usePageContent();
   const pillars =
-    pageContent.whyPillars && pageContent.whyPillars.length > 0
-      ? pageContent.whyPillars
+    pageContent.whyUsPillars && pageContent.whyUsPillars.length > 0
+      ? pageContent.whyUsPillars
       : whyChoosePillars;
 
   return (
