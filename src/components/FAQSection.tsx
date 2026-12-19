@@ -3,12 +3,10 @@
 import { useState } from "react";
 import { usePageContent } from "@/context/SiteContentContext";
 import { useSiteConfig } from "@/context/SiteConfigContext";
-import { HelpCircle, ChevronDown, MessageCircle } from "lucide-react";
+import { ChevronDown, MessageCircle } from "lucide-react";
 import RichText from "@/components/RichText";
 
 export default function FAQSection() {
-  // Admin-managed: the questions, the heading above them, and the WhatsApp
-  // number in the footer card were all literals in this file.
   const content = usePageContent();
   const faqs = content.faqs ?? [];
   const heading = content.faqHeading;
@@ -16,63 +14,66 @@ export default function FAQSection() {
 
   const [openId, setOpenId] = useState<string | null>(faqs[0]?.id ?? null);
 
-  const toggleFAQ = (id: string) => {
-    setOpenId(openId === id ? null : id);
-  };
-
   return (
-    <section id="faqs" className="scroll-mt-24 relative py-8 lg:py-10 bg-slate-50/50 overflow-hidden">
-      <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 relative z-10">
-        {/* Section Header */}
-        <div className="reveal-init text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-xs font-bold text-sky-800 shadow-xs">
-            <HelpCircle className="w-3.5 h-3.5 text-sky-600" />
-            <span>{heading.eyebrow}</span>
+    <div id="faqs" className="relative bg-[#F8FAFF] border-b border-[#E5E7EB] scroll-mt-20">
+      <div className="max-w-[1040px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        {/* Header */}
+        <div className="text-center max-w-[740px] mx-auto mb-12">
+          <div className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#2563EB] mb-2.5">
+            {heading.eyebrow}
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight">
+          <h2
+            className="text-[30px] sm:text-[38px] lg:text-[42px] leading-[1.16] text-[#111827] mb-3.5"
+            style={{ color: "#111827" }}
+          >
             {heading.title}{" "}
-            <span className="gradient-text font-semibold">{heading.highlight}</span>
+            {heading.highlight && (
+              <span className="text-[#2563EB]">{heading.highlight}</span>
+            )}
           </h2>
-          <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-normal">
+          <p className="text-[15.5px] text-[#4B5563] leading-relaxed">
             <RichText inline value={heading.description} />
           </p>
         </div>
 
-        {/* Accordion List */}
-        <div className="reveal-init reveal-delay-1 mt-6 sm:mt-8 space-y-4">
+        {/* Clean Accordion List */}
+        <div className="space-y-3">
           {faqs.map((faq) => {
             const isOpen = openId === faq.id;
             return (
               <div
                 key={faq.id}
-                className={`rounded-2xl transition-all duration-200 border ${
+                className={`rounded-2xl border transition-all ${
                   isOpen
-                    ? "border-sky-300 bg-white shadow-md shadow-sky-500/5 ring-1 ring-sky-200"
-                    : "border-slate-200 hover:border-slate-300 bg-white shadow-xs"
+                    ? "border-[#BFDBFE] bg-white shadow-[0_10px_30px_rgba(37,99,235,0.08)]"
+                    : "border-[#E5E7EB] bg-white/85 hover:border-[#D1D5DB]"
                 }`}
               >
                 <button
-                  onClick={() => toggleFAQ(faq.id)}
-                  className="w-full text-left p-6 flex items-center justify-between gap-4 cursor-pointer"
+                  type="button"
+                  onClick={() => setOpenId(isOpen ? null : faq.id)}
+                  aria-expanded={isOpen}
+                  className="w-full flex items-center justify-between gap-4 px-6 py-4.5 text-left cursor-pointer"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-sky-50 text-sky-800 border border-sky-200 font-mono">
-                      {faq.category}
-                    </span>
-                    <span className="text-base sm:text-lg font-bold text-slate-900">
+                    {faq.category && (
+                      <span className="hidden sm:inline-block px-2.5 py-0.5 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[10.5px] font-semibold uppercase tracking-wider text-[#2563EB] shrink-0">
+                        {faq.category}
+                      </span>
+                    )}
+                    <span className="text-[15.5px] font-medium text-[#111827]">
                       {faq.question}
                     </span>
                   </div>
                   <ChevronDown
-                    className={`w-5 h-5 text-sky-600 transition-transform duration-300 flex-shrink-0 ${
-                      isOpen ? "rotate-180" : ""
+                    className={`w-5 h-5 shrink-0 transition-transform duration-200 ${
+                      isOpen ? "rotate-180 text-[#2563EB]" : "text-[#6B7280]"
                     }`}
                   />
                 </button>
-
                 {isOpen && (
-                  <div className="px-6 pb-6 pt-1 text-sm text-slate-600 leading-relaxed border-t border-slate-100 font-normal">
-                    <RichText value={faq.answer} className="space-y-2" />
+                  <div className="px-6 pb-5 text-[14.5px] text-[#4B5563] leading-relaxed border-t border-[#F3F4F6] pt-3.5">
+                    <RichText value={faq.answer} />
                   </div>
                 )}
               </div>
@@ -80,27 +81,27 @@ export default function FAQSection() {
           })}
         </div>
 
-        {/* Direct Ask Question CTA */}
-        <div className="mt-12 rounded-2xl border border-emerald-200 p-6 flex flex-col sm:flex-row items-center justify-between gap-4 bg-emerald-50/50 shadow-xs">
-          <div className="flex items-center gap-3 text-center sm:text-left">
-            <div className="w-10 h-10 rounded-xl bg-emerald-100 border border-emerald-300 flex items-center justify-center text-emerald-700 shadow-2xs">
-              <MessageCircle className="w-5 h-5" />
+        {/* Direct WhatsApp Prompt */}
+        <div className="mt-10 rounded-2xl bg-white border border-[#E5E7EB] p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs">
+          <div>
+            <div className="text-[16px] font-medium text-[#111827]">
+              Still have a specific technical or pricing question?
             </div>
-            <div>
-              <div className="text-sm font-bold text-slate-900">Have a specific question not listed here?</div>
-              <div className="text-xs text-slate-600 font-medium">Chat directly with our senior solutions architect.</div>
-            </div>
+            <p className="text-[13.5px] text-[#6B7280] mt-0.5">
+              Message a Divanex solutions architect directly on WhatsApp — typical reply in &lt; 15 mins.
+            </p>
           </div>
           <a
-            href={`https://wa.me/${whatsapp}?text=Hi%20Divanex%20team,%20I%20have%20a%20question%20regarding%20my%20project.`}
+            href={`https://wa.me/${whatsapp}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-md shadow-emerald-600/20 hover:scale-[1.02] active:scale-[0.98] transition-all shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#10B981] hover:bg-[#059669] text-white text-[13.5px] font-semibold shrink-0 transition-colors"
           >
-            Ask on WhatsApp
+            <MessageCircle className="w-4 h-4" />
+            <span>Ask on WhatsApp</span>
           </a>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

@@ -1,0 +1,496 @@
+export type DemoCategory =
+  | "All Solutions"
+  | "Latest"
+  | "Trending"
+  | "AI & Automation"
+  | "Healthcare"
+  | "SaaS & ERP"
+  | "Food & Delivery"
+  | "Fintech"
+  | "Mobility & EV"
+  | "PropTech & Real Estate"
+  | "Commerce & EdTech";
+
+export interface LiveDemoItem {
+  slug: string;
+  title: string;
+  category: Exclude<DemoCategory, "All Solutions" | "Latest" | "Trending">;
+  badge?: "Latest" | "Trending";
+  platform: string;
+  tagline: string;
+  description: string;
+  features: string[];
+  techStack: [string, string];
+  accentFrom: string;
+  accentTo: string;
+  metricValue: string;
+  metricLabel: string;
+  launchTime: string;
+  deliverables: string[];
+  whatsInside: string[];
+  idealFor: string[];
+}
+
+export const DEMO_CATEGORIES: DemoCategory[] = [
+  "All Solutions",
+  "Latest",
+  "Trending",
+  "AI & Automation",
+  "Healthcare",
+  "SaaS & ERP",
+  "Food & Delivery",
+  "Fintech",
+  "Mobility & EV",
+  "PropTech & Real Estate",
+  "Commerce & EdTech",
+];
+
+export const LIVE_DEMOS: LiveDemoItem[] = [
+  {
+    slug: "fynito-food-delivery-suite",
+    title: "Food Delivery & Rider Dispatch OS",
+    category: "Food & Delivery",
+    badge: "Latest",
+    platform: "Web + App",
+    tagline: "Hyperlocal ordering, live kitchen sync & sub-120ms rider GPS telemetry",
+    description:
+      "Complete white-label food delivery ecosystem with customer app, merchant kitchen panel, rider dispatch app, surge pricing, and multi-gateway checkout.",
+    features: ["Live GPS Telemetry", "Auto Rider Batching", "Multi-Gateway Payouts"],
+    techStack: ["React Native", "Next.js"],
+    accentFrom: "#2563EB",
+    accentTo: "#1E3A8A",
+    metricValue: "< 120ms",
+    metricLabel: "Rider GPS Ping Latency",
+    launchTime: "10–14 Days",
+    deliverables: [
+      "iOS & Android Customer + Rider Apps",
+      "Restaurant Merchant & Super-Admin Portals",
+      "Real-Time Socket.io Dispatch Core",
+      "100% Source Code & Cloud Deployment",
+    ],
+    whatsInside: [
+      "Dynamic geofencing & zone-based delivery fee engine",
+      "Live kitchen prep timers & automated rider assignment",
+      "Promo codes, loyalty wallets & instant Stripe/Razorpay splits",
+      "Real-time analytics for orders, AOV & fleet utilization",
+    ],
+    idealFor: ["Regional Food Aggregators", "Cloud Kitchen Chains", "QSR Brands"],
+  },
+  {
+    slug: "divanex-hospital-hmis-suite",
+    title: "Hospital & Healthcare HMIS Suite",
+    category: "Healthcare",
+    badge: "Latest",
+    platform: "Web + App",
+    tagline: "ABDM & HIPAA-ready OPD, IPD, EHR, Lab (LIS) & Pharmacy management",
+    description:
+      "End-to-end hospital and clinic management software unifying patient registration, digital prescriptions, lab reports, DICOM imaging, and insurance billing.",
+    features: ["OPD / IPD / OT", "EHR & Digital Rx", "Lab & Pharmacy Sync"],
+    techStack: ["Next.js", "PostgreSQL RLS"],
+    accentFrom: "#059669",
+    accentTo: "#064E3B",
+    metricValue: "16× Faster",
+    metricLabel: "Clinical Consultation Flow",
+    launchTime: "14–21 Days",
+    deliverables: [
+      "Hospital Admin, Doctor & Nurse Web Portals",
+      "Patient Appointment & Telehealth Mobile App",
+      "HL7 FHIR v4 & Lab/DICOM API Connectors",
+      "HIPAA & ABDM Compliance Architecture",
+    ],
+    whatsInside: [
+      "Unified Electronic Health Records with instant patient timeline",
+      "Automated pharmacy stock reconciliation & expiry alerts",
+      "TPA insurance claims, split billing & GST-compliant invoicing",
+      "Role-based clinical access with encrypted audit trails",
+    ],
+    idealFor: ["Multi-Specialty Hospitals", "Polyclinic Chains", "Diagnostic Labs"],
+  },
+  {
+    slug: "ai-agent-whatsapp-crm",
+    title: "AI Chatbot & WhatsApp CRM Engine",
+    category: "AI & Automation",
+    badge: "Trending",
+    platform: "Web + WhatsApp",
+    tagline: "Autonomous lead qualification, WhatsApp Cloud API & 1-click PDF quotes",
+    description:
+      "AI-powered CRM and sales automation suite that captures omnichannel leads, qualifies prospects on WhatsApp 24/7, and generates branded proposals automatically.",
+    features: ["WhatsApp Cloud API", "AI Lead Scoring", "Auto PDF Quotes"],
+    techStack: ["Python FastAPI", "Next.js"],
+    accentFrom: "#7C3AED",
+    accentTo: "#312E81",
+    metricValue: "3.2×",
+    metricLabel: "Faster Lead Response Rate",
+    launchTime: "7–10 Days",
+    deliverables: [
+      "Custom CRM Web & Field-Sales Mobile App",
+      "WhatsApp Business Cloud API Bot Workflows",
+      "RAG Knowledge Base & Lead Scoring Engine",
+      "Webhook Connectors for Meta & Google Ads",
+    ],
+    whatsInside: [
+      "Instant lead ingestion from website, Meta Ads & WhatsApp",
+      "AI assistant answers FAQs & books calendar meetings automatically",
+      "1-click dynamic PDF quotations, follow-up reminders & deal stages",
+      "Field sales check-in tracking & rep conversion dashboards",
+    ],
+    idealFor: ["B2B Sales Teams", "Real Estate Agencies", "Service Enterprises"],
+  },
+  {
+    slug: "our-pg-coliving-saas",
+    title: "PG, Hostel & Coliving Operations OS",
+    category: "PropTech & Real Estate",
+    badge: "Trending",
+    platform: "Web + App",
+    tagline: "Visual bed occupancy matrix, Razorpay AutoPay & tenant ticketing",
+    description:
+      "Multi-property coliving and hostel SaaS platform featuring room/bed allocation grids, automated monthly rent invoicing, biometric check-ins, and WhatsApp reminders.",
+    features: ["Visual Bed Matrix", "Razorpay AutoPay", "Biometric Check-In"],
+    techStack: ["Flutter", "Node.js"],
+    accentFrom: "#2563EB",
+    accentTo: "#0F172A",
+    metricValue: "Zero Errors",
+    metricLabel: "Monthly Rent & Bed Reconciliation",
+    launchTime: "10–14 Days",
+    deliverables: [
+      "Tenant Mobile App (iOS & Android)",
+      "Property Owner & Multi-Branch Admin SaaS",
+      "Automated AutoPay & WhatsApp Billing Engine",
+      "Maintenance Ticketing & KYC Onboarding",
+    ],
+    whatsInside: [
+      "Real-time floor, room & bed occupancy matrix with zero double-bookings",
+      "Automated rent, electricity meter & late-fee invoice generation",
+      "Digital tenant e-KYC, rental agreements & move-out settlements",
+      "Owner P&L dashboard across multiple cities & properties",
+    ],
+    idealFor: ["Coliving Operators", "Student Housing Chains", "PG Networks"],
+  },
+  {
+    slug: "evtor-ev-charging-network",
+    title: "EV Charging Station Network OS",
+    category: "Mobility & EV",
+    badge: "Trending",
+    platform: "Web + App",
+    tagline: "OCPP 2.0.1 smart station telemetry, slot booking & 2.4s QR charging",
+    description:
+      "Connected EV infrastructure platform supporting live charger availability maps, OCPP 2.0.1 hardware sync, dynamic kWh tariffs, and in-app wallet billing.",
+    features: ["OCPP 2.0.1 Sync", "2.4s QR Start", "Dynamic Tariffs"],
+    techStack: ["React Native", "TimescaleDB"],
+    accentFrom: "#10B981",
+    accentTo: "#065F46",
+    metricValue: "2.4 sec",
+    metricLabel: "QR Scan-to-Charge Session Start",
+    launchTime: "14–18 Days",
+    deliverables: [
+      "EV Driver Mobile App with Live Station Map",
+      "Charge Point Operator (CPO) Web Console",
+      "MQTT / OCPP 2.0.1 Hardware Telemetry Broker",
+      "Wallet, RFID & Dynamic Tariff Engine",
+    ],
+    whatsInside: [
+      "Live charger connector status (Available, Charging, Faulted)",
+      "Instant QR scan start/stop with live kWh & cost HUD",
+      "Remote charger reboot, firmware updates & fault alerts",
+      "Multi-operator revenue splits & GST invoice receipts",
+    ],
+    idealFor: ["EV Charging Networks", "Fleet Operators", "Commercial Real Estate"],
+  },
+  {
+    slug: "enterprise-erp-supply-chain",
+    title: "Modular Enterprise ERP & Inventory",
+    category: "SaaS & ERP",
+    badge: "Latest",
+    platform: "Web + Tablet App",
+    tagline: "Zero per-seat licence fees — inventory, GST/VAT ledger, MRP-II & payroll",
+    description:
+      "Custom modular ERP built for manufacturers and distributors who outgrew spreadsheets: multi-warehouse stock, barcode/RFID scanning, accounting, and HRMS.",
+    features: ["Multi-Warehouse", "GST/VAT Ledger", "MRP-II & Payroll"],
+    techStack: ["Next.js", "PostgreSQL"],
+    accentFrom: "#1D4ED8",
+    accentTo: "#1E1B4B",
+    metricValue: "0 Seat Fees",
+    metricLabel: "Unlimited Users • Full Ownership",
+    launchTime: "14–21 Days",
+    deliverables: [
+      "Modular ERP Web Suite + Warehouse Tablet App",
+      "Barcode / RFID Inventory Scanner Integration",
+      "Double-Entry Accounting & GST/VAT Engine",
+      "Executive BI Cockpit & Data Migration Scripts",
+    ],
+    whatsInside: [
+      "Real-time stock ledger across factories, hubs & retail stores",
+      "BOM, work orders, vendor RFQ portals & automated PO approvals",
+      "Biometric attendance sync, shift rosters & one-click payroll",
+      "Role-based approvals with full audit trail & exportable reports",
+    ],
+    idealFor: ["Manufacturers", "Wholesale Distributors", "Multi-Branch Retail"],
+  },
+  {
+    slug: "fintech-digital-banking-ledger",
+    title: "Fintech Wallet & Double-Entry Ledger",
+    category: "Fintech",
+    badge: "Latest",
+    platform: "Web + API",
+    tagline: "Auditable double-entry ledgers, escrow rails, KYC/AML & multi-gateway switch",
+    description:
+      "High-concurrency financial backend for lending apps, digital wallets, and escrow marketplaces where strict reconciliation and audit trails come first.",
+    features: ["Double-Entry Ledger", "Automated KYC/AML", "Stripe/UPI/Razorpay"],
+    techStack: ["Node.js", "PostgreSQL"],
+    accentFrom: "#0F766E",
+    accentTo: "#111827",
+    metricValue: "99.99%",
+    metricLabel: "Ledger Reconciliation Accuracy",
+    launchTime: "14–21 Days",
+    deliverables: [
+      "Immutable Double-Entry Ledger API",
+      "Customer Wallet App & Compliance Admin Desk",
+      "OCR & Biometric KYC/AML Verification Flow",
+      "PCI-Aware Multi-Gateway Payment Switch",
+    ],
+    whatsInside: [
+      "Atomic idempotent transfers with zero race-condition drift",
+      "Escrow milestone holds, automated payouts & settlement reports",
+      "Configurable lending EMI schedules & automated credit scoring",
+      "Real-time fraud velocity rules & anomaly flagging",
+    ],
+    idealFor: ["Fintech Startups", "NBFCs & Lenders", "Escrow Marketplaces"],
+  },
+  {
+    slug: "multi-vendor-marketplace-suite",
+    title: "Multi-Vendor B2B/B2C Marketplace",
+    category: "Commerce & EdTech",
+    badge: "Latest",
+    platform: "Web + App",
+    tagline: "Millions of SKUs, sub-30ms Algolia search & automated vendor escrow payouts",
+    description:
+      "Scalable multi-seller e-commerce platform with dedicated vendor dashboards, tiered B2B wholesale pricing, split commissions, and real-time carrier tracking.",
+    features: ["Vendor Portals", "Split Escrow Payouts", "Sub-30ms Search"],
+    techStack: ["Next.js", "React Native"],
+    accentFrom: "#EA580C",
+    accentTo: "#7C2D12",
+    metricValue: "< 30ms",
+    metricLabel: "Faceted Product Search Speed",
+    launchTime: "10–14 Days",
+    deliverables: [
+      "High-Conversion Web Storefront + Mobile Apps",
+      "Vendor Onboarding & Catalog Approval Portal",
+      "Super-Admin Ops, Commission & Dispute Desk",
+      "Carrier Shipping & Warehouse Routing APIs",
+    ],
+    whatsInside: [
+      "Automated vendor commission rules & instant settlement splits",
+      "B2B wholesale quote requests, MOQ & credit limit tiers",
+      "Faceted search, AI recommendations & abandoned-cart WhatsApp flows",
+      "Multi-currency, multi-language & GST/VAT tax calculation",
+    ],
+    idealFor: ["B2B Wholesalers", "Niche Marketplaces", "D2C Aggregators"],
+  },
+  {
+    slug: "ai-document-rag-copilot",
+    title: "Enterprise AI Document & RAG Assistant",
+    category: "AI & Automation",
+    badge: "Latest",
+    platform: "Web + API",
+    tagline: "Private knowledge search, contract extraction & citation-grounded AI",
+    description:
+      "Deploy a secure internal AI assistant over PDFs, SOPs, invoices, and SQL databases with role-based permissions, PII redaction, and verified source citations.",
+    features: ["Private RAG Search", "Invoice & PDF OCR", "Role-Based Access"],
+    techStack: ["Python", "Next.js"],
+    accentFrom: "#4F46E5",
+    accentTo: "#1E1B4B",
+    metricValue: "78% Less",
+    metricLabel: "Manual Document Processing Time",
+    launchTime: "7–10 Days",
+    deliverables: [
+      "Private RAG Chat & Document Workspace",
+      "Automated Ingestion Pipeline (PDF, Docs, SQL)",
+      "Citation Verification & PII Redaction Layer",
+      "Model-Agnostic API (OpenAI, Claude, Local LLM)",
+    ],
+    whatsInside: [
+      "Drag-and-drop document indexing with chunk-level citations",
+      "Automated structured JSON extraction for invoices & RFQs",
+      "Tenant-isolated vector storage using pgvector + RLS",
+      "Token usage dashboard, eval benchmarks & cost caps",
+    ],
+    idealFor: ["Legal & Finance Teams", "Healthcare Networks", "Enterprise Ops"],
+  },
+  {
+    slug: "quick-commerce-grocery-app",
+    title: "Quick-Commerce 15-Min Grocery App",
+    category: "Food & Delivery",
+    badge: "Trending",
+    platform: "Web + App",
+    tagline: "Dark-store inventory, picker app, slot delivery & instant checkout",
+    description:
+      "Ultra-fast grocery and daily-essentials commerce platform built for dark stores with real-time bin stock sync, picker workflows, and 15-minute rider routing.",
+    features: ["Dark Store Stock", "Picker & Rider Apps", "1-Tap Reorder"],
+    techStack: ["Flutter", "Next.js"],
+    accentFrom: "#16A34A",
+    accentTo: "#14532D",
+    metricValue: "< 15 Min",
+    metricLabel: "Dark-Store-to-Doorstep Workflow",
+    launchTime: "10–14 Days",
+    deliverables: [
+      "Customer Grocery App (iOS & Android)",
+      "Dark-Store Picker & Inventory Tablet App",
+      "Rider Delivery App with Live Map",
+      "Central Merchandising & Pricing Portal",
+    ],
+    whatsInside: [
+      "Micro-warehouse SKU availability by pincode/radius",
+      "Barcode-assisted order picking & packing SLA timers",
+      "Subscription milk/essentials basket & wallet auto-debit",
+      "Flash deals, combo bundles & smart substitution flow",
+    ],
+    idealFor: ["Quick-Commerce Startups", "Supermarket Chains", "Organic Brands"],
+  },
+  {
+    slug: "3d-real-estate-portal",
+    title: "Luxury 3D Real Estate & Broker Portal",
+    category: "PropTech & Real Estate",
+    platform: "Web Platform",
+    tagline: "Sub-second WebGL floor explorer, off-plan showcases & broker lead routing",
+    description:
+      "Inspired by our SM Supermoda build: high-speed real estate discovery platform with interactive 3D architectural views, EMI calculators, and CRM lead routing.",
+    features: ["3D WebGL Tours", "0.8s Page Load", "Instant Broker Routing"],
+    techStack: ["Next.js", "Three.js"],
+    accentFrom: "#0EA5E9",
+    accentTo: "#0C4A6E",
+    metricValue: "0.8 sec",
+    metricLabel: "Page Load with 3D WebGL",
+    launchTime: "10–14 Days",
+    deliverables: [
+      "SEO-Optimized Property Discovery Web Platform",
+      "Interactive 3D Floor & Unit Explorer",
+      "Developer / Broker Listing & Lead Portal",
+      "WhatsApp & CRM Instant Lead Webhook",
+    ],
+    whatsInside: [
+      "Interactive map search with neighborhood & school filters",
+      "Off-plan payment plan visualizers & mortgage calculators",
+      "High-intent buyer scoring & round-robin broker assignment",
+      "Programmatic SEO city & community landing pages",
+    ],
+    idealFor: ["Real Estate Developers", "Luxury Brokerages", "Property Portals"],
+  },
+  {
+    slug: "edtech-university-lms",
+    title: "EdTech LMS & Live Classroom Suite",
+    category: "Commerce & EdTech",
+    badge: "Trending",
+    platform: "Web + App",
+    tagline: "WebRTC live classrooms, AI quiz grading, fee installments & parent app",
+    description:
+      "Complete learning and campus management suite for coaching institutes, universities, and course creators—streamlining admissions, live video, exams, and fees.",
+    features: ["Live WebRTC Classes", "AI Quiz Proctoring", "Auto Fee Reminders"],
+    techStack: ["Next.js", "React Native"],
+    accentFrom: "#2563EB",
+    accentTo: "#3730A3",
+    metricValue: "10K+ Users",
+    metricLabel: "Concurrent Live Classroom Scale",
+    launchTime: "10–14 Days",
+    deliverables: [
+      "Student & Parent Mobile Apps (iOS & Android)",
+      "Instructor Studio & Live Whiteboard Portal",
+      "Institution ERP, Admissions & Fee Engine",
+      "Certificate Generator & Analytics Dashboard",
+    ],
+    whatsInside: [
+      "HD live classes with interactive whiteboard, polls & recordings",
+      "Automated test evaluation, rank cards & AI proctoring flags",
+      "Online fee installments, receipts & WhatsApp due reminders",
+      "DRMed course videos & offline mobile download support",
+    ],
+    idealFor: ["Coaching Institutes", "Universities & Schools", "EdTech Founders"],
+  },
+  {
+    slug: "logistics-fleet-dispatch-os",
+    title: "Logistics & Fleet Dispatch OS",
+    category: "Mobility & EV",
+    platform: "Web + Driver App",
+    tagline: "Live vehicle tracking, route optimization, e-POD & automated freight billing",
+    description:
+      "End-to-end transportation management platform tracking every shipment from pickup to digital proof-of-delivery with driver apps and live customer links.",
+    features: ["Route Optimization", "Digital e-POD", "Live Tracking Links"],
+    techStack: ["Flutter", "Node.js"],
+    accentFrom: "#F97316",
+    accentTo: "#9A3412",
+    metricValue: "28% Lower",
+    metricLabel: "Fuel & Idle Fleet Cost",
+    launchTime: "12–16 Days",
+    deliverables: [
+      "Dispatcher Control Tower Web App",
+      "Driver Mobile App (Offline-Capable e-POD)",
+      "Customer Live Shipment Tracking Portal",
+      "Automated Freight Invoicing & Driver Payouts",
+    ],
+    whatsInside: [
+      "Multi-stop route planning with live ETA recalculation",
+      "Photo, signature & OTP proof-of-delivery capture",
+      "Geofence arrival alerts & cold-chain sensor telemetry hooks",
+      "Trip profitability, fuel logs & vehicle maintenance reminders",
+    ],
+    idealFor: ["3PL Logistics", "Courier Networks", "Enterprise Fleets"],
+  },
+  {
+    slug: "b2b-parametric-rfq-portal",
+    title: "Industrial Catalog & Parametric RFQ",
+    category: "SaaS & ERP",
+    platform: "Web Platform",
+    tagline: "Inspired by Parana Tool — instant technical specs & < 3s B2B quote generation",
+    description:
+      "Precision B2B catalog and component configurator allowing industrial buyers to filter by tolerances, download datasheets, and receive instant pricing.",
+    features: ["Parametric Filters", "< 3s RFQ Quoting", "CAD/Spec Datasheets"],
+    techStack: ["Next.js", "PostgreSQL"],
+    accentFrom: "#475569",
+    accentTo: "#0F172A",
+    metricValue: "< 3 sec",
+    metricLabel: "Automated Parametric Quote Speed",
+    launchTime: "10–14 Days",
+    deliverables: [
+      "High-Speed B2B Industrial Web Catalog",
+      "Dynamic Rule-Based Pricing & RFQ Engine",
+      "Auto-Generated PDF Spec Sheets & Quotes",
+      "ERP / CRM Order Sync API",
+    ],
+    whatsInside: [
+      "Multi-attribute parametric filtering across 100K+ SKUs",
+      "Tiered dealer pricing, MOQ rules & instant cart-to-RFQ",
+      "Automated PDF technical datasheet & quotation builder",
+      "Distributor self-service portal for order tracking & invoices",
+    ],
+    idealFor: ["CNC & Tooling Manufacturers", "Industrial Suppliers", "B2B Distributors"],
+  },
+  {
+    slug: "multi-tenant-saas-starter",
+    title: "Enterprise Multi-Tenant SaaS Core",
+    category: "SaaS & ERP",
+    badge: "Latest",
+    platform: "Web + API",
+    tagline: "Ship your SaaS 3 months earlier — RLS, SSO, Stripe/Razorpay & audit logs",
+    description:
+      "Production-hardened SaaS foundation built by Divanex with organization workspaces, RBAC permissions, subscription billing, webhooks, and admin telemetry.",
+    features: ["PostgreSQL RLS", "SSO & RBAC", "Billing & Metering"],
+    techStack: ["Next.js", "PostgreSQL"],
+    accentFrom: "#2563EB",
+    accentTo: "#1D4ED8",
+    metricValue: "3 Months",
+    metricLabel: "Saved on Core SaaS Scaffolding",
+    launchTime: "7 Days",
+    deliverables: [
+      "Complete Multi-Tenant Next.js + PostgreSQL Codebase",
+      "Stripe & Razorpay Subscription + Usage Metering",
+      "SAML SSO, Team Invites & Granular RBAC",
+      "CI/CD Terraform & Docker Production Setup",
+    ],
+    whatsInside: [
+      "Database-level tenant isolation with PostgreSQL Row-Level Security",
+      "Self-serve plan upgrades, proration & GST/VAT invoices",
+      "Webhook delivery engine, API key management & rate limiting",
+      "Super-admin impersonation, MRR metrics & audit trail logs",
+    ],
+    idealFor: ["SaaS Founders", "B2B Product Teams", "Venture Studios"],
+  },
+];

@@ -1,156 +1,119 @@
 "use client";
 
 import Link from "next/link";
+import { whyChoosePillars } from "@/data/whyChooseUs";
 import { usePageContent } from "@/context/SiteContentContext";
-import { useSection } from "@/lib/useSection";
 import { Icon } from "@/lib/iconRegistry";
-import { ShieldCheck, CheckCircle2, ArrowRight, Sparkles, Layers } from "lucide-react";
-import RichText from "@/components/RichText";
+import { ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
 
-/** What this banner was written with. A stored record replaces it item by item. */
-const DEFAULT_PROOF_HEADING = {
-  "eyebrow": "",
-  "title": "",
-  "highlight": "",
-  "description": ""
-};
-
-const DEFAULT_PROOF_POINTS = [
-  { label: "Senior Engineering Team" },
-  { label: "Transparent Milestones" },
-  { label: "Full Source-Code Ownership" },
-  { label: "Modern Architecture" },
-  { label: "Direct Communication" },
-  { label: "Post-Launch Support" }
+const TINTS = [
+  { bg: "bg-[#EFF6FF]", text: "text-[#2563EB]", border: "border-[#DBEAFE]" },
+  { bg: "bg-[#EFFBF4]", text: "text-[#059669]", border: "border-[#D1FAE5]" },
+  { bg: "bg-[#FFF7ED]", text: "text-[#EA580C]", border: "border-[#FFEDD5]" },
+  { bg: "bg-[#F5F3FF]", text: "text-[#7C3AED]", border: "border-[#EDE9FE]" },
 ];
 
-interface ProofPoint extends Record<string, unknown> {
-  label?: string;
-}
-
 export default function WhyChooseUs() {
-  const { items: proofPoints } = useSection<ProofPoint>("home/why-proof", {
-    heading: DEFAULT_PROOF_HEADING,
-    items: DEFAULT_PROOF_POINTS,
-  });
-  const content = usePageContent();
-  const heading = content.whyUsHeading || {
-    eyebrow: "WHY CLIENTS WORK WITH DIVANEX",
-    title: "Why Clients Work With",
-    highlight: "Divanex",
-    description: "Senior engineering talent, transparent sprint milestones, 100% source-code ownership, modern architecture, direct communication, and dedicated post-launch support."
-  };
-  const pillars = content.whyUsPillars ?? [];
+  const pageContent = usePageContent();
+  const pillars =
+    pageContent.whyPillars && pageContent.whyPillars.length > 0
+      ? pageContent.whyPillars
+      : whyChoosePillars;
 
   return (
-    <section id="why-us" className="scroll-mt-24 relative py-12 lg:py-16 bg-white overflow-hidden">
-      <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 relative z-10">
-        {/* Section Header */}
-        <div className="reveal-init text-center max-w-4xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-xs font-mono font-bold text-sky-800 shadow-xs">
-            <span className="w-2 h-2 rounded-full bg-sky-600 animate-ping"></span>
-            <ShieldCheck className="w-3.5 h-3.5 text-sky-600" />
-            <span className="tracking-wider uppercase">{heading.eyebrow}</span>
+    <div id="why-us" className="relative bg-white scroll-mt-20">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        {/* Centered Header */}
+        <div className="text-center max-w-[780px] mx-auto mb-12 sm:mb-14">
+          <div className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.18em] text-[#2563EB] mb-2.5">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>REAL PROOF • WHY COMPANIES CHOOSE DIVANEX</span>
           </div>
-
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[38px] font-semibold tracking-tight text-slate-900">
-            {heading.title}{" "}
-            <span className="gradient-text font-semibold">{heading.highlight}</span>
+          <h2
+            className="text-[30px] sm:text-[38px] lg:text-[42px] leading-[1.16] text-[#111827] mb-3.5"
+            style={{ color: "#111827" }}
+          >
+            Why Companies Choose Divanex
           </h2>
-
-          <p className="text-slate-600 text-sm sm:text-base md:text-lg leading-relaxed max-w-3xl mx-auto font-normal">
-            <RichText inline value={heading.description} />
+          <p className="text-[15.5px] sm:text-[16.5px] text-[#4B5563] leading-relaxed">
+            Real engineering experience, verifiable weekly milestones, and 100% Day-1 intellectual
+            property protection—without agency bloat or junior handoffs.
           </p>
         </div>
 
-        {/* 6-Point Professional Proof Checklist Banner */}
-        <div className="reveal-init mt-8 sm:mt-10 rounded-2xl bg-gradient-to-r from-sky-50/70 via-white to-emerald-50/60 border border-sky-200/90 p-4 sm:p-5 shadow-xs">
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-xs sm:text-[13px] font-bold text-slate-800 font-mono">
-            {proofPoints.map((point, i) => (
-              <span key={point.label || i} className="inline-flex items-center gap-1.5 text-emerald-800 bg-white/80 px-3 py-1 rounded-lg border border-emerald-200/70 shadow-2xs">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>{point.label}</span>
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* 6 Concrete Client-First Pillars Grid (2x3 on desktop) */}
-        <div className="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-          {pillars.map((pillar, idx) => (
-            <div
-              key={pillar.id}
-              className={`reveal-init reveal-delay-${(idx % 3) + 1} bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 hover:border-sky-300 flex flex-col justify-between space-y-5 relative overflow-hidden group shadow-sm hover:shadow-xl hover:shadow-sky-950/5 transition-all duration-300`}
-            >
-              {/* Subtle top accent bar */}
+        {/* 3-Column Editorial Pillar Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {pillars.map((pillar, idx) => {
+            const tint = TINTS[idx % TINTS.length];
+            return (
               <div
-                className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r"
-                style={{
-                  backgroundImage: `linear-gradient(to right, ${pillar.color || "#0f7670"}, transparent)`
-                }}
-              ></div>
-
-              <div className="space-y-3.5">
-                <div className="flex items-center justify-between">
-                  <div className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-200 p-2.5 flex items-center justify-center text-sky-700 group-hover:scale-105 transition-transform shadow-2xs">
-                    <Icon name={pillar.iconName} className="w-6 h-6" />
-                  </div>
-                  <span className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-800">
-                    {pillar.metrics}
-                  </span>
-                </div>
-
+                key={pillar.id}
+                className="group rounded-[20px] bg-white border border-[#E5E7EB] hover:border-[#BFDBFE] p-6 sm:p-7 shadow-[0_6px_24px_rgba(15,23,42,0.03)] hover:shadow-[0_16px_40px_rgba(37,99,235,0.10)] transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between"
+              >
                 <div>
-                  <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-sky-700 transition-colors">
+                  <div className="flex items-center justify-between gap-3 mb-5">
+                    <div
+                      className={`w-11 h-11 rounded-2xl border flex items-center justify-center ${tint.bg} ${tint.border} ${tint.text}`}
+                    >
+                      <Icon name={pillar.iconName} className="w-5 h-5" />
+                    </div>
+                    <span
+                      className={`px-3 py-1 rounded-full border text-[11px] font-semibold ${tint.bg} ${tint.border} ${tint.text}`}
+                    >
+                      {pillar.metrics}
+                    </span>
+                  </div>
+
+                  <h3
+                    className="text-[19.5px] text-[#111827] mb-1.5"
+                    style={{ color: "#111827" }}
+                  >
                     {pillar.title}
                   </h3>
-                  <p className="text-xs font-mono font-medium text-slate-500 mt-0.5 line-clamp-1">
+                  <div className="text-[13px] font-medium text-[#6B7280] mb-3.5">
                     {pillar.subtitle}
+                  </div>
+                  <p className="text-[13.5px] text-[#4B5563] leading-[1.68]">
+                    {pillar.description}
                   </p>
                 </div>
 
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                  <RichText inline value={pillar.description} />
-                </p>
+                <div className="mt-5 pt-4 border-t border-[#F3F4F6] flex items-center gap-2 text-[12px] font-medium text-[#059669]">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                  <span>{pillar.badge}</span>
+                </div>
               </div>
-
-              <div className="pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-700 font-medium">
-                <span className="text-slate-800 font-bold font-mono text-[11px]">{pillar.badge}</span>
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
-        {/* Bottom Professional Action Bar */}
-        <div className="reveal-init mt-10 rounded-2xl p-5 sm:p-6 bg-slate-50/80 border border-slate-200/90 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="space-y-1 text-center sm:text-left">
-            <h4 className="text-sm sm:text-base font-bold text-slate-900 flex items-center justify-center sm:justify-start gap-2">
-              <Sparkles className="w-4 h-4 text-[#0f7670]" />
-              <span>Senior Engineers • Direct Access • Zero Middleman Overhead</span>
-            </h4>
-            <p className="text-xs sm:text-sm text-slate-600">
-              Every build is led by full-stack architects with weekly staging demos and full repository access.
-            </p>
+        {/* Bottom Dark Highlight Banner */}
+        <div className="mt-12 rounded-[22px] bg-[#050B1E] text-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-[0_18px_50px_rgba(5,11,30,0.18)]">
+          <div>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#93C5FD] mb-1.5">
+              SENIOR ENGINEERS • DIRECT ACCESS • ZERO MIDDLEMAN OVERHEAD
+            </div>
+            <div className="text-[20px] sm:text-[24px] font-normal text-white">
+              Ready to work directly with a senior Divanex engineering pod?
+            </div>
           </div>
-
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               href="/contact"
-              className="btn-futuristic-primary !py-2.5 !px-5 text-xs sm:text-sm font-semibold !rounded-xl"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[14px] font-semibold transition-all"
             >
               <span>Book a Consultation</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/portfolio"
-              className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold border border-slate-200 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/18 border border-white/20 text-white text-[14px] font-medium transition-all"
             >
-              View Case Studies
+              <span>View Case Studies</span>
             </Link>
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

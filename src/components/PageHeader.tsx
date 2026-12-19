@@ -4,21 +4,11 @@ import Link from "next/link";
 import SmartLink from "@/components/SmartLink";
 import { ChevronRight, Home, ArrowRight, Terminal } from "lucide-react";
 import { Icon } from "@/lib/iconRegistry";
-import { accent } from "@/lib/accents";
 import { usePageHeader } from "@/context/SiteContentContext";
 import RichText from "@/components/RichText";
 
 interface PageHeaderProps {
-  /**
-   * The route this header belongs to, e.g. "/services". Every field is read
-   * from the admin-managed record for that route.
-   */
   route: string;
-  /**
-   * Replaces a stat value wherever it appears. Used for figures the admin
-   * cannot know in advance — the blog header's "{postCount}+ Guides" resolves
-   * against the number of published posts at render time.
-   */
   tokens?: Record<string, string | number>;
 }
 
@@ -31,144 +21,149 @@ function fill(value: string, tokens: Record<string, string | number> | undefined
 }
 
 /**
- * The two-column header at the top of every page except the home page.
- *
- * Every page used to pass its badge, title, description, status line and four
- * telemetry figures as literal props, which meant a copy change anywhere was a
- * code change. The page now names its route and the copy comes from the
- * database record the admin console edits.
+ * Unified Cosmic Navy 2-column PageHeader used across all Divanex inner pages
+ * (/services, /portfolio, /why-us, /process, /tech-stack, /testimonials, /faqs,
+ * /contact, /security, /blog, and legal routes).
  */
 export default function PageHeader({ route, tokens }: PageHeaderProps) {
   const content = usePageHeader(route);
   const stats = content.stats ?? [];
 
   return (
-    <section className="relative pt-24 pb-6 lg:pt-28 lg:pb-8 overflow-hidden bg-white border-b border-slate-200">
-      <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 relative z-10">
-        {/* Breadcrumb Navigation */}
-        <nav className="flex items-center gap-2 text-xs sm:text-sm font-mono text-slate-500 mb-4" aria-label="Breadcrumb">
+    <div className="relative bg-[#050B1E] text-white overflow-hidden border-b border-white/10">
+      {/* Cosmic Aurora & Dot Grid */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 60% 50% at 18% 20%, rgba(37,99,235,0.34), transparent 70%), radial-gradient(ellipse 45% 45% at 85% 75%, rgba(16,185,129,0.16), transparent 65%), radial-gradient(ellipse 40% 35% at 70% 15%, rgba(124,58,237,0.18), transparent 65%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-15"
+        style={{
+          backgroundImage: "radial-gradient(rgba(255,255,255,0.5) 1px, transparent 1px)",
+          backgroundSize: "34px 34px",
+        }}
+      />
+
+      <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-32 sm:pt-36 lg:pt-40 pb-14 sm:pb-16">
+        {/* Breadcrumb */}
+        <nav
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/12 text-[12px] text-[#CBD5E1] mb-6"
+          aria-label="Breadcrumb"
+        >
           <Link
             href="/"
-            className="flex items-center gap-1.5 hover:text-sky-700 transition-colors py-1"
+            className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
           >
-            <Home className="w-3.5 h-3.5 text-sky-600" />
+            <Home className="w-3.5 h-3.5 text-[#60A5FA]" />
             <span>Home</span>
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-          <span className="text-sky-800 font-bold">{content.breadcrumbLabel}</span>
+          <ChevronRight className="w-3.5 h-3.5 text-white/30" />
+          <span className="text-white font-medium">{content.breadcrumbLabel}</span>
         </nav>
 
-        {/* 2-Column Responsive Header Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center">
-
-          {/* Left Column: Title, Badge, Description, and Quick Nav Buttons */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-xs font-mono font-bold text-sky-800 shadow-xs">
-              <span className="flex h-2 w-2 relative">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-80"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-sky-600"></span>
-              </span>
-              <Icon name={content.badgeIcon} className="w-3.5 h-3.5 text-sky-600" />
-              <span className="tracking-wider uppercase">{content.badge}</span>
+        {/* 2-Column Responsive Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left: Eyebrow, Lighter Display H1, Description & Dual CTAs */}
+          <div className="lg:col-span-7 space-y-5">
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#2563EB]/20 border border-[#3B82F6]/35 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[#93C5FD]">
+              <span className="w-2 h-2 rounded-full bg-[#34D399] animate-pulse" />
+              <Icon name={content.badgeIcon} className="w-3.5 h-3.5 text-[#60A5FA]" />
+              <span>{content.badge}</span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-semibold tracking-tight leading-[1.18]">
-              <span className="block text-slate-900">{content.title}</span>
+            <h1
+              className="text-[34px] sm:text-[44px] lg:text-[52px] tracking-[-0.025em] leading-[1.12] text-white"
+              style={{ color: "#FFFFFF" }}
+            >
+              <span className="block">{content.title}</span>
               {content.titleHighlight && (
-                <span className="block gradient-text font-semibold mt-1">{content.titleHighlight}</span>
+                <span className="block mt-1 bg-gradient-to-r from-[#60A5FA] via-[#93C5FD] to-[#34D399] bg-clip-text text-transparent">
+                  {content.titleHighlight}
+                </span>
               )}
             </h1>
 
-            <p className="text-slate-600 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl font-normal">
+            <p className="text-[#CBD5E1] text-[15.5px] sm:text-[17px] leading-[1.7] max-w-[660px]">
               <RichText inline value={content.description} />
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <SmartLink
                 href={content.actionHref || "/contact"}
-                className="btn-futuristic-primary text-xs sm:text-sm !py-3 !px-6 !rounded-xl"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[14.5px] font-semibold shadow-[0_8px_24px_rgba(37,99,235,0.4)] transition-all"
               >
                 <span>{content.actionLabel || "Book a Consultation"}</span>
                 <ArrowRight className="w-4 h-4" />
               </SmartLink>
 
               <Link
-                href="/portfolio"
-                className="btn-futuristic-glass text-xs sm:text-sm !py-3 !px-6 !rounded-xl font-bold"
+                href="/live-demo"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/25 text-white text-[14.5px] font-medium backdrop-blur-xs transition-all"
               >
-                <span>View Case Studies</span>
+                <span>Explore Live Demos</span>
               </Link>
             </div>
           </div>
 
-          {/* Right Column: High-Tech Telemetry Cockpit Card */}
+          {/* Right: Dark Glassmorphic KPI Cockpit */}
           <div className="lg:col-span-5">
-            <div className="rounded-3xl p-6 sm:p-7 border border-slate-200 bg-slate-50 shadow-lg shadow-sky-950/5 relative overflow-hidden space-y-5">
-              {/* Cockpit Card Header */}
-              <div className="flex items-center justify-between border-b border-slate-200 pb-4">
+            <div className="rounded-[24px] p-6 sm:p-7 border border-white/12 bg-white/[0.04] backdrop-blur-md shadow-[0_24px_70px_rgba(0,0,0,0.45)] space-y-5">
+              <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-800">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#34D399] animate-pulse" />
+                  <span className="text-[11.5px] font-mono font-semibold uppercase tracking-wider text-[#E2E8F0]">
                     {content.statusText}
                   </span>
                 </div>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold">
+                <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-[#10B981]/20 border border-[#10B981]/35 text-[#6EE7B7] font-semibold">
                   VERIFIED
                 </span>
               </div>
 
-              {/* 2x2 Telemetry Metric Matrix */}
               <div className="grid grid-cols-2 gap-3.5">
-                {stats.map((item) => {
-                  const tone = accent(item.accent);
-                  return (
-                    <div
-                      key={item.id}
-                      className="p-3.5 rounded-2xl bg-white border border-slate-200 hover:border-sky-300 transition-all space-y-1 shadow-2xs group"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-semibold text-slate-600">
-                          {item.label}
-                        </span>
-                        <Icon
-                          name={item.icon}
-                          className={`w-4 h-4 ${tone.text} group-hover:scale-110 transition-transform`}
-                        />
-                      </div>
-                      <div className={`text-xl sm:text-2xl font-bold font-mono ${tone.text}`}>
-                        {fill(item.value, tokens)}
-                      </div>
-                      {item.detail && (
-                        <div className="text-[10px] text-slate-500 truncate font-medium">
-                          {item.detail}
-                        </div>
-                      )}
+                {stats.map((item) => (
+                  <div
+                    key={item.id}
+                    className="p-4 rounded-2xl bg-white/[0.05] border border-white/10 hover:border-[#3B82F6]/50 transition-all space-y-1.5"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11.5px] font-medium text-[#94A3B8]">
+                        {item.label}
+                      </span>
+                      <Icon name={item.icon} className="w-4 h-4 text-[#60A5FA]" />
                     </div>
-                  );
-                })}
+                    <div className="text-[22px] sm:text-[24px] font-semibold text-white leading-none">
+                      {fill(item.value, tokens)}
+                    </div>
+                    {item.detail && (
+                      <div className="text-[11px] text-[#94A3B8] truncate">{item.detail}</div>
+                    )}
+                  </div>
+                ))}
               </div>
 
-              {/* Bottom Telemetry Bar */}
-              <div className="pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-mono text-slate-600 font-medium">
+              <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[12px] text-[#94A3B8]">
                 <div className="flex items-center gap-2">
-                  <Terminal className="w-3.5 h-3.5 text-sky-600" />
-                  <span>Next Sprint:</span>
-                  <span className="text-emerald-700 font-bold">Ready</span>
+                  <Terminal className="w-3.5 h-3.5 text-[#60A5FA]" />
+                  <span>100% Code &amp; IP Ownership</span>
                 </div>
                 <Link
                   href="/contact"
-                  className="text-sky-700 hover:text-sky-900 font-bold flex items-center gap-1 hover:underline"
+                  className="text-[#60A5FA] hover:text-white font-semibold inline-flex items-center gap-1"
                 >
                   <span>Book Briefing</span>
                   <ChevronRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
-
             </div>
           </div>
-
         </div>
       </div>
-    </section>
+    </div>
   );
 }

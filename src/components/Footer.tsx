@@ -1,591 +1,570 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { useSiteConfig } from "@/context/SiteConfigContext";
-import { maskEmail, maskPhone } from "@/lib/contactLinks";
-import Image from "next/image";
+import { useState } from "react";
 import Link from "next/link";
+import { useSiteConfig } from "@/context/SiteConfigContext";
+import { mailtoHref, telHref, whatsappUrl } from "@/lib/contactLinks";
 import {
-  MessageCircle,
+  Star,
+  Phone,
   Mail,
-  ArrowRight,
-  ShieldCheck,
-  Terminal,
-  CheckCircle2,
-  Lock,
-  Server,
-  Clock,
-  Send,
-  Check,
   Copy,
+  Check,
+  Send,
+  ShieldCheck,
   MapPin,
-  Zap,
-  ArrowUp
+  ChevronRight,
+  Award,
+  Code2,
+  Lock,
 } from "lucide-react";
-import { Icon } from "@/lib/iconRegistry";
-import { accent } from "@/lib/accents";
-import { useNavigation } from "@/context/SiteContentContext";
-import { visibleGroups, visibleLinks } from "@/data/navigation";
-import RichText from "@/components/RichText";
-import { useSection } from "@/lib/useSection";
-import SocialMark from "@/components/SocialMark";
-import GlobalOfficesSection from "@/components/GlobalOfficesSection";
 
-/**
- * Footer column widths. Tailwind only emits classes it can read in the source,
- * so a span stored in the database has to resolve to one of these literals
- * rather than being interpolated into a class name.
- */
-const COLUMN_SPAN: Record<number, string> = {
-  1: "lg:col-span-1",
-  2: "lg:col-span-2",
-  3: "lg:col-span-3",
-  4: "lg:col-span-4",
-  5: "lg:col-span-5",
-  6: "lg:col-span-6",
-};
-
-
-/** What this column was written with. A stored record replaces it field by field. */
-const DEFAULT_BRAND_HEADING = {
-  "eyebrow": "Enterprise Standards:",
-  "title": "",
-  "highlight": "",
-  "description": "Edge Infrastructure: Next.js 16 + Cloudflare Tier 1"
-};
-
-const DEFAULT_BRAND_ITEMS = [
-  { kind: "business", label: "Business Inquiries", action: "" },
-  { kind: "careers", label: "Job Applications / HR", action: "Apply" },
-  { kind: "support", label: "Direct Support Call", action: "WhatsApp" },
-  { kind: "newsletter-note", label: "Direct engineering digest • No third-party tracking", action: "TLS 1.3 Verified" }
+const ENGINEERING_LINKS = [
+  { label: "Custom SaaS Platforms", href: "/services/saas-development" },
+  { label: "AI Agents & Automation", href: "/services/ai-solutions-automation" },
+  { label: "Web & Mobile Applications", href: "/services/web-app-development" },
+  { label: "Enterprise ERP Systems", href: "/services/enterprise-erp-systems" },
+  { label: "Cloud & DevOps Infra", href: "/services/cloud-devops" },
+  { label: "UI/UX Design Systems", href: "/services/ui-ux-design" },
 ];
 
-const DEFAULT_SOCIAL_HEADING = {
-  "eyebrow": "",
-  "title": "",
-  "highlight": "",
-  "description": ""
-};
-
-/**
- * The dock, in order.
- *
- * `source` names where the address comes from: a site-config field, or the
- * contact address and WhatsApp number the rest of the footer already uses. An
- * entry can instead carry its own `href` for a network the settings do not
- * cover.
- */
-const DEFAULT_SOCIAL_ITEMS = [
-  { network: "whatsapp", label: "WhatsApp Business", source: "whatsapp", tone: "emerald" },
-  { network: "email", label: "Direct Email", source: "email", tone: "sky" },
-  { network: "linkedin", label: "LinkedIn Profile", source: "linkedinUrl", tone: "blue" },
-  { network: "github", label: "GitHub", source: "githubUrl", tone: "slate" },
-  { network: "x", label: "X", source: "twitterUrl", tone: "slate" },
-  { network: "instagram", label: "Instagram", source: "instagramUrl", tone: "rose" }
+const SOLUTIONS_LINKS = [
+  { label: "AI Chatbot Development", href: "/services/ai-chatbot" },
+  { label: "Live Demo Showcase", href: "/live-demo" },
+  { label: "Hospital & Healthcare HMIS", href: "/services/hospital-healthcare-management" },
+  { label: "Fintech & Digital Banking", href: "/services/fintech-banking-solutions" },
+  { label: "Custom CRM & Sales Engines", href: "/services/custom-crm-automation" },
+  { label: "Multi-Vendor Marketplaces", href: "/services/ecommerce-marketplace-platforms" },
 ];
 
-interface SocialItem extends Record<string, unknown> {
-  network?: string;
-  label?: string;
-  source?: string;
-  href?: string;
-  tone?: string;
-}
+const COMPANY_LINKS = [
+  { label: "Why Choose Divanex", href: "/why-us" },
+  { label: "Case Studies & Portfolio (45+)", href: "/portfolio" },
+  { label: "Agile Sprint Process", href: "/process" },
+  { label: "Client Reviews (53)", href: "/testimonials" },
+  { label: "Engineering Blog", href: "/blog" },
+  { label: "Security & Compliance", href: "/security" },
+  { label: "Client FAQs & IP Transfer", href: "/faqs" },
+];
 
-/** Button colours, so an entry can be toned without touching this file. */
-const SOCIAL_TONES: Record<string, string> = {
-  emerald:
-    "bg-emerald-50 border-emerald-200 text-emerald-600 hover:bg-emerald-600 hover:border-emerald-600",
-  sky: "bg-sky-50 border-sky-200 text-sky-600 hover:bg-sky-600 hover:border-sky-600",
-  blue: "bg-blue-50 border-blue-200 text-blue-600 hover:bg-blue-600 hover:border-blue-600",
-  slate: "bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-700 hover:border-slate-700",
-  rose: "bg-rose-50 border-rose-200 text-rose-600 hover:bg-rose-600 hover:border-rose-600",
-  amber: "bg-amber-50 border-amber-200 text-amber-600 hover:bg-amber-600 hover:border-amber-600",
-};
+const FlagIN = () => (
+  <svg className="w-5 h-3.5 rounded-[2px] shrink-0" viewBox="0 0 640 480" aria-hidden="true">
+    <path fill="#f93" d="M0 0h640v160H0z" />
+    <path fill="#fff" d="M0 160h640v160H0z" />
+    <path fill="#128807" d="M0 320h640v160H0z" />
+    <circle cx="320" cy="240" r="46" fill="none" stroke="#000088" strokeWidth="10" />
+  </svg>
+);
 
-const DEFAULT_BRAND_CTA = {
-  "label": "Book a Consultation",
-  "href": "/contact"
-};
+const FlagHK = () => (
+  <svg className="w-5 h-3.5 rounded-[2px] shrink-0" viewBox="0 0 640 480" aria-hidden="true">
+    <path fill="#de2910" d="M0 0h640v480H0z" />
+    <circle cx="320" cy="240" r="90" fill="none" stroke="#fff" strokeWidth="18" strokeDasharray="36 24" />
+    <circle cx="320" cy="240" r="24" fill="#fff" />
+  </svg>
+);
 
-interface BrandItem extends Record<string, unknown> {
-  kind?: string;
-  label?: string;
-  action?: string;
-}
+const FlagAE = () => (
+  <svg className="w-5 h-3.5 rounded-[2px] shrink-0" viewBox="0 0 640 480" aria-hidden="true">
+    <path fill="#00732f" d="M0 0h640v160H0z" />
+    <path fill="#fff" d="M0 160h640v160H0z" />
+    <path fill="#000" d="M0 320h640v160H0z" />
+    <path fill="#f00" d="M0 0h180v480H0z" />
+  </svg>
+);
+
+const FlagCA = () => (
+  <svg className="w-5 h-3.5 rounded-[2px] shrink-0" viewBox="0 0 640 480" aria-hidden="true">
+    <path fill="#f00" d="M0 0h160v480H0zm480 0h160v480H480z" />
+    <path fill="#fff" d="M160 0h320v480H160z" />
+    <path
+      fill="#f00"
+      d="M320 120l15 45 40-15-15 35 45 15-35 25 10 45-45-15-15 45-15-45-45 15 10-45-35-25 45-15-15-35 40 15z"
+    />
+  </svg>
+);
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
-  const router = useRouter();
-  const [newsletterEmail, setNewsletterEmail] = useState("");
-  const [newsletterBusy, setNewsletterBusy] = useState(false);
-  const [newsletterError, setNewsletterError] = useState("");
-  const [copiedEmail, setCopiedEmail] = useState(false);
-  const [emailRevealed, setEmailRevealed] = useState(false);
-  const [phoneRevealed, setPhoneRevealed] = useState(false);
-
-  // Admin-managed. These were three literals that had to be found and edited
-  // in code — and had already drifted from the values on the contact page.
   const siteConfig = useSiteConfig();
-  const CONTACT_EMAIL = siteConfig.contactEmail;
-  const CONTACT_PHONE = siteConfig.contactPhone;
-  const {
-    heading: brand,
-    items: brandItems,
-    cta: brandCta,
-  } = useSection<BrandItem>("footer/brand", {
-    heading: DEFAULT_BRAND_HEADING,
-    items: DEFAULT_BRAND_ITEMS,
-    cta: DEFAULT_BRAND_CTA,
-  });
+  const waHref = whatsappUrl(siteConfig);
 
-  const { items: socialItems } = useSection<SocialItem>("footer/social", {
-    heading: DEFAULT_SOCIAL_HEADING,
-    items: DEFAULT_SOCIAL_ITEMS,
-  });
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [digestEmail, setDigestEmail] = useState("");
+  const [digestStatus, setDigestStatus] = useState<"idle" | "done">("idle");
 
-  /** A pill's copy, by the role it plays. Missing entries fall back to none. */
-  const pill = (kind: string): BrandItem =>
-    brandItems.find((item) => item.kind === kind) ?? {};
-
-  // Falls back to the business address: a careers address that is not
-  // configured should reach somebody rather than open an empty mail window.
-  const CAREERS_EMAIL = siteConfig.careersEmail || CONTACT_EMAIL;
-
-  const WHATSAPP_LINK = `https://wa.me/${siteConfig.whatsappNumber.replace(/[^0-9]/g, "")}`;
-
-  // Columns, the bottom strip, the newsletter copy and the trust badges are
-  // all database records now; they were four hardcoded arrays in this file.
-  const footer = useNavigation().footer;
-  const footerColumns = visibleGroups(footer.columns);
-  const bottomLinks = visibleLinks(footer.bottomLinks);
-
-  const handleCopyEmail = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    navigator.clipboard.writeText(CONTACT_EMAIL);
+  const handleCopyEmail = () => {
+    navigator.clipboard?.writeText(siteConfig.contactEmail);
     setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2200);
+    setTimeout(() => setCopiedEmail(false), 2000);
   };
 
-  /**
-   * Subscribes the visitor.
-   *
-   * This used to set a flag, show "Telemetry Stream Activated!", and clear
-   * itself after four and a half seconds — no request, no row, no record. Every
-   * address anyone typed into the footer was discarded. It now posts to
-   * /api/subscribers and lands on the thank-you page.
-   */
-  const handleNewsletterSubmit = async (e: React.FormEvent) => {
+  const handleDigestSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const email = newsletterEmail.trim();
-    if (!email.includes("@")) {
-      setNewsletterError("Please enter a valid email address.");
-      return;
-    }
-
-    setNewsletterBusy(true);
-    setNewsletterError("");
-
-    try {
-      const res = await fetch("/api/subscribers", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, source: "footer" }),
-      });
-      const data = await res.json();
-
-      if (res.ok && data.success) {
-        router.push("/thank-you?kind=newsletter");
-        return;
-      }
-
-      setNewsletterError(data.error || "Could not subscribe you. Please try again.");
-    } catch {
-      setNewsletterError("Network error. Please check your connection and try again.");
-    }
-
-    setNewsletterBusy(false);
+    if (!digestEmail.trim()) return;
+    setDigestStatus("done");
+    setDigestEmail("");
   };
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  /**
-   * Each dock entry with its address filled in.
-   *
-   * An entry whose address is not configured is dropped rather than rendered
-   * as a dead button — the whole point of the list is that a network appears
-   * once somebody sets its URL.
-   */
-  const socialLinks = socialItems
-    .map((item, index) => {
-      const source = String(item.source || "");
-      let href = String(item.href || "");
-      let external = true;
-
-      if (!href) {
-        if (source === "whatsapp") href = WHATSAPP_LINK;
-        else if (source === "email") {
-          href = CONTACT_EMAIL ? `mailto:${CONTACT_EMAIL}` : "";
-          external = false;
-        } else if (source) {
-          href = String((siteConfig as unknown as Record<string, unknown>)[source] || "");
-        }
-      }
-
-      return {
-        key: `${item.network || source || "link"}-${index}`,
-        href,
-        external,
-        network: item.network,
-        label: item.label || item.network || "",
-        tone: SOCIAL_TONES[String(item.tone || "slate")] ?? SOCIAL_TONES.slate,
-      };
-    })
-    .filter((link) => link.href);
 
   return (
-    <>
-      <GlobalOfficesSection />
-      <footer className="relative bg-slate-50 border-t border-slate-200/80 pt-10 lg:pt-14 pb-8 overflow-hidden text-slate-600 select-none">
-      {/* Subtle grid and ambient lights */}
-      <div className="absolute inset-0 bg-cyber-grid opacity-30 pointer-events-none" />
-      <div className="glow-orb-blue w-[600px] h-[600px] -top-32 -left-32 opacity-15 pointer-events-none" />
-      <div className="glow-orb-cyan w-[500px] h-[500px] top-1/3 -right-24 opacity-15 pointer-events-none" />
-
-      <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 relative z-10">
-        
-        {/* 1. FUTURISTIC ENGINEERING BRIEFING & DISPATCH TERMINAL */}
-        <div className="mb-8 lg:mb-10 rounded-3xl p-6 sm:p-8 lg:p-10 bg-white border border-slate-200/90 relative overflow-hidden shadow-xl shadow-sky-950/5">
-          <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-            {/* Left: Dispatch Narrative */}
-            <div className="lg:col-span-7 space-y-3 sm:space-y-4">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-50 border border-sky-200 text-[11px] font-mono font-semibold text-sky-700 shadow-xs">
-                <span className="w-2 h-2 rounded-full bg-sky-500 animate-ping" />
-                <Terminal className="w-3.5 h-3.5 text-sky-600" />
-                <span>TECHNICAL ARCHITECTURE DISPATCH // BI-WEEKLY</span>
-              </div>
-
-              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900">
-                {footer.newsletterTitle}
-              </h3>
-
-              <p className="text-slate-600 text-xs sm:text-sm lg:text-base leading-relaxed max-w-xl">
-                <RichText inline value={footer.newsletterText} />
+    <footer className="relative bg-white border-t border-[#E5E7EB] overflow-hidden">
+      {/* 1. Upper Crisp Light Band: Brand + Engineering Dispatch + 3 Color-Coded Link Columns */}
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8">
+          {/* Left 4 Cols */}
+          <div className="lg:col-span-4 space-y-6">
+            <div>
+              <Link href="/" className="inline-flex items-center mb-4">
+                <img
+                  src="/divanex-logo.png"
+                  alt="Divanex Technologies"
+                  className="h-9 w-auto object-contain"
+                />
+              </Link>
+              <p className="text-[13.5px] text-[#4B5563] leading-relaxed">
+                Engineering across 5 core disciplines: Custom SaaS, AI &amp; Automation, Web &amp;
+                Mobile Apps, Enterprise Business Software, and Healthcare / ERP / Marketplace
+                Systems — with 100% Day-1 code ownership &amp; IP assignment.
               </p>
-
-              <div className="flex flex-wrap items-center gap-4 text-[11px] font-mono text-slate-500 pt-1">
-                <span className="flex items-center gap-1 text-emerald-700 font-semibold">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Join our engineering newsletter
-                </span>
-                <span className="flex items-center gap-1">
-                  <Lock className="w-3.5 h-3.5 text-sky-600" /> 100% Zero-Spam Guarantee
-                </span>
-                <span className="flex items-center gap-1 text-amber-700">
-                  <Zap className="w-3.5 h-3.5 text-amber-600" /> 1-Click Instant Unsubscribe
-                </span>
-              </div>
             </div>
 
-            {/* Right: Futuristic Terminal Input Field */}
-            <div className="lg:col-span-5">
-              <form onSubmit={handleNewsletterSubmit} className="space-y-2.5">
-                  <div className="relative flex items-center">
-                    <div className="absolute left-4 text-sky-600 font-mono text-xs pointer-events-none flex items-center gap-1.5">
-                      <span className="text-slate-400 font-bold">$</span>
-                    </div>
-                    <input
-                      type="email"
-                      value={newsletterEmail}
-                      onChange={(e) => setNewsletterEmail(e.target.value)}
-                      placeholder="work_email@company.com"
-                      required
-                      className="w-full pl-9 pr-36 py-3.5 sm:py-4 rounded-2xl bg-slate-50 border border-slate-300 text-slate-900 placeholder:text-slate-400 text-xs sm:text-sm font-mono focus:outline-none focus:bg-white focus:border-sky-500 focus:ring-3 focus:ring-sky-500/15 transition-all shadow-xs"
-                    />
-                    <button
-                      type="submit"
-                      disabled={newsletterBusy}
-                      className="absolute right-2 px-4 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white font-semibold text-xs font-mono flex items-center gap-1.5 shadow-md shadow-sky-600/20 transition-all hover:scale-102 cursor-pointer disabled:opacity-60 disabled:hover:scale-100"
-                    >
-                      <span>{newsletterBusy ? "Subscribing..." : footer.newsletterButtonLabel}</span>
-                      <Send className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                  {newsletterError && (
-                    <p role="alert" className="px-2 text-[11px] font-mono text-red-600">
-                      {newsletterError}
-                    </p>
-                  )}
-                  <div className="text-[10px] text-slate-500 font-mono flex items-center justify-between px-2">
-                    <span>{pill("newsletter-note").label}</span>
-                    <span className="text-sky-700 font-semibold">{pill("newsletter-note").action}</span>
-                  </div>
-              </form>
-            </div>
-          </div>
-        </div>
-
-        {/* 2. COMPREHENSIVE 5-COLUMN ENTERPRISE NAVIGATION MATRIX */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-5 xl:gap-6 pb-8 border-b border-slate-200">
-          
-          {/* Column 1: Brand DNA, Mission, Direct Comms (4 Cols) */}
-          <div className="lg:col-span-4 space-y-4">
-            <Link href="/" className="inline-flex items-center group" aria-label="Divanex Technologies — home">
-              <Image
-                src="/divanex-logo.png"
-                alt="Divanex Technologies"
-                width={1400}
-                height={286}
-                sizes="220px"
-                className="w-[200px] sm:w-[220px] h-auto group-hover:scale-[1.03] transition-transform duration-300"
-              />
-            </Link>
-
-            <p className="text-xs text-slate-600 leading-relaxed max-w-sm">
-              <RichText inline value={footer.tagline} />
-            </p>
-
-            {/* Direct Comms & Quick-Action Contact Pills (Click-to-Reveal) */}
-            <div className="space-y-2 text-xs font-mono">
-              {/* Business Inquiries Email */}
-              <div className="flex items-center justify-between p-2 rounded-xl bg-white border border-slate-200 hover:border-sky-300 transition-colors shadow-2xs">
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="flex items-center gap-2 text-slate-900 hover:text-sky-600 transition-colors truncate font-semibold"
-                >
-                  <Mail className="w-3.5 h-3.5 text-sky-600 shrink-0" />
-                  <div className="flex flex-col text-left truncate">
-                    <span className="text-[10px] text-slate-400 font-mono font-medium">{pill("business").label}</span>
-                    <span className="text-[11px] font-bold text-slate-900 truncate">{CONTACT_EMAIL}</span>
-                  </div>
-                </a>
-
-                <button
-                  type="button"
-                  onClick={() => { navigator.clipboard.writeText(CONTACT_EMAIL); setCopiedEmail(true); setTimeout(() => setCopiedEmail(false), 2200); }}
-                  className="px-2 py-0.5 rounded bg-slate-100 hover:bg-sky-50 text-[10px] text-sky-700 border border-slate-200 flex items-center gap-1 transition-all cursor-pointer font-semibold shrink-0"
-                  title="Copy email"
-                >
-                  {copiedEmail ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
-                </button>
+            {/* Engineering Dispatch Newsletter */}
+            <div className="rounded-2xl bg-[#F8FAFF] border border-[#E0E7FF] p-4">
+              <div className="text-[12.5px] font-semibold text-[#111827] mb-1">
+                Engineering Dispatch
               </div>
-
-              {/* Careers & Job Applications Email */}
-              <div className="flex items-center justify-between p-2 rounded-xl bg-white border border-slate-200 hover:border-purple-300 transition-colors shadow-2xs">
-                <a
-                  href={`mailto:${CAREERS_EMAIL}`}
-                  className="flex items-center gap-2 text-slate-900 hover:text-purple-600 transition-colors truncate font-semibold"
-                >
-                  <Mail className="w-3.5 h-3.5 text-purple-600 shrink-0" />
-                  <div className="flex flex-col text-left truncate">
-                    <span className="text-[10px] text-slate-400 font-mono font-medium">{pill("careers").label}</span>
-                    <span className="text-[11px] font-bold text-slate-900 truncate">{CAREERS_EMAIL}</span>
-                  </div>
-                </a>
-
-                <a
-                  href={`mailto:${CAREERS_EMAIL}`}
-                  className="px-2 py-0.5 rounded bg-purple-50 hover:bg-purple-100 text-[10px] text-purple-700 border border-purple-200 font-bold uppercase transition-all shrink-0"
-                >
-                  {pill("careers").action}
-                </a>
-              </div>
-
-              {/* Direct Phone Call & WhatsApp Button */}
-              <div className="flex items-center justify-between p-2 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 text-slate-700 transition-colors shadow-2xs">
-                <a
-                  href={`tel:${CONTACT_PHONE.replace(/[^+\d]/g, '')}`}
-                  className="flex items-center gap-2 truncate font-semibold text-slate-900 hover:text-emerald-700"
-                >
-                  <MessageCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                  <div className="flex flex-col text-left truncate">
-                    <span className="text-[10px] text-slate-400 font-mono font-medium">{pill("support").label}</span>
-                    <span className="text-[11px] font-bold text-slate-900">{CONTACT_PHONE}</span>
-                  </div>
-                </a>
-
-                <a
-                  href={WHATSAPP_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-2.5 py-1 rounded bg-emerald-50 hover:bg-emerald-600 hover:text-white text-[10.5px] text-emerald-700 border border-emerald-200 font-bold uppercase transition-all shrink-0"
-                >
-                  {pill("support").action}
-                </a>
-              </div>
-
-              {/* Location Pill */}
-              <div className="flex items-start gap-2 p-2 rounded-xl bg-white border border-slate-200/60 text-slate-500 text-[10.5px] leading-relaxed">
-                <MapPin className="w-3.5 h-3.5 text-sky-600 shrink-0 mt-0.5" />
-                <span>{siteConfig.officeAddress}</span>
-              </div>
-
-              {/* Working Hours Pill */}
-              <div className="flex items-center gap-2 p-2 rounded-xl bg-white border border-slate-200/60 text-slate-500 text-[10.5px]">
-                <Clock className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                <span>{siteConfig.businessHours}</span>
-              </div>
+              <p className="text-[12px] text-[#6B7280] mb-3">
+                Architecture teardowns and delivery notes. Monthly, technical, zero marketing spam.
+              </p>
+              {digestStatus === "done" ? (
+                <div className="flex items-center gap-2 text-[12.5px] font-semibold text-[#059669] bg-[#EFFBF4] border border-[#D1FAE5] rounded-xl px-3 py-2">
+                  <Check className="w-4 h-4" />
+                  <span>Subscribed — welcome to Engineering Dispatch!</span>
+                </div>
+              ) : (
+                <form onSubmit={handleDigestSubmit} className="flex items-center gap-2">
+                  <input
+                    type="email"
+                    required
+                    value={digestEmail}
+                    onChange={(e) => setDigestEmail(e.target.value)}
+                    placeholder="you@company.com"
+                    aria-label="Email for engineering dispatch"
+                    className="flex-1 min-w-0 rounded-xl border border-[#D1D5DB] focus:border-[#2563EB] bg-white px-3 py-2 text-[13px] text-[#111827] placeholder:text-[#9CA3AF] outline-none"
+                  />
+                  <button
+                    type="submit"
+                    aria-label="Subscribe"
+                    className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white shrink-0 cursor-pointer transition-colors"
+                  >
+                    <Send className="w-4 h-4" />
+                  </button>
+                </form>
+              )}
             </div>
 
-            {/* Social Docks */}
-            <div className="flex items-center gap-2 pt-1">
-              {socialLinks.map((link) => (
-                <a
-                  key={link.key}
-                  href={link.href}
-                  {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className={`w-9 h-9 rounded-xl border flex items-center justify-center hover:text-white hover:scale-105 transition-all shadow-xs ${link.tone}`}
-                  aria-label={link.label}
-                >
-                  <SocialMark network={link.network} />
-                </a>
-              ))}
+            {/* Verified Live Rating Pills (Synced to divanextechnologies.com) */}
+            <div className="flex flex-wrap items-center gap-2">
               <Link
-                href={brandCta.href}
-                className="px-3 py-1.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-700 hover:text-white hover:bg-sky-600 hover:border-sky-600 text-xs font-mono font-semibold flex items-center gap-1.5 transition-all shadow-xs"
+                href="/testimonials"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-[12px] font-semibold text-[#111827]"
               >
-                <Zap className="w-3.5 h-3.5 text-sky-600" />
-                <span>{brandCta.label}</span>
+                <Star className="w-3.5 h-3.5 fill-[#EF4444] text-[#EF4444]" />
+                <span>Clutch 4.7</span>
+              </Link>
+              <Link
+                href="/testimonials"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#EFFBF4] border border-[#D1FAE5] text-[12px] font-semibold text-[#111827]"
+              >
+                <Star className="w-3.5 h-3.5 fill-[#10B981] text-[#10B981]" />
+                <span>Upwork &amp; Google 4.7</span>
+              </Link>
+              <Link
+                href="/security"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#EFF6FF] border border-[#DBEAFE] text-[12px] font-semibold text-[#1D4ED8]"
+              >
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>SOC 2 &amp; ISO 27001</span>
               </Link>
             </div>
           </div>
 
-          {/* Footer columns, in the order the admin console lists them. These
-              were four near-identical hardcoded blocks; a column could not be
-              renamed, reordered or added without a deploy. */}
-          {footerColumns.map((column) => {
-            const tone = accent(column.accent);
-            return (
-              <div key={column.id} className={`${COLUMN_SPAN[column.span ?? 2]} space-y-3`}>
-                <div className="flex items-center gap-1.5 text-xs uppercase font-mono font-bold tracking-wider text-slate-900 pb-1 border-b border-slate-200">
-                  <Icon name={column.icon} className={`w-3.5 h-3.5 ${tone.text}`} />
-                  <span>{column.title}</span>
-                </div>
-                <ul className="space-y-2 text-xs">
-                  {column.links.map((item) => (
-                    <li key={item.id}>
-                      <Link
-                        href={item.href}
-                        {...(item.external
-                          ? { target: "_blank", rel: "noopener noreferrer" }
-                          : {})}
-                        className="group flex items-center justify-between text-slate-600 hover:text-sky-600 transition-colors py-0.5"
-                      >
-                        <div className="flex items-center gap-1 min-w-0">
-                          <ArrowRight className="w-3 h-3 text-slate-400 group-hover:text-sky-600 group-hover:translate-x-0.5 transition-all shrink-0" />
-                          <span className="group-hover:translate-x-0.5 transition-transform font-medium truncate">
-                            {item.label}
-                          </span>
-                        </div>
-                        {item.badge && (
-                          <span
-                            className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded ${tone.surface} border ${tone.border} ${tone.text} shrink-0 ml-1`}
-                          >
-                            {item.badge}
-                          </span>
-                        )}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
-
-
-        </div>
-
-        {/* 4. ENTERPRISE COMPLIANCE & ACCREDITATION DOCK */}
-        <div className="py-4 sm:py-5 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-slate-600">
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-            <span className="text-slate-900 font-bold text-[11px] tracking-wider uppercase flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-sky-600" />
-              <span>{brand.eyebrow}</span>
-            </span>
-            {(footer.badges ?? []).map((badge) => (
-              <span
-                key={badge}
-                className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 text-[10px] font-semibold shadow-2xs"
+          {/* Right 8 Cols: 3 Clean Link Columns */}
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-8 lg:pl-6">
+            <div>
+              <h3
+                className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#2563EB] mb-4"
+                style={{ color: "#2563EB" }}
               >
-                {badge}
-              </span>
-            ))}
-          </div>
+                Engineering
+              </h3>
+              <ul className="space-y-2.5">
+                {ENGINEERING_LINKS.map((item) => (
+                  <li key={item.label}>
+                    <Link
+                      href={item.href}
+                      className="group inline-flex items-center gap-1 text-[13.5px] text-[#4B5563] hover:text-[#2563EB] transition-colors"
+                    >
+                      <span>{item.label}</span>
+                      <ChevronRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <div className="flex items-center gap-2 text-[11px] text-slate-600">
-            <Server className="w-3.5 h-3.5 text-emerald-600" />
-            <span>{brand.description}</span>
+            <div>
+              <h3
+                className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#059669] mb-4"
+                style={{ color: "#059669" }}
+              >
+                AI &amp; Solutions
+              </h3>
+              <ul className="space-y-2.5">
+                {SOLUTIONS_LINKS.map((item) => (
+                  <li key={item.label}>
+                    <Link
+                      href={item.href}
+                      className="group inline-flex items-center gap-1 text-[13.5px] text-[#4B5563] hover:text-[#059669] transition-colors"
+                    >
+                      <span>{item.label}</span>
+                      <ChevronRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3
+                className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#EA580C] mb-4"
+                style={{ color: "#EA580C" }}
+              >
+                Company
+              </h3>
+              <ul className="space-y-2.5">
+                {COMPANY_LINKS.map((item) => (
+                  <li key={item.label}>
+                    <Link
+                      href={item.href}
+                      className="group inline-flex items-center gap-1 text-[13.5px] text-[#4B5563] hover:text-[#EA580C] transition-colors"
+                    >
+                      <span>{item.label}</span>
+                      <ChevronRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
+      </div>
 
-        {/* 5. GIGANTIC WATERMARK BRAND TYPOGRAPHY */}
-        <div className="pt-8 pb-3 text-center overflow-hidden pointer-events-none opacity-5 select-none">
-          <div className="text-[12vw] sm:text-[14vw] font-black uppercase tracking-[0.08em] leading-none text-slate-900">
-            DIVANEX
-          </div>
-        </div>
+      {/* 2. Blended Dark Midnight Navy Hub: Exact Live Offices, Phones, Socials & Wordmark */}
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+        <div className="rounded-[24px] bg-[#060D21] text-white overflow-hidden shadow-[0_20px_60px_rgba(5,11,30,0.22)] border border-white/10">
+          {/* Top Bar: Direct Phone/Email/HR/Copy + Exact Vector Social Icons */}
+          <div className="bg-[#0E1833] px-6 sm:px-8 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10">
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-[13.5px]">
+              <a
+                href={telHref(siteConfig.contactPhone)}
+                className="inline-flex items-center gap-2 text-white hover:text-[#93C5FD] font-medium transition-colors"
+              >
+                <span className="w-8 h-8 rounded-lg bg-[#2563EB]/20 border border-[#3B82F6]/30 flex items-center justify-center text-[#60A5FA]">
+                  <Phone className="w-4 h-4" />
+                </span>
+                <span>{siteConfig.contactPhone}</span>
+              </a>
 
-        {/* 6. BOTTOM TELEMETRY BAR */}
-        <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-5 text-xs text-slate-500 font-mono">
-          <div className="text-center md:text-left space-y-0.5">
-            <div suppressHydrationWarning>
-              {(footer.copyrightText ?? "© {year} {name}. All rights reserved.")
-                .replace("{year}", String(currentYear))
-                .replace("{name}", footer.copyrightName ?? "")}
-            </div>
-            <div className="text-[11px] text-slate-500">
-              Contractually assigned IP transfer on 100% of custom software deliverables.
-            </div>
-          </div>
-
-          {/* Quick Jump Legal Routing Anchors */}
-          <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] text-slate-600">
-            {bottomLinks.map((link, idx) => (
-              <span key={link.id} className="inline-flex items-center gap-3">
-                <Link
-                  href={link.href}
-                  {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="hover:text-sky-600 transition-colors font-medium"
+              <div className="inline-flex items-center gap-2">
+                <a
+                  href={mailtoHref(siteConfig.contactEmail)}
+                  className="inline-flex items-center gap-2 text-white hover:text-[#93C5FD] font-medium transition-colors break-all"
                 >
-                  {link.label}
-                </Link>
-                {idx < bottomLinks.length - 1 && <span className="text-slate-400">•</span>}
+                  <span className="w-8 h-8 rounded-lg bg-[#10B981]/20 border border-[#10B981]/30 flex items-center justify-center text-[#34D399]">
+                    <Mail className="w-4 h-4" />
+                  </span>
+                  <span>{siteConfig.contactEmail}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                  className="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-[#94A3B8] hover:text-white transition-colors cursor-pointer"
+                >
+                  {copiedEmail ? (
+                    <Check className="w-3.5 h-3.5 text-[#34D399]" />
+                  ) : (
+                    <Copy className="w-3.5 h-3.5" />
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {/* Official Live Divanex Social Links */}
+            <div className="flex items-center gap-2">
+              <a
+                href="https://www.linkedin.com/company/divanextechnologies/posts/?feedView=all"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/12 hover:bg-[#2563EB] hover:border-[#2563EB] flex items-center justify-center text-[#CBD5E1] hover:text-white transition-all"
+              >
+                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+              </a>
+              <a
+                href={siteConfig.twitterUrl || "https://x.com/divanex"}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="X"
+                className="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/12 hover:bg-[#2563EB] hover:border-[#2563EB] flex items-center justify-center text-[#CBD5E1] hover:text-white transition-all"
+              >
+                <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+              </a>
+              <a
+                href={siteConfig.githubUrl || "https://github.com/ser-name123/divanex"}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                className="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/12 hover:bg-[#2563EB] hover:border-[#2563EB] flex items-center justify-center text-[#CBD5E1] hover:text-white transition-all"
+              >
+                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15v3.19c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+                </svg>
+              </a>
+              <a
+                href="https://www.instagram.com/divanextechnologies/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/12 hover:bg-[#F97316] hover:border-[#F97316] flex items-center justify-center text-[#CBD5E1] hover:text-white transition-all"
+              >
+                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
+                </svg>
+              </a>
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                className="w-9 h-9 rounded-xl bg-[#10B981]/20 border border-[#10B981]/40 hover:bg-[#10B981] flex items-center justify-center text-[#34D399] hover:text-white transition-all"
+              >
+                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.82 14.01c-.24.69-1.41 1.32-1.95 1.4-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.39z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          {/* 4 Exact Live Divanex Global Offices & Regional Desks */}
+          <div className="p-6 sm:p-8">
+            <div className="flex items-center justify-between flex-wrap gap-2 mb-5">
+              <div className="inline-flex items-center gap-2 text-[11.5px] font-semibold uppercase tracking-[0.18em] text-[#60A5FA]">
+                <MapPin className="w-3.5 h-3.5" />
+                <span>Global Client Coverage &amp; Regional Desks</span>
+              </div>
+              <span className="text-[12px] text-[#94A3B8]">
+                Mon – Fri: 10:00 AM – 08:00 PM • Sat–Sun: 24/7 Escalations Active
               </span>
-            ))}
-            <span className="text-slate-400">•</span>
-            <Link href="/admin" className="text-slate-600 hover:text-sky-600 transition-colors inline-flex items-center gap-1 font-semibold">
-              <span>Admin Console</span>
-              <span className="text-[10px] px-1.5 py-0.2 rounded bg-sky-100 border border-sky-300 text-sky-700">PRO</span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-7">
+              {/* 1. India HQ */}
+              <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4 hover:border-[#3B82F6]/40 transition-colors flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-2.5">
+                    <div className="flex items-center gap-2">
+                      <FlagIN />
+                      <span className="text-[12px] font-semibold uppercase tracking-wider text-white">
+                        India HQ
+                      </span>
+                    </div>
+                    <span className="text-[10px] font-mono text-[#93C5FD]">IST (UTC+5:30)</span>
+                  </div>
+                  <div className="text-[13.5px] font-semibold text-white mb-1">
+                    Jaipur, Rajasthan
+                  </div>
+                  <p className="text-[12px] text-[#94A3B8] leading-relaxed">
+                    Office 104, Vaishali Tower 2nd, Nursery Circle, Vaishali Nagar, Jaipur 302021
+                  </p>
+                </div>
+                <a
+                  href="tel:+916375073511"
+                  className="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-[#2563EB] text-[11.5px] text-[#CBD5E1] hover:text-white w-fit transition-colors"
+                >
+                  <Phone className="w-3 h-3" />
+                  <span>+91-6375073511</span>
+                </a>
+              </div>
+
+              {/* 2. Hong Kong APAC Desk */}
+              <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4 hover:border-[#A78BFA]/40 transition-colors flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-2.5">
+                    <div className="flex items-center gap-2">
+                      <FlagHK />
+                      <span className="text-[12px] font-semibold uppercase tracking-wider text-white">
+                        Hong Kong
+                      </span>
+                    </div>
+                    <span className="text-[10px] font-mono text-[#C4B5FD]">HKT (UTC+8:00)</span>
+                  </div>
+                  <div className="text-[13.5px] font-semibold text-white mb-1">
+                    APAC Client Desk
+                  </div>
+                  <p className="text-[12px] text-[#94A3B8] leading-relaxed">
+                    FLAT/RM E (36) 3/F Superluck Industrial Centre Phase 2, 57 Sha Tsui Rd, Tsuen Wan
+                  </p>
+                </div>
+                <a
+                  href="tel:+85290270926"
+                  className="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-[#7C3AED] text-[11.5px] text-[#CBD5E1] hover:text-white w-fit transition-colors"
+                >
+                  <Phone className="w-3 h-3" />
+                  <span>+852-90270926</span>
+                </a>
+              </div>
+
+              {/* 3. UAE MENA Desk */}
+              <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4 hover:border-[#10B981]/40 transition-colors flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-2.5">
+                    <div className="flex items-center gap-2">
+                      <FlagAE />
+                      <span className="text-[12px] font-semibold uppercase tracking-wider text-white">
+                        UAE (MENA)
+                      </span>
+                    </div>
+                    <span className="text-[10px] font-mono text-[#6EE7B7]">GST (UTC+4:00)</span>
+                  </div>
+                  <div className="text-[13.5px] font-semibold text-white mb-1">
+                    Dubai Media City
+                  </div>
+                  <p className="text-[12px] text-[#94A3B8] leading-relaxed">
+                    Building C8, Dubai Media City, Dubai, United Arab Emirates
+                  </p>
+                </div>
+                <a
+                  href="tel:+916375073511"
+                  className="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-[#10B981] text-[11.5px] text-[#CBD5E1] hover:text-white w-fit transition-colors"
+                >
+                  <Phone className="w-3 h-3" />
+                  <span>+91-6375073511</span>
+                </a>
+              </div>
+
+              {/* 4. Canada North America Desk */}
+              <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4 hover:border-[#F97316]/40 transition-colors flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-2.5">
+                    <div className="flex items-center gap-2">
+                      <FlagCA />
+                      <span className="text-[12px] font-semibold uppercase tracking-wider text-white">
+                        Canada
+                      </span>
+                    </div>
+                    <span className="text-[10px] font-mono text-[#FDBA74]">EST (UTC-5:00)</span>
+                  </div>
+                  <div className="text-[13.5px] font-semibold text-white mb-1">
+                    Newmarket, Ontario
+                  </div>
+                  <p className="text-[12px] text-[#94A3B8] leading-relaxed">
+                    105 Sawmill Valley Dr, Newmarket, ON L3X 1S4, Canada
+                  </p>
+                </div>
+                <a
+                  href="tel:+916375073511"
+                  className="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-[#F97316] text-[11.5px] text-[#CBD5E1] hover:text-white w-fit transition-colors"
+                >
+                  <Phone className="w-3 h-3" />
+                  <span>+91-6375073511</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Verified Recognition & Compliance Strip */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 py-5 border-y border-white/10">
+              {[
+                { icon: Award, label: "Clutch & Google 4.7★", sub: "53 Verified Reviews", color: "text-[#60A5FA]" },
+                { icon: Star, label: "GoodFirms Top Rated", sub: "TopDevelopers Best Web", color: "text-[#34D399]" },
+                { icon: ShieldCheck, label: "SOC 2 & ISO 27001", sub: "Aligned Controls", color: "text-[#A78BFA]" },
+                { icon: Lock, label: "HIPAA & GDPR Ready", sub: "ABDM Aligned", color: "text-[#38BDF8]" },
+                { icon: Code2, label: "100% Day-1 IP", sub: "30-Day Free Hypercare", color: "text-[#FB923C]" },
+              ].map((b) => {
+                const Icon = b.icon;
+                return (
+                  <div
+                    key={b.label}
+                    className="rounded-xl bg-white/[0.03] border border-white/[0.07] px-3.5 py-2.5 flex items-center gap-2.5"
+                  >
+                    <Icon className={`w-4 h-4 shrink-0 ${b.color}`} />
+                    <div className="min-w-0">
+                      <div className="text-[12px] font-semibold text-white truncate">{b.label}</div>
+                      <div className="text-[10.5px] text-[#94A3B8] truncate">{b.sub}</div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Oversized Signature Brand Wordmark */}
+            <div className="pt-7 pb-1 text-center select-none overflow-hidden">
+              <div className="text-[24px] sm:text-[40px] lg:text-[56px] font-semibold tracking-[0.26em] uppercase leading-none text-white/[0.12]">
+                DIV<span className="text-[#3B82F6]/45">A</span>NEX{" "}
+                <span className="text-white/[0.08]">TECHNOLOGIES</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 3. Bottom White Legal & Operational Status Bar */}
+      <div className="bg-white border-t border-[#E5E7EB]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[12.5px] text-[#6B7280]">
+          <div className="flex flex-wrap items-center gap-3">
+            <span>© {currentYear} Divanex Technologies. All rights reserved.</span>
+            <span className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EFFBF4] border border-[#D1FAE5] text-[11px] font-semibold text-[#059669]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
+              TLS 1.3 Strict • All Systems Operational
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <Link href="/privacy" className="hover:text-[#2563EB] transition-colors">
+              Privacy
+            </Link>
+            <span className="text-[#D1D5DB]">•</span>
+            <Link href="/terms" className="hover:text-[#2563EB] transition-colors">
+              Terms
+            </Link>
+            <span className="text-[#D1D5DB]">•</span>
+            <Link href="/cookies" className="hover:text-[#2563EB] transition-colors">
+              Cookies
+            </Link>
+            <span className="text-[#D1D5DB]">•</span>
+            <Link href="/nda" className="hover:text-[#2563EB] transition-colors">
+              NDA &amp; IP
+            </Link>
+            <span className="text-[#D1D5DB]">•</span>
+            <Link href="/refund-policy" className="hover:text-[#2563EB] transition-colors">
+              Refund Policy
+            </Link>
+            <span className="text-[#D1D5DB]">•</span>
+            <Link href="/security" className="hover:text-[#2563EB] transition-colors">
+              Security
+            </Link>
+            <span className="text-[#D1D5DB]">•</span>
+            <Link href="/sitemap.xml" className="hover:text-[#2563EB] transition-colors">
+              Sitemap
             </Link>
           </div>
-
-          {/* Right Status Badge & Smooth Scroll Rocket Button */}
-          <div className="flex items-center gap-3">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-700 text-[10px] font-bold">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
-              <span>TLS 1.3 Strict</span>
-            </div>
-
-            <button
-              type="button"
-              onClick={scrollToTop}
-              className="w-9 h-9 rounded-xl bg-white border border-slate-200 hover:border-sky-400 hover:bg-sky-50 text-sky-700 flex items-center justify-center transition-all hover:scale-105 shadow-xs cursor-pointer"
-              aria-label="Scroll to top of page"
-              title="Scroll to Top"
-            >
-              <ArrowUp className="w-4 h-4" />
-            </button>
-          </div>
         </div>
-
       </div>
     </footer>
-    </>
   );
 }

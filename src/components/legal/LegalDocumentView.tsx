@@ -5,8 +5,6 @@ import { ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import PageHeader from "@/components/PageHeader";
 import Footer from "@/components/Footer";
-import CustomCursor from "@/components/CustomCursor";
-import NeuralBackground from "@/components/NeuralBackground";
 import ScrollObserver from "@/components/ScrollObserver";
 import RichText from "@/components/RichText";
 import { Icon } from "@/lib/iconRegistry";
@@ -70,16 +68,14 @@ export default function LegalDocumentView({
   const sections = document.sections || [];
 
   return (
-    <div className="relative min-h-screen bg-[#f7f9f9] text-slate-900 selection:bg-sky-500 selection:text-white overflow-x-hidden">
-      <NeuralBackground />
-      <CustomCursor />
+    <div className="relative min-h-screen bg-white text-[#111827] selection:bg-[#2563EB] selection:text-white overflow-x-hidden">
       <ScrollObserver />
       <Navbar />
 
       <main>
         <PageHeader route={route} />
 
-        <section id="policy" className="scroll-mt-24 py-16 sm:py-20 max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12">
+        <div id="policy" className="scroll-mt-24 py-16 sm:py-20 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
             <div className="lg:col-span-4 space-y-6">
               <div className="sticky top-28 space-y-6">
@@ -180,7 +176,7 @@ export default function LegalDocumentView({
               )}
             </div>
           </div>
-        </section>
+        </div>
       </main>
 
       <Footer />

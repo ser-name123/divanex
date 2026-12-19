@@ -58,178 +58,117 @@
   --color-divanex-surface: #f7f9f9;
   --color-divanex-ink: #0a1130;
 
-  /* ---- NAVY ramp — maps blue / indigo / purple / violet / fuchsia / pink - */
-  --color-blue-50: #f2f5fb;
-  --color-blue-100: #e2e8f5;
-  --color-blue-200: #c3cde8;
-  --color-blue-300: #94a6d2;
-  --color-blue-400: #5e77b4;
-  --color-blue-500: #3a5296;
-  --color-blue-600: #26397a;
-  --color-blue-700: #1a2a60;
-  --color-blue-800: #0e1a4a;
-  --color-blue-900: #060f3d;
-  --color-blue-950: #000838;
+  /* ---- ROYAL BLUE ramp — primary brand accent (#2563EB) ----------------- */
+  --color-blue-50: #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-blue-200: #bfdbfe;
+  --color-blue-300: #93c5fd;
+  --color-blue-400: #60a5fa;
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #2563eb;
+  --color-blue-700: #1d4ed8;
+  --color-blue-800: #1e40af;
+  --color-blue-900: #0a1638;
+  --color-blue-950: #050b1e;
 
-  --color-indigo-50: #f2f5fb;
-  --color-indigo-100: #e0e7f4;
-  --color-indigo-200: #bfcce5;
-  --color-indigo-300: #8ea3cd;
-  --color-indigo-400: #5771ad;
-  --color-indigo-500: #344c8e;
-  --color-indigo-600: #213473;
-  --color-indigo-700: #16265b;
-  --color-indigo-800: #0c1746;
-  --color-indigo-900: #050d39;
-  --color-indigo-950: #000630;
+  --color-indigo-50: #eef2ff;
+  --color-indigo-100: #e0e7ff;
+  --color-indigo-200: #c7d2fe;
+  --color-indigo-300: #a5b4fc;
+  --color-indigo-400: #818cf8;
+  --color-indigo-500: #6366f1;
+  --color-indigo-600: #4f46e5;
+  --color-indigo-700: #4338ca;
+  --color-indigo-800: #3730a3;
+  --color-indigo-900: #0d1833;
+  --color-indigo-950: #050b1e;
 
-  --color-purple-50: #f3f5fb;
-  --color-purple-100: #e4e8f5;
-  --color-purple-200: #c7cfe9;
-  --color-purple-300: #9aa9d4;
-  --color-purple-400: #667ab7;
-  --color-purple-500: #43569a;
-  --color-purple-600: #2e3e7e;
-  --color-purple-700: #202f64;
-  --color-purple-800: #131f4d;
-  --color-purple-900: #09133f;
-  --color-purple-950: #020a35;
+  /* ---- SKY / CYAN mapped cleanly to Royal Blue for site-wide cohesion --- */
+  --color-sky-50: #eff6ff;
+  --color-sky-100: #dbeafe;
+  --color-sky-200: #bfdbfe;
+  --color-sky-300: #93c5fd;
+  --color-sky-400: #60a5fa;
+  --color-sky-500: #3b82f6;
+  --color-sky-600: #2563eb;
+  --color-sky-700: #1d4ed8;
+  --color-sky-800: #1e40af;
+  --color-sky-900: #0a1638;
+  --color-sky-950: #050b1e;
 
-  --color-violet-50: #f3f5fb;
-  --color-violet-100: #e4e8f5;
-  --color-violet-200: #c7cfe9;
-  --color-violet-300: #9aa9d4;
-  --color-violet-400: #667ab7;
-  --color-violet-500: #43569a;
-  --color-violet-600: #2e3e7e;
-  --color-violet-700: #202f64;
-  --color-violet-800: #131f4d;
-  --color-violet-900: #09133f;
-  --color-violet-950: #020a35;
+  --color-cyan-50: #eff6ff;
+  --color-cyan-100: #dbeafe;
+  --color-cyan-200: #bfdbfe;
+  --color-cyan-300: #93c5fd;
+  --color-cyan-400: #60a5fa;
+  --color-cyan-500: #3b82f6;
+  --color-cyan-600: #2563eb;
+  --color-cyan-700: #1d4ed8;
+  --color-cyan-800: #1e40af;
+  --color-cyan-900: #0a1638;
+  --color-cyan-950: #050b1e;
 
-  --color-fuchsia-50: #f3f5fb;
-  --color-fuchsia-100: #e4e8f5;
-  --color-fuchsia-200: #c7cfe9;
-  --color-fuchsia-300: #9aa9d4;
-  --color-fuchsia-400: #667ab7;
-  --color-fuchsia-500: #43569a;
-  --color-fuchsia-600: #2e3e7e;
-  --color-fuchsia-700: #202f64;
-  --color-fuchsia-800: #131f4d;
-  --color-fuchsia-900: #09133f;
-  --color-fuchsia-950: #020a35;
+  --color-teal-50: #effbf4;
+  --color-teal-100: #d1fae5;
+  --color-teal-200: #a7f3d0;
+  --color-teal-300: #6ee7b7;
+  --color-teal-400: #34d399;
+  --color-teal-500: #10b981;
+  --color-teal-600: #059669;
+  --color-teal-700: #047857;
+  --color-teal-800: #065f46;
+  --color-teal-900: #064e3b;
+  --color-teal-950: #022c22;
 
-  --color-pink-50: #f3f5fb;
-  --color-pink-100: #e4e8f5;
-  --color-pink-200: #c7cfe9;
-  --color-pink-300: #9aa9d4;
-  --color-pink-400: #667ab7;
-  --color-pink-500: #43569a;
-  --color-pink-600: #2e3e7e;
-  --color-pink-700: #202f64;
-  --color-pink-800: #131f4d;
-  --color-pink-900: #09133f;
-  --color-pink-950: #020a35;
+  /* ---- EMERALD / GREEN ramp (#10B981) ----------------------------------- */
+  --color-emerald-50: #effbf4;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-emerald-800: #065f46;
+  --color-emerald-900: #064e3b;
+  --color-emerald-950: #022c22;
 
-  /* ---- TEAL ramp — maps sky / cyan / teal ------------------------------- */
-  --color-sky-50: #eefaf8;
-  --color-sky-100: #cef3ee;
-  --color-sky-200: #9ee6de;
-  --color-sky-300: #66d2c8;
-  --color-sky-400: #35b5ac;
-  --color-sky-500: #189a91;
-  --color-sky-600: #0f7670;
-  --color-sky-700: #0f5f5b;
-  --color-sky-800: #114c49;
-  --color-sky-900: #123f3d;
-  --color-sky-950: #042726;
+  --color-green-50: #effbf4;
+  --color-green-100: #d1fae5;
+  --color-green-200: #a7f3d0;
+  --color-green-300: #6ee7b7;
+  --color-green-400: #34d399;
+  --color-green-500: #10b981;
+  --color-green-600: #059669;
+  --color-green-700: #047857;
+  --color-green-800: #065f46;
+  --color-green-900: #064e3b;
+  --color-green-950: #022c22;
 
-  --color-cyan-50: #eefaf8;
-  --color-cyan-100: #cef3ee;
-  --color-cyan-200: #9ee6de;
-  --color-cyan-300: #66d2c8;
-  --color-cyan-400: #35b5ac;
-  --color-cyan-500: #189a91;
-  --color-cyan-600: #0f7670;
-  --color-cyan-700: #0f5f5b;
-  --color-cyan-800: #114c49;
-  --color-cyan-900: #123f3d;
-  --color-cyan-950: #042726;
+  /* ---- WARM ORANGE / AMBER ramp (#F97316) ------------------------------- */
+  --color-amber-50: #fff7ed;
+  --color-amber-100: #ffedd5;
+  --color-amber-200: #fed7aa;
+  --color-amber-300: #fdba74;
+  --color-amber-400: #fb923c;
+  --color-amber-500: #f97316;
+  --color-amber-600: #ea580c;
+  --color-amber-700: #c2410c;
+  --color-amber-800: #9a3412;
+  --color-amber-900: #7c2d12;
+  --color-amber-950: #431407;
 
-  --color-teal-50: #eefaf8;
-  --color-teal-100: #cef3ee;
-  --color-teal-200: #9ee6de;
-  --color-teal-300: #66d2c8;
-  --color-teal-400: #35b5ac;
-  --color-teal-500: #189a91;
-  --color-teal-600: #0f7670;
-  --color-teal-700: #0f5f5b;
-  --color-teal-800: #114c49;
-  --color-teal-900: #123f3d;
-  --color-teal-950: #042726;
-
-  /* ---- GREEN ramp — maps emerald / green / lime / amber / orange / yellow  */
-  --color-emerald-50: #f3f8f2;
-  --color-emerald-100: #e2f0e0;
-  --color-emerald-200: #c6e1c3;
-  --color-emerald-300: #9bcb96;
-  --color-emerald-400: #6fae69;
-  --color-emerald-500: #5c9556;
-  --color-emerald-600: #447541;
-  --color-emerald-700: #385d36;
-  --color-emerald-800: #2f4b2e;
-  --color-emerald-900: #283e28;
-  --color-emerald-950: #122212;
-
-  --color-green-50: #f3f8f2;
-  --color-green-100: #e2f0e0;
-  --color-green-200: #c6e1c3;
-  --color-green-300: #9bcb96;
-  --color-green-400: #6fae69;
-  --color-green-500: #5c9556;
-  --color-green-600: #447541;
-  --color-green-700: #385d36;
-  --color-green-800: #2f4b2e;
-  --color-green-900: #283e28;
-  --color-green-950: #122212;
-
-  --color-lime-50: #f3f8f2;
-  --color-lime-100: #e2f0e0;
-  --color-lime-200: #c6e1c3;
-  --color-lime-300: #9bcb96;
-  --color-lime-400: #6fae69;
-  --color-lime-500: #5c9556;
-  --color-lime-600: #447541;
-  --color-lime-700: #385d36;
-  --color-lime-800: #2f4b2e;
-  --color-lime-900: #283e28;
-  --color-lime-950: #122212;
-
-  /* amber / orange / yellow were the old warm accent — folded into the      */
-  /* logo's green so nothing off-brand survives anywhere in the UI.          */
-  --color-amber-50: #f4f8f1;
-  --color-amber-100: #e6f0df;
-  --color-amber-200: #cee2c2;
-  --color-amber-300: #a8cc97;
-  --color-amber-400: #7db26c;
-  --color-amber-500: #5c9556;
-  --color-amber-600: #4a7c43;
-  --color-amber-700: #3b6337;
-  --color-amber-800: #314f2e;
-  --color-amber-900: #2a4128;
-  --color-amber-950: #142413;
-
-  --color-orange-50: #f4f8f1;
-  --color-orange-100: #e6f0df;
-  --color-orange-200: #cee2c2;
-  --color-orange-300: #a8cc97;
-  --color-orange-400: #7db26c;
-  --color-orange-500: #5c9556;
-  --color-orange-600: #4a7c43;
-  --color-orange-700: #3b6337;
-  --color-orange-800: #314f2e;
-  --color-orange-900: #2a4128;
-  --color-orange-950: #142413;
+  --color-orange-50: #fff7ed;
+  --color-orange-100: #ffedd5;
+  --color-orange-200: #fed7aa;
+  --color-orange-300: #fdba74;
+  --color-orange-400: #fb923c;
+  --color-orange-500: #f97316;
+  --color-orange-600: #ea580c;
+  --color-orange-700: #c2410c;
+  --color-orange-800: #9a3412;
+  --color-orange-900: #7c2d12;
+  --color-orange-950: #431407;
 
   --color-yellow-50: #f4f8f1;
   --color-yellow-100: #e6f0df;
@@ -337,11 +276,17 @@ body {
   background: #eef0f2;
 }
 
-/* Typography Base - Enforce weight 600 maximum for all headings across entire website */
-h1, h2, h3, h4, h5, h6,
-h1 *, h2 *, h3 *, h4 *, h5 *, h6 *,
-.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6,
-.hero-title, .section-title, .page-title,
+/* Typography Base - Clean, lighter editorial heading weights across the website */
+h1, h2,
+h1 *, h2 *,
+.prose h1, .prose h2,
+.hero-title, .section-title, .page-title {
+  font-weight: 400 !important;
+}
+
+h3, h4, h5, h6,
+h3 *, h4 *, h5 *, h6 *,
+.prose h3, .prose h4, .prose h5, .prose h6,
 [class*="text-lg"][class*="font-bold"],
 [class*="text-xl"][class*="font-bold"],
 [class*="text-2xl"][class*="font-bold"],
@@ -363,13 +308,13 @@ h1 *, h2 *, h3 *, h4 *, h5 *, h6 *,
 [class*="text-4xl"][class*="font-black"],
 [class*="text-5xl"][class*="font-black"],
 [class*="text-6xl"][class*="font-black"] {
-  font-weight: 600 !important;
+  font-weight: 500 !important;
 }
 
 @layer base {
   h1 {
     font-size: clamp(1.75rem, 3vw, 2.375rem);
-    font-weight: 600 !important;
+    font-weight: 400 !important;
     line-height: 1.2;
     letter-spacing: -0.02em;
     color: #0a1130;
@@ -377,7 +322,7 @@ h1 *, h2 *, h3 *, h4 *, h5 *, h6 *,
 
   h2 {
     font-size: clamp(1.35rem, 2.4vw, 1.875rem);
-    font-weight: 600 !important;
+    font-weight: 400 !important;
     line-height: 1.25;
     letter-spacing: -0.015em;
     color: #0a1130;
@@ -385,13 +330,13 @@ h1 *, h2 *, h3 *, h4 *, h5 *, h6 *,
 
   h3 {
     font-size: clamp(1.125rem, 1.8vw, 1.375rem);
-    font-weight: 600 !important;
+    font-weight: 500 !important;
     line-height: 1.3;
     color: #0a1130;
   }
 
   h4, h5, h6 {
-    font-weight: 600 !important;
+    font-weight: 500 !important;
     color: #0a1130;
   }
 }
@@ -416,16 +361,15 @@ h1 *, h2 *, h3 *, h4 *, h5 *, h6 *,
   transform: translateY(-3px);
 }
 
-/* The logo gradient, as text */
+/* Unified Royal Blue → Mint gradient text */
 .gradient-text {
-  background: linear-gradient(135deg, #000838 0%, #0f5f5b 40%, #0f7670 65%, #5c9556 100%);
+  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 55%, #10b981 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Secondary accent wash — the warm (green) end of the mark */
 .gradient-text-orange {
-  background: linear-gradient(135deg, #0f7670 0%, #43885d 50%, #5c9556 100%);
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -639,15 +583,15 @@ main section .space-y-14 > :not([hidden]) ~ :not([hidden]) {
   justify-content: center;
   gap: 0.625rem;
   padding: 0.875rem 1.75rem;
-  border-radius: 1rem;
+  border-radius: 0.75rem;
   font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.025em;
+  letter-spacing: 0.015em;
   color: #ffffff !important;
-  background: linear-gradient(135deg, #0f7670 0%, #2f8767 55%, #5c9556 100%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.35) !important;
-  box-shadow: 0 4px 18px rgba(15, 118, 112, 0.32), 0 2px 6px rgba(10, 17, 48, 0.06) !important;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.32) !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   overflow: hidden;
   cursor: pointer;
 }
@@ -678,10 +622,10 @@ main section .space-y-14 > :not([hidden]) ~ :not([hidden]) {
 
 .btn-futuristic-primary:hover,
 .btn-nav-primary:hover {
-  background: linear-gradient(135deg, #0f5f5b 0%, #276f53 55%, #447541 100%) !important;
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%) !important;
   color: #ffffff !important;
-  box-shadow: 0 6px 24px rgba(15, 118, 112, 0.45) !important;
-  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 26px rgba(37, 99, 235, 0.42) !important;
+  transform: translateY(-2px);
 }
 
 .btn-futuristic-primary:hover *,

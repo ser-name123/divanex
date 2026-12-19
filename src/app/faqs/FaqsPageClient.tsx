@@ -11,16 +11,12 @@ import TimezoneAndCommunicationPolicy from "@/components/faqs/TimezoneAndCommuni
 import DirectSupportChannels from "@/components/faqs/DirectSupportChannels";
 import CtaBanner from "@/components/CtaBanner";
 import Footer from "@/components/Footer";
-import CustomCursor from "@/components/CustomCursor";
-import NeuralBackground from "@/components/NeuralBackground";
 import ScrollObserver from "@/components/ScrollObserver";
 
 export default function FaqsPageClient() {
 
   return (
-    <div className="relative min-h-screen bg-[#f7f9f9] text-slate-900 selection:bg-sky-500 selection:text-white overflow-x-hidden">
-      <NeuralBackground />
-      <CustomCursor />
+    <div className="relative min-h-screen bg-white text-[#111827] selection:bg-[#2563EB] selection:text-white overflow-x-hidden">
       <ScrollObserver />
 
       <Navbar />

@@ -5,9 +5,9 @@ import { useSiteConfig } from "@/context/SiteConfigContext";
 import RichText from "@/components/RichText";
 import Navbar from "@/components/Navbar";
 import PageHeader from "@/components/PageHeader";
+import StandardsMarqueeSection from "@/components/home/StandardsMarqueeSection";
+import CtaBanner from "@/components/CtaBanner";
 import Footer from "@/components/Footer";
-import CustomCursor from "@/components/CustomCursor";
-import NeuralBackground from "@/components/NeuralBackground";
 import ScrollObserver from "@/components/ScrollObserver";
 import { ShieldCheck, Lock, Server, CheckCircle2, Terminal, ArrowRight } from "lucide-react";
 import Link from "next/link";
@@ -82,19 +82,20 @@ export default function SecurityPageClient() {
 
 
   return (
-    <div className="relative min-h-screen bg-[#f7f9f9] text-slate-900 selection:bg-sky-500 selection:text-white overflow-x-hidden">
-      <NeuralBackground />
-      <CustomCursor />
+    <div className="relative min-h-screen bg-white text-[#111827] selection:bg-[#2563EB] selection:text-white overflow-x-hidden">
       <ScrollObserver />
 
       <Navbar />
 
       <main>
-        {/* Section 1: Page Header */}
+        {/* Section 1: Unified Cosmic Navy Header */}
         <PageHeader route="/security" />
 
+        {/* Section 1.5: Global Standards Marquee */}
+        <StandardsMarqueeSection />
+
         {/* Section 2: Four Core Security Pillars */}
-        <section className="py-20 max-w-[1800px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
+        <div className="py-16 sm:py-20 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
             <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-sky-50 text-sky-800 border border-sky-200">
               {heading.eyebrow}
@@ -143,7 +144,7 @@ export default function SecurityPageClient() {
               );
             })}
           </div>
-        </section>
+        </div>
 
         {/* Section 3: Vulnerability Disclosure Program (VDP) */}
         <section id="vdp" className="scroll-mt-24 py-16 bg-slate-50 border-t border-b border-slate-200">
@@ -195,6 +196,8 @@ export default function SecurityPageClient() {
             </div>
           </div>
         </section>
+
+        <CtaBanner route="/security" />
       </main>
 
       <Footer />

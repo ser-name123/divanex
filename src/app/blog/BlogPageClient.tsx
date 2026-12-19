@@ -3,9 +3,8 @@
 import { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import PageHeader from "@/components/PageHeader";
+import CtaBanner from "@/components/CtaBanner";
 import Footer from "@/components/Footer";
-import CustomCursor from "@/components/CustomCursor";
-import NeuralBackground from "@/components/NeuralBackground";
 import ScrollObserver from "@/components/ScrollObserver";
 import { initialBlogPosts, BlogPost } from "@/data/blogData";
 import BlogDirectoryClient from "@/components/blog/BlogDirectoryClient";
@@ -27,19 +26,20 @@ export default function BlogPageClient() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#f7f9f9] text-slate-900 selection:bg-sky-500 selection:text-white overflow-x-hidden">
-      <NeuralBackground />
-      <CustomCursor />
+    <div className="relative min-h-screen bg-white text-[#111827] selection:bg-[#2563EB] selection:text-white overflow-x-hidden">
       <ScrollObserver />
 
       <Navbar />
 
       <main>
-        {/* Section 1: 2-Column Telemetry Header */}
+        {/* Section 1: Unified Cosmic Navy Header */}
         <PageHeader route="/blog" tokens={{ postCount: posts.length }} />
 
         {/* Section 2: Interactive Blog Directory */}
         <BlogDirectoryClient initialPosts={posts} />
+
+        {/* Section 3: Closing Strategy CTA */}
+        <CtaBanner route="/blog" />
       </main>
 
       <Footer />

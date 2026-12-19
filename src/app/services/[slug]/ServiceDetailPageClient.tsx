@@ -42,124 +42,121 @@ export default function ServiceDetailPageClient({ service, related = [] }: Props
 
   return (
     <main className="relative z-10">
-      {/* ======================================================== */}
-      {/* 1. HERO SECTION: 2-COLUMN TELEMETRY MATRIX HUD */}
-      {/* ======================================================== */}
-      <section className="relative pt-24 pb-6 lg:pt-28 lg:pb-8 overflow-hidden bg-white border-b border-slate-200">
-        <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 relative z-10">
-          {/* Breadcrumb Navigation */}
-          <nav className="flex items-center gap-2 text-xs sm:text-sm font-mono text-slate-500 mb-4" aria-label="Breadcrumb">
-            <Link
-              href="/"
-              className="flex items-center gap-1.5 hover:text-sky-700 transition-colors py-1"
-            >
-              <Home className="w-3.5 h-3.5 text-sky-600" />
+      {/* 1. HERO SECTION: UNIFIED COSMIC NAVY 2-COLUMN HEADER */}
+      <div className="relative bg-[#050B1E] text-white overflow-hidden border-b border-white/10">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 60% 50% at 18% 20%, rgba(37,99,235,0.34), transparent 70%), radial-gradient(ellipse 45% 45% at 85% 75%, rgba(16,185,129,0.16), transparent 65%)",
+          }}
+        />
+        <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-32 sm:pt-36 lg:pt-40 pb-14 sm:pb-16">
+          <nav
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/12 text-[12px] text-[#CBD5E1] mb-6"
+            aria-label="Breadcrumb"
+          >
+            <Link href="/" className="inline-flex items-center gap-1.5 hover:text-white">
+              <Home className="w-3.5 h-3.5 text-[#60A5FA]" />
               <span>Home</span>
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-            <Link
-              href="/services"
-              className="hover:text-sky-700 transition-colors py-1"
-            >
-              <span>Services</span>
+            <ChevronRight className="w-3.5 h-3.5 text-white/30" />
+            <Link href="/services" className="hover:text-white">
+              Services
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-            <span className="text-sky-800 font-bold">{service.title}</span>
+            <ChevronRight className="w-3.5 h-3.5 text-white/30" />
+            <span className="text-white font-medium">{service.title}</span>
           </nav>
 
-          {/* 2-Column Responsive Header */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center">
-            {/* Left Column: Title, Description, and CTAs */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-xs font-mono font-bold text-sky-800 shadow-xs">
-                <span className="flex h-2 w-2 relative">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-80"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-sky-600"></span>
-                </span>
-                <Sparkles className="w-3.5 h-3.5 text-sky-600" />
-                <span className="tracking-wider uppercase">{service.badge}</span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-7 space-y-5">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#2563EB]/20 border border-[#3B82F6]/35 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[#93C5FD]">
+                <span className="w-2 h-2 rounded-full bg-[#34D399] animate-pulse" />
+                <Sparkles className="w-3.5 h-3.5 text-[#60A5FA]" />
+                <span>{service.badge}</span>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-semibold tracking-tight leading-[1.18]">
-                <span className="block text-slate-900">{service.title}</span>
+              <h1
+                className="text-[34px] sm:text-[44px] lg:text-[52px] tracking-[-0.025em] leading-[1.12] text-white"
+                style={{ color: "#FFFFFF" }}
+              >
+                <span className="block">{service.title}</span>
                 {service.titleHighlight && (
-                  <span className="block gradient-text font-semibold mt-1">{service.titleHighlight}</span>
+                  <span className="block mt-1 bg-gradient-to-r from-[#60A5FA] via-[#93C5FD] to-[#34D399] bg-clip-text text-transparent">
+                    {service.titleHighlight}
+                  </span>
                 )}
               </h1>
 
-              <p className="text-slate-600 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl font-normal">
+              <p className="text-[#CBD5E1] text-[15.5px] sm:text-[17px] leading-[1.7] max-w-[660px]">
                 {service.metaDescription}
               </p>
 
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <Link
                   href="/contact"
-                  className="btn-futuristic-primary text-xs sm:text-sm !py-3 !px-6 !rounded-xl"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[14.5px] font-semibold shadow-[0_8px_24px_rgba(37,99,235,0.4)] transition-all"
                 >
                   <span>Book a Consultation</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
 
                 <Link
-                  href="/portfolio"
-                  className="btn-futuristic-glass text-xs sm:text-sm !py-3 !px-6 !rounded-xl font-bold"
+                  href="/live-demo"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/25 text-white text-[14.5px] font-medium transition-all"
                 >
-                  <span>View Case Studies</span>
+                  <span>Explore Live Demos</span>
                 </Link>
               </div>
             </div>
 
-            {/* Right Column: 2x2 Telemetry Metric Matrix Card */}
             <div className="lg:col-span-5">
-              <div className="rounded-3xl p-6 sm:p-7 border border-slate-200 bg-slate-50 shadow-lg shadow-sky-950/5 relative overflow-hidden space-y-5">
-                <div className="flex items-center justify-between border-b border-slate-200 pb-4">
+              <div className="rounded-[24px] p-6 sm:p-7 border border-white/12 bg-white/[0.04] backdrop-blur-md shadow-[0_24px_70px_rgba(0,0,0,0.45)] space-y-5">
+                <div className="flex items-center justify-between border-b border-white/10 pb-4">
                   <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-800">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#34D399] animate-pulse" />
+                    <span className="text-[11.5px] font-mono font-semibold uppercase tracking-wider text-[#E2E8F0]">
                       TELEMETRY // {service.title}
                     </span>
                   </div>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold">
+                  <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-[#10B981]/20 border border-[#10B981]/35 text-[#6EE7B7] font-semibold">
                     VERIFIED
                   </span>
                 </div>
 
-                {/* 2x2 Stats Grid */}
                 <div className="grid grid-cols-2 gap-3.5">
                   {service.headerStats.map((stat, idx) => (
                     <div
                       key={idx}
-                      className="p-4 rounded-2xl bg-white border border-slate-200/80 hover:border-sky-300 transition-all space-y-1 shadow-2xs"
+                      className="p-4 rounded-2xl bg-white/[0.05] border border-white/10 hover:border-[#3B82F6]/50 transition-all space-y-1.5"
                     >
-                      <span className="text-[11px] font-bold text-slate-600 block truncate">
+                      <span className="text-[11.5px] font-medium text-[#94A3B8] block truncate">
                         {stat.label}
                       </span>
-                      <div className="text-xl sm:text-2xl font-bold font-mono text-sky-700">
+                      <div className="text-[22px] sm:text-[24px] font-semibold text-white leading-none">
                         {stat.value}
                       </div>
-                      <div className="text-[10px] text-slate-500 truncate font-medium">
-                        {stat.detail}
-                      </div>
+                      <div className="text-[11px] text-[#94A3B8] truncate">{stat.detail}</div>
                     </div>
                   ))}
                 </div>
 
-                <div className="pt-2 border-t border-slate-200 flex items-center justify-between text-xs font-mono">
-                  <div className="flex items-center gap-1.5 text-slate-500">
-                    <span className="text-sky-700 font-bold">&gt;_</span>
-                    <span>IP Ownership:</span>
-                    <span className="text-emerald-700 font-bold">100% Guaranteed</span>
-                  </div>
-                  <Link href="/contact" className="text-sky-700 hover:text-sky-800 font-bold flex items-center gap-1">
+                <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[12px] text-[#94A3B8]">
+                  <span>100% Code &amp; IP Ownership Guaranteed</span>
+                  <Link
+                    href="/contact"
+                    className="text-[#60A5FA] hover:text-white font-semibold inline-flex items-center gap-1"
+                  >
                     <span>Inquire</span>
-                    <ChevronRight className="w-3 h-3" />
+                    <ChevronRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* ======================================================== */}
       {/* 2. INTERACTIVE ARCHITECTURAL BLUEPRINT */}

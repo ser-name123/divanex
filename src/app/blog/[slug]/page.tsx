@@ -2,8 +2,6 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import CustomCursor from "@/components/CustomCursor";
-import NeuralBackground from "@/components/NeuralBackground";
 import ScrollObserver from "@/components/ScrollObserver";
 import { getBlogPosts, getBlogPostBySlug } from "@/lib/blogStore";
 import BlogPostDetailClient from "@/components/blog/BlogPostDetailClient";
@@ -102,7 +100,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
   };
 
   return (
-    <div className="relative min-h-screen bg-[#f7f9f9] text-slate-900 selection:bg-sky-500 selection:text-white overflow-x-hidden">
+    <div className="relative min-h-screen bg-white text-[#111827] selection:bg-[#2563EB] selection:text-white overflow-x-hidden">
       {/* Dynamic SEO JSON-LD Structured Data */}
       <script
         type="application/ld+json"
@@ -118,8 +116,6 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
         }}
       />
 
-      <NeuralBackground />
-      <CustomCursor />
       <ScrollObserver />
 
       {/* Global Navigation */}

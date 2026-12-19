@@ -89,9 +89,9 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   businessHours: "Monday – Friday: 10:00 AM – 08:00 PM (Sat–Sun: Closed)",
 
   githubUrl: "https://github.com/ser-name123/divanex",
-  linkedinUrl: "https://linkedin.com/company/divanex",
+  linkedinUrl: "https://www.linkedin.com/company/divanextechnologies/posts/?feedView=all",
   twitterUrl: "https://x.com/divanex",
-  instagramUrl: "https://instagram.com/divanex",
+  instagramUrl: "https://www.instagram.com/divanextechnologies/",
 
   enableAiChat: true,
   enableMaintenanceBanner: false,

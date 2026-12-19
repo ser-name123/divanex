@@ -10,15 +10,7 @@ export default function PageTransitionManager() {
   const [isNavigating, setIsNavigating] = useState(false);
   const [progress, setProgress] = useState(0);
 
-  // When pathname or searchParams change, conclude the transition
   useEffect(() => {
-    // A fragment in the address bar is the reader's destination, so honour it
-    // rather than jumping to the top and throwing it away. This effect also
-    // runs on first mount, which is how a shared link like /contact#schedule
-    // used to land at the top of the page.
-    //
-    // The target is re-aligned for a moment after arriving: fonts and images
-    // above it settle late, and each one moves it out from under the reader.
     const stopSettling = scrollToHash();
 
     if (!stopSettling) {
@@ -34,7 +26,7 @@ export default function PageTransitionManager() {
       const timer = setTimeout(() => {
         setIsNavigating(false);
         setProgress(0);
-      }, 300);
+      }, 280);
       return () => {
         clearTimeout(timer);
         stopSettling?.();
@@ -44,7 +36,6 @@ export default function PageTransitionManager() {
     return stopSettling ?? undefined;
   }, [pathname, searchParams]);
 
-  // Intercept internal anchor link clicks to show instant loader BEFORE page loads
   useEffect(() => {
     const handleAnchorClick = (e: MouseEvent) => {
       const target = (e.target as HTMLElement).closest("a");
@@ -53,7 +44,6 @@ export default function PageTransitionManager() {
       const href = target.getAttribute("href");
       const targetAttr = target.getAttribute("target");
 
-      // Only handle internal relative links and not anchor hashes or external links
       if (
         href &&
         href.startsWith("/") &&
@@ -74,7 +64,7 @@ export default function PageTransitionManager() {
             setProgress(35);
 
             const p1 = setTimeout(() => setProgress(70), 120);
-            const p2 = setTimeout(() => setProgress(88), 350);
+            const p2 = setTimeout(() => setProgress(88), 320);
 
             return () => {
               clearTimeout(p1);
@@ -82,7 +72,7 @@ export default function PageTransitionManager() {
             };
           }
         } catch {
-          // If URL parsing fails, ignore
+          // Ignore invalid URLs
         }
       }
     };
@@ -97,30 +87,28 @@ export default function PageTransitionManager() {
 
   return (
     <>
-      {/* 1. Top Progress Bar */}
-      <div className="fixed top-0 left-0 right-0 z-[999999] pointer-events-none h-[3px] bg-slate-200/60">
+      {/* 1. Top Royal Blue → Mint Progress Bar */}
+      <div className="fixed top-0 left-0 right-0 z-[999999] pointer-events-none h-[3px] bg-[#050B1E]/20">
         <div
-          className="h-full bg-gradient-to-r from-[#0f7670] via-[#189a91] to-[#5c9556] transition-all duration-300 ease-out shadow-[0_1px_8px_rgba(15,118,112,0.4)] relative"
+          className="h-full bg-gradient-to-r from-[#2563EB] via-[#60A5FA] to-[#10B981] transition-all duration-300 ease-out shadow-[0_0_12px_rgba(37,99,235,0.6)] relative"
           style={{ width: `${progress}%` }}
         >
-          <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_6px_#0f7670]" />
+          <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_8px_#3B82F6]" />
         </div>
       </div>
 
-      {/* 2. Light Glassmorphic Route Navigation Pill */}
-      <div className="fixed bottom-6 right-6 z-[999998] pointer-events-none animate-fadeIn">
-        <div className="flex items-center gap-3 px-4 py-2 rounded-full bg-white/95 backdrop-blur-xl border border-slate-200 shadow-[0_8px_30px_rgba(0,8,56,0.12)] text-slate-900">
+      {/* 2. Cosmic Navy Route Navigation Pill (bottom-left to stay clear of AI chat widget) */}
+      <div className="fixed bottom-6 left-6 z-[999998] pointer-events-none">
+        <div className="flex items-center gap-3 px-4 py-2 rounded-full bg-[#050B1E]/95 backdrop-blur-xl border border-white/15 shadow-[0_10px_30px_rgba(5,11,30,0.35)] text-white">
           <div className="relative w-4 h-4 flex items-center justify-center">
-            <div className="absolute inset-0 rounded-full border-2 border-[#0f7670] border-t-transparent animate-spin" />
-            <div className="w-1.5 h-1.5 rounded-full bg-[#5c9556]" />
+            <div className="absolute inset-0 rounded-full border-2 border-[#3B82F6] border-t-transparent animate-spin" />
+            <div className="w-1.5 h-1.5 rounded-full bg-[#34D399]" />
           </div>
           <div className="flex items-center gap-2 font-mono">
-            <span className="text-[10px] font-bold tracking-wider text-[#000838] uppercase">
+            <span className="text-[10.5px] font-semibold tracking-wider text-white uppercase">
               DIVANEX
             </span>
-            <span className="text-[10px] text-[#0f7670] font-semibold">
-              • Loading...
-            </span>
+            <span className="text-[10.5px] text-[#93C5FD]">• Loading...</span>
           </div>
         </div>
       </div>

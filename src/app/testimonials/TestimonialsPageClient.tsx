@@ -3,6 +3,7 @@
 import Navbar from "@/components/Navbar";
 import type { TestimonialItem } from "@/data/testimonials";
 import PageHeader from "@/components/PageHeader";
+import ProofOfImpactSection from "@/components/home/ProofOfImpactSection";
 import Testimonials from "@/components/Testimonials";
 import NpsScorecard from "@/components/testimonials/NpsScorecard";
 import GlobalClientMap from "@/components/testimonials/GlobalClientMap";
@@ -12,23 +13,22 @@ import ThirdPartyVerificationBadges from "@/components/testimonials/ThirdPartyVe
 import ClientReferenceCallPolicy from "@/components/testimonials/ClientReferenceCallPolicy";
 import CtaBanner from "@/components/CtaBanner";
 import Footer from "@/components/Footer";
-import CustomCursor from "@/components/CustomCursor";
-import NeuralBackground from "@/components/NeuralBackground";
 import ScrollObserver from "@/components/ScrollObserver";
 
 export default function TestimonialsPageClient({ testimonials }: { testimonials?: TestimonialItem[] }) {
 
   return (
-    <div className="relative min-h-screen bg-[#f7f9f9] text-slate-900 selection:bg-sky-500 selection:text-white overflow-x-hidden">
-      <NeuralBackground />
-      <CustomCursor />
+    <div className="relative min-h-screen bg-white text-[#111827] selection:bg-[#2563EB] selection:text-white overflow-x-hidden">
       <ScrollObserver />
 
       <Navbar />
 
       <main>
-        {/* Section 1: 2-Column Telemetry Header */}
+        {/* Section 1: Unified Cosmic Navy Header */}
         <PageHeader route="/testimonials" />
+
+        {/* Section 1.5: Interactive Proof of Impact Showcase */}
+        <ProofOfImpactSection testimonials={testimonials} />
 
         {/* Section 2: Client Testimonials Carousel Component (Exclusive to /testimonials) */}
         <Testimonials items={testimonials} />

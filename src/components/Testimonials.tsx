@@ -1,320 +1,204 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import Link from "next/link";
-import { testimonialsData as seedTestimonials, TestimonialItem } from "@/data/testimonials";
-import {
-  MessageSquareQuote,
-  Star,
-  CheckCircle2,
-  TrendingUp,
-  ShieldCheck,
-  Award,
-  Sparkles,
-  Filter,
-  Search,
-  ArrowRight,
-  Globe2
-} from "lucide-react";
+import { testimonialsData, type TestimonialItem } from "@/data/testimonials";
+import { Star, Search, X, CheckCircle2, Quote } from "lucide-react";
 
-type CategoryFilter =
-  | "All"
-  | "Enterprise SaaS"
-  | "Healthcare HMIS"
-  | "Fintech Web Platform"
-  | "AI Automation"
-  | "Supply Chain ERP"
-  | "Mobile & Web App"
-  | "E-Commerce & Headless"
-  | "Cloud & DevOps";
-
-interface TestimonialsProps {
-  /** Admin-managed records. Falls back to the built-in seed. */
+export default function Testimonials({
+  items,
+  isHome = false,
+}: {
   items?: TestimonialItem[];
   isHome?: boolean;
-}
+}) {
+  const allReviews = items && items.length > 0 ? items : testimonialsData;
 
-export default function Testimonials({ isHome = false, items }: TestimonialsProps) {
-  const testimonialsData = items ?? seedTestimonials;
-  const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>("All");
-  const [searchQuery, setSearchQuery] = useState<string>("");
+  const categories = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const r of allReviews) {
+      map.set(r.projectType, (map.get(r.projectType) ?? 0) + 1);
+    }
+    return ["All Stories", ...Array.from(map.keys())];
+  }, [allReviews]);
 
-  const categories: { label: string; value: CategoryFilter }[] = [
-    { label: "All Stories", value: "All" },
-    { label: "Enterprise SaaS", value: "Enterprise SaaS" },
-    { label: "Healthcare HMIS", value: "Healthcare HMIS" },
-    { label: "Fintech Platform", value: "Fintech Web Platform" },
-    { label: "AI & Automation", value: "AI Automation" },
-    { label: "Supply Chain ERP", value: "Supply Chain ERP" },
-    { label: "Mobile & Web Apps", value: "Mobile & Web App" },
-    { label: "E-Commerce", value: "E-Commerce & Headless" },
-    { label: "Cloud & DevOps", value: "Cloud & DevOps" },
-  ];
+  const [activeCat, setActiveCat] = useState("All Stories");
+  const [query, setQuery] = useState("");
+  const [visibleCount, setVisibleCount] = useState(9);
 
-  const filteredTestimonials = useMemo(() => {
-    return testimonialsData.filter((item: TestimonialItem) => {
-      const matchesCategory = selectedCategory === "All" || item.projectType === selectedCategory;
-      const matchesSearch =
-        searchQuery.trim() === "" ||
-        item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.company.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.headline.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.quote.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.country.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.metricsAchieved.toLowerCase().includes(searchQuery.toLowerCase());
-      return matchesCategory && matchesSearch;
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return allReviews.filter((r) => {
+      if (activeCat !== "All Stories" && r.projectType !== activeCat) return false;
+      if (!q) return true;
+      return (
+        r.name.toLowerCase().includes(q) ||
+        r.company.toLowerCase().includes(q) ||
+        r.quote.toLowerCase().includes(q) ||
+        r.headline.toLowerCase().includes(q) ||
+        r.projectType.toLowerCase().includes(q)
+      );
     });
-  }, [selectedCategory, searchQuery]);
+  }, [allReviews, activeCat, query]);
 
-  const displayedItems = isHome ? filteredTestimonials.slice(0, 6) : filteredTestimonials;
+  const displayed = isHome ? filtered.slice(0, 6) : filtered.slice(0, visibleCount);
+  const hasMore = !isHome && visibleCount < filtered.length;
 
   return (
-    <section id="testimonials" className="scroll-mt-24 relative py-8 lg:py-10 bg-white overflow-hidden border-t border-slate-200/80">
-      <span id="reviews" aria-hidden="true" className="block scroll-mt-28" />
-      <div className="absolute inset-0 bg-cyber-grid opacity-25 pointer-events-none" />
-      <div className="glow-orb-blue w-[400px] h-[400px] top-1/4 -left-20 opacity-15"></div>
-      <div className="glow-orb-cyan w-[350px] h-[350px] bottom-10 right-10 opacity-15"></div>
-
-      <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 relative z-10">
-        {/* Section Header */}
-        <div className="reveal-init text-center max-w-4xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-xs font-bold text-sky-800 shadow-xs">
-            <MessageSquareQuote className="w-3.5 h-3.5 text-sky-600" />
-            <span className="uppercase tracking-wider">
-              IN THEIR WORDS // CLIENT REVIEWS
-            </span>
+    <div id="testimonials" className="relative bg-white scroll-mt-20">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        {/* Header + Search */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div className="max-w-[740px]">
+            <div className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#2563EB] mb-2.5">
+              IN THEIR WORDS • {allReviews.length} VERIFIED CLIENT REVIEWS
+            </div>
+            <h2
+              className="text-[30px] sm:text-[38px] lg:text-[42px] leading-[1.16] text-[#111827] mb-3"
+              style={{ color: "#111827" }}
+            >
+              What It Is Like to Work With Us
+            </h2>
+            <p className="text-[15.5px] text-[#4B5563]">
+              Public 4.7★–5.0★ reviews from founders, CTOs, and operations leaders across India,
+              US, UK, UAE, Hong Kong, and Canada.
+            </p>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight">
-            What It Is Like to{" "}
-            <span className="gradient-text font-semibold">Work With Us</span>
-          </h2>
-          <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-3xl mx-auto font-normal">
-            Founders and technical leads describing how the project actually went — where we were quick, where things got difficult, and what shipped in the end.
-          </p>
-        </div>
 
-        {/* Search & Filter Category Controls */}
-        <div className="reveal-init reveal-delay-1 mt-6 sm:mt-8 space-y-5">
-          {/* Search bar (Only on dedicated page) */}
           {!isHome && (
-            <div className="max-w-md mx-auto relative">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <div className="relative w-full lg:w-[340px] shrink-0">
+              <Search className="w-4 h-4 text-[#6B7280] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search reviews (e.g. Next.js, Series A, HIPAA, AWS, Dubai)..."
-                className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 shadow-xs transition-all"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setVisibleCount(9);
+                }}
+                placeholder="Search by client, industry or outcome..."
+                aria-label="Search client reviews"
+                className="w-full pl-10 pr-9 py-2.5 rounded-xl border border-[#D1D5DB] focus:border-[#2563EB] bg-[#F9FAFB] focus:bg-white text-[14px] text-[#111827] placeholder:text-[#9CA3AF] outline-none transition-colors"
               />
-              {searchQuery && (
+              {query && (
                 <button
-                  onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-700 cursor-pointer"
+                  type="button"
+                  onClick={() => setQuery("")}
+                  aria-label="Clear search"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#111827] cursor-pointer"
                 >
-                  Clear
+                  <X className="w-4 h-4" />
                 </button>
               )}
             </div>
           )}
+        </div>
 
-          {/* Filter Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
-            <div className="hidden sm:flex items-center gap-1.5 text-xs font-semibold text-slate-500 mr-1">
-              <Filter className="w-3.5 h-3.5 text-sky-600" />
-              <span>Filter:</span>
-            </div>
+        {/* Category Filter Pills */}
+        {!isHome && (
+          <div className="flex flex-wrap items-center gap-2 mb-9">
             {categories.map((cat) => {
+              const active = activeCat === cat;
               const count =
-                cat.value === "All"
-                  ? testimonialsData.length
-                  : testimonialsData.filter((t) => t.projectType === cat.value).length;
-              const isActive = selectedCategory === cat.value;
-
+                cat === "All Stories"
+                  ? allReviews.length
+                  : allReviews.filter((r) => r.projectType === cat).length;
               return (
                 <button
-                  key={cat.value}
+                  key={cat}
                   type="button"
-                  onClick={() => setSelectedCategory(cat.value)}
-                  className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 cursor-pointer border ${
-                    isActive
-                      ? "bg-gradient-to-r from-sky-600 via-sky-700 to-blue-700 text-white border-sky-600 shadow-md shadow-sky-700/20 scale-105"
-                      : "bg-white text-slate-700 border-slate-200 hover:text-sky-700 hover:border-sky-300 hover:bg-sky-50/70 shadow-2xs"
+                  onClick={() => {
+                    setActiveCat(cat);
+                    setVisibleCount(9);
+                  }}
+                  className={`px-4 py-2 rounded-full text-[13px] font-medium border transition-all cursor-pointer ${
+                    active
+                      ? "bg-[#2563EB] border-[#2563EB] text-white shadow-[0_6px_18px_rgba(37,99,235,0.28)]"
+                      : "bg-white border-[#E5E7EB] text-[#374151] hover:border-[#BFDBFE] hover:bg-[#EFF6FF]/60 hover:text-[#2563EB]"
                   }`}
                 >
-                  <span>{cat.label}</span>
-                  <span
-                    className={`text-[10px] px-1.5 py-0.5 rounded-full font-mono font-bold ${
-                      isActive
-                        ? "bg-white/25 text-white"
-                        : "bg-slate-100 text-slate-600 border border-slate-200/60"
-                    }`}
-                  >
-                    {count}
-                  </span>
+                  {cat} ({count})
                 </button>
               );
             })}
           </div>
-        </div>
+        )}
 
-        {/* Testimonials Grid (Responsive 1/2/3 columns) */}
-        <div className="reveal-init reveal-delay-2 mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {displayedItems.map((item: TestimonialItem) => {
-            const isUpwork = item.platform === "Upwork" || item.verifiedBadge?.toLowerCase().includes("upwork");
-            const isFreelancer = item.platform === "Freelancer" || item.verifiedBadge?.toLowerCase().includes("freelancer");
-
-            return (
-              <div
-                key={item.id}
-                className="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200 hover:border-sky-400 flex flex-col justify-between space-y-6 relative group shadow-xs hover:shadow-xl hover:shadow-sky-900/5 transition-all duration-300 hover:-translate-y-1"
-              >
-                <div className="space-y-4">
-                  {/* Rating, Verification & Platform Badge */}
-                  <div className="flex items-center justify-between flex-wrap gap-2">
-                    <div className="flex items-center gap-1 text-amber-500">
-                      {[...Array(item.rating)].map((_, i) => (
-                        <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-500" />
-                      ))}
-                      <span className="text-xs font-bold text-slate-700 ml-1 font-mono">5.0</span>
-                    </div>
-
-                    {isUpwork ? (
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono flex items-center gap-1.5 shadow-2xs">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <span>Upwork Verified</span>
-                      </span>
-                    ) : isFreelancer ? (
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-800 font-mono flex items-center gap-1.5 shadow-2xs">
-                        <span className="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
-                        <span>Freelancer.com</span>
-                      </span>
-                    ) : (
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 font-mono">
-                        {item.platform || item.projectType}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Project Name Strip */}
-                  {item.projectName && (
-                    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-mono font-semibold text-slate-700 max-w-full truncate">
-                      <span className="text-sky-600 font-bold">PROJECT:</span>
-                      <span className="truncate">{item.projectName}</span>
-                    </div>
-                  )}
-
-                  {/* Headline Quote */}
-                  <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-sky-700 transition-colors line-clamp-2 leading-snug">
-                    &ldquo;{item.headline}&rdquo;
-                  </h3>
-
-                  {/* Detailed review */}
-                  <p className="text-sm text-slate-600 leading-relaxed font-normal">
-                    &ldquo;{item.quote}&rdquo;
-                  </p>
-
-                  {/* Metrics Achieved Highlight Tag */}
-                  {item.metricsAchieved && (
-                    <div className="pt-1">
-                      <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold max-w-full">
-                        <TrendingUp className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span className="truncate">{item.metricsAchieved}</span>
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                {/* Author Row & Verification Footer */}
-                <div className="pt-5 border-t border-slate-100 flex flex-col space-y-3">
-                  <div className="flex items-center gap-3.5">
-                    <div
-                      className={`w-11 h-11 rounded-2xl flex items-center justify-center text-white font-bold text-sm shadow-xs shrink-0 ${item.avatarBg}`}
-                    >
-                      {item.avatarText}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="text-sm font-bold text-slate-900 flex items-center gap-1.5 truncate">
-                        <span className="truncate">{item.name}</span>
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                      </div>
-                      <div className="text-xs text-slate-600 font-medium truncate">
-                        {item.role}, <strong className="text-slate-800 font-bold">{item.company}</strong>
-                      </div>
-                      <div className="text-[11px] text-sky-700 font-semibold mt-0.5 font-mono truncate">
-                        {item.country}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Verified Badge pill */}
-                  {item.verifiedBadge && (
-                    <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1">
-                      <span className="inline-flex items-center gap-1 text-slate-600 font-medium">
-                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                        {item.verifiedBadge}
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-amber-700 font-semibold">
-                        <Award className="w-3 h-3 text-amber-500" />
-                        100% Client Satisfaction
-                      </span>
-                    </div>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Empty State if filter yields nothing */}
-        {displayedItems.length === 0 && (
-          <div className="mt-12 text-center py-16 bg-slate-50 rounded-3xl border border-dashed border-slate-300">
-            <p className="text-slate-600 font-medium text-base">No testimonials found matching &ldquo;{searchQuery}&rdquo;</p>
-            <button
-              onClick={() => {
-                setSearchQuery("");
-                setSelectedCategory("All");
-              }}
-              className="mt-4 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-sky-700 transition-colors cursor-pointer"
+        {/* 3-Column Reviews Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {displayed.map((review) => (
+            <article
+              key={review.id}
+              className="rounded-[20px] bg-white border border-[#E5E7EB] hover:border-[#BFDBFE] p-6 sm:p-7 shadow-[0_6px_24px_rgba(15,23,42,0.03)] hover:shadow-[0_14px_38px_rgba(37,99,235,0.09)] transition-all flex flex-col justify-between"
             >
-              Reset Filters
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <div className="flex items-center gap-0.5">
+                    {Array.from({ length: review.rating || 5 }).map((_, i) => (
+                      <Star key={i} className="w-4 h-4 fill-[#F59E0B] text-[#F59E0B]" />
+                    ))}
+                  </div>
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[11px] font-semibold text-[#2563EB]">
+                    {review.projectType}
+                  </span>
+                </div>
+
+                <h3
+                  className="text-[17.5px] leading-snug text-[#111827] mb-3"
+                  style={{ color: "#111827" }}
+                >
+                  “{review.headline}”
+                </h3>
+
+                <p className="text-[13.5px] text-[#4B5563] leading-relaxed mb-4">
+                  <Quote className="w-3.5 h-3.5 text-[#93C5FD] inline mr-1 -mt-0.5" />
+                  {review.quote}
+                </p>
+
+                {review.metricsAchieved && (
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#EFFBF4] border border-[#D1FAE5] text-[11.5px] font-semibold text-[#047857] mb-5">
+                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                    <span>{review.metricsAchieved}</span>
+                  </div>
+                )}
+              </div>
+
+              <div className="pt-4 border-t border-[#F3F4F6] flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] font-semibold text-[13px] flex items-center justify-center shrink-0">
+                    {review.avatarText}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[14px] font-semibold text-[#111827] truncate">
+                      {review.name}
+                    </div>
+                    <div className="text-[12px] text-[#6B7280] truncate">
+                      {review.role}, {review.company}
+                    </div>
+                  </div>
+                </div>
+                <span className="text-[11px] text-[#6B7280] shrink-0">
+                  {review.platform || "Verified"}
+                </span>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* Load More */}
+        {hasMore && (
+          <div className="mt-10 text-center">
+            <button
+              type="button"
+              onClick={() => setVisibleCount((prev) => prev + 9)}
+              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#EFF6FF] hover:bg-[#DBEAFE] border border-[#BFDBFE] text-[#1D4ED8] text-[14px] font-semibold transition-all cursor-pointer"
+            >
+              <span>Load More Reviews</span>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#2563EB] text-white text-[11.5px]">
+                +{Math.min(9, filtered.length - visibleCount)} more
+              </span>
             </button>
           </div>
         )}
-
-        {/* Home Page "View All Reviews" Action Button */}
-        {isHome && (
-          <div className="mt-14 text-center reveal-init reveal-delay-3">
-            <Link
-              href="/testimonials"
-              className="btn-futuristic-primary text-xs sm:text-sm !py-3 !px-6 !rounded-xl"
-            >
-              <span>View All Client Reviews ({testimonialsData.length} Case Testimonials)</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        )}
-
-        {/* Trust Badges Bar */}
-        <div className="mt-16 text-center">
-          <div className="inline-flex flex-wrap items-center justify-center gap-6 sm:gap-8 px-8 py-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 font-medium shadow-2xs">
-            <span className="flex items-center gap-2">
-              <span className="text-amber-600 font-bold">★ 5.0 Rating</span> on Upwork & Direct Hires
-            </span>
-            <span className="hidden sm:inline text-slate-300">•</span>
-            <span className="flex items-center gap-2">
-              <span className="text-emerald-700 font-bold">100%</span> Code Ownership Handover
-            </span>
-            <span className="hidden sm:inline text-slate-300">•</span>
-            <span className="flex items-center gap-2">
-              <span className="text-sky-700 font-bold">Bi-Weekly</span> Interactive Staging Demos
-            </span>
-            <span className="hidden sm:inline text-slate-300">•</span>
-            <span className="flex items-center gap-2">
-              <span className="text-purple-700 font-bold">NDA & IP</span> Protected
-            </span>
-          </div>
-        </div>
       </div>
-    </section>
+    </div>
   );
 }

@@ -12,17 +12,25 @@ if (!connectionString) {
 }
 
 async function setup() {
-  // Verify the server certificate against Supabase's own CA.
+  // SSL is opt-in, controlled by DATABASE_SSL.
   //
-  // The connection pooler presents a chain rooted at "Supabase Root 2021 CA",
-  // which is not in Node's default trust store — so plain verification fails
-  // with SELF_SIGNED_CERT_IN_CHAIN. The fix is to trust that one root, not to
-  // set rejectUnauthorized:false, which would accept any certificate at all and
-  // hand the database connection to anyone able to intercept it.
-  const caPath = path.join(__dirname, "supabase-ca.crt");
-  const ssl = fs.existsSync(caPath)
-    ? { rejectUnauthorized: true, ca: fs.readFileSync(caPath, "utf8") }
-    : { rejectUnauthorized: true };
+  //   unset (default) — a local PostgreSQL reached over 127.0.0.1 needs no TLS.
+  //   "true"          — a managed server; the certificate is trusted without
+  //                     strict verification (rejectUnauthorized:false), which
+  //                     matches how the running app connects.
+  //   "verify"        — strict verification against the CA in supabase-ca.crt,
+  //                     if that file is present. Kept for a Supabase pooler.
+  let ssl;
+  if (process.env.DATABASE_SSL === "verify") {
+    const caPath = path.join(__dirname, "supabase-ca.crt");
+    ssl = fs.existsSync(caPath)
+      ? { rejectUnauthorized: true, ca: fs.readFileSync(caPath, "utf8") }
+      : { rejectUnauthorized: true };
+  } else if (process.env.DATABASE_SSL === "true") {
+    ssl = { rejectUnauthorized: false };
+  } else {
+    ssl = false;
+  }
 
   const client = new Client({ connectionString, ssl });
 
@@ -287,27 +295,31 @@ async function setup() {
 
     console.log("Tables created successfully!");
 
-    // 1b. Lock every table down with Row Level Security.
+    // 1b. Row Level Security is a Supabase construct.
     //
-    // RLS is enabled with NO policies, which denies all access to the `anon` and
-    // `authenticated` roles. The anon key is public (it ships in the browser
-    // bundle), so without this anyone could read and write these tables
-    // directly. The app's route handlers use the service-role key, which
-    // bypasses RLS by design.
-    console.log("Enabling Row Level Security...");
+    // It exists to deny the public `anon` / `authenticated` roles, which ship a
+    // key to the browser. A self-hosted PostgreSQL has no such roles and no
+    // public endpoint: the app is the only thing that connects, as the database
+    // owner, so enabling RLS here would only lock the app out of its own tables.
+    // It runs only when explicitly asked for, for a Supabase target.
+    if (process.env.DB_ENABLE_RLS === "true") {
+      console.log("Enabling Row Level Security...");
 
-    const TABLES = ["leads", "estimates", "projects", "services", "system_logs", "site_settings", "site_content", "chat_sessions", "subscribers", "auth_challenges", "admin_users", "audit_events", "blog_posts"];
+      const TABLES = ["leads", "estimates", "projects", "services", "system_logs", "site_settings", "site_content", "chat_sessions", "subscribers", "auth_challenges", "admin_users", "audit_events", "blog_posts"];
 
-    for (const table of TABLES) {
-      await client.query(`ALTER TABLE ${table} ENABLE ROW LEVEL SECURITY;`);
-      // FORCE also applies RLS to the table owner, so a compromised owner
-      // connection cannot read around it either.
-      await client.query(`ALTER TABLE ${table} FORCE ROW LEVEL SECURITY;`);
-      // Revoke the blanket grants Supabase gives these roles on new tables.
-      await client.query(`REVOKE ALL ON ${table} FROM anon, authenticated;`);
+      for (const table of TABLES) {
+        await client.query(`ALTER TABLE ${table} ENABLE ROW LEVEL SECURITY;`);
+        // FORCE also applies RLS to the table owner, so a compromised owner
+        // connection cannot read around it either.
+        await client.query(`ALTER TABLE ${table} FORCE ROW LEVEL SECURITY;`);
+        // Revoke the blanket grants Supabase gives these roles on new tables.
+        await client.query(`REVOKE ALL ON ${table} FROM anon, authenticated;`);
+      }
+
+      console.log("Row Level Security enabled on all tables (no public policies).");
+    } else {
+      console.log("Skipping Row Level Security (self-hosted PostgreSQL target; set DB_ENABLE_RLS=true for Supabase).");
     }
-
-    console.log("Row Level Security enabled on all tables (no public policies).");
 
     // 1c. Indexes for the ordering the API routes actually use.
     console.log("Creating indexes...");

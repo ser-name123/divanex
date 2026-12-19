@@ -4,11 +4,11 @@
  *   npm run check-db
  *
  * Checks the whole chain the way the app uses it, not just that a host
- * resolves: the service-role key, the REST endpoint, every required table, and
- * a real write followed by a read-back and cleanup. The stores all fall back to
- * in-memory data on failure, so "the site loads" proves nothing — this does.
+ * resolves: the PostgreSQL connection, every required table, and a real write
+ * followed by a read-back and cleanup. The stores all fall back to in-memory
+ * data on failure, so "the site loads" proves nothing — this does.
  */
-const { createClient } = require("@supabase/supabase-js");
+const { Client } = require("pg");
 
 const REQUIRED_TABLES = [
   "leads",
@@ -21,71 +21,78 @@ const REQUIRED_TABLES = [
 ];
 
 let failures = 0;
-const ok = (msg) => console.log("  ✓ " + msg);
+const ok = (msg) => console.log("  \u2713 " + msg);
 const bad = (msg, detail) => {
   failures++;
-  console.log("  ✗ " + msg + (detail ? "\n      " + detail : ""));
+  console.log("  \u2717 " + msg + (detail ? "\n      " + detail : ""));
 };
 
+function sslOption() {
+  if (process.env.DATABASE_SSL === "true") return { rejectUnauthorized: false };
+  if (process.env.DATABASE_SSL === "verify") return { rejectUnauthorized: true };
+  return false;
+}
+
 async function main() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const connectionString = process.env.DATABASE_URL;
 
   console.log("\nConfiguration");
-  if (url) ok("NEXT_PUBLIC_SUPABASE_URL is set");
-  else bad("NEXT_PUBLIC_SUPABASE_URL is not set");
-
-  if (serviceKey) {
-    ok("SUPABASE_SERVICE_ROLE_KEY is set");
+  if (connectionString) {
+    ok("DATABASE_URL is set");
   } else {
     bad(
-      "SUPABASE_SERVICE_ROLE_KEY is not set",
-      "This is the only key the server uses. Without it nothing is saved:\n      Supabase dashboard -> Settings -> API Keys -> secret key."
+      "DATABASE_URL is not set",
+      "This is how the server reaches PostgreSQL. Without it nothing is saved:\n      e.g. postgres://user:pass@127.0.0.1:5432/divanex"
     );
-  }
-
-  if (!url || !serviceKey) {
-    console.log("\nStopping here — the checks below need both values.\n");
+    console.log("\nStopping here — the checks below need it.\n");
     process.exit(1);
   }
 
-  const supabase = createClient(url, serviceKey, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
+  const client = new Client({ connectionString, ssl: sslOption() });
+  try {
+    await client.connect();
+    ok("connected to PostgreSQL");
+  } catch (err) {
+    bad("could not connect", err.message);
+    console.log("\n1 check failed. Data is NOT being persisted.\n");
+    process.exit(1);
+  }
 
   console.log("\nTables");
   for (const table of REQUIRED_TABLES) {
-    const { error, count } = await supabase
-      .from(table)
-      .select("*", { count: "exact", head: true });
-    if (error) bad(`${table} — ${error.message}`, 'Run "npm run setup-db".');
-    else ok(`${table} (${count ?? 0} rows)`);
+    try {
+      const res = await client.query(`SELECT count(*)::int AS count FROM "${table}"`);
+      ok(`${table} (${res.rows[0].count} rows)`);
+    } catch (err) {
+      bad(`${table} — ${err.message}`, 'Run "npm run setup-db".');
+    }
   }
 
   console.log("\nWrite and read back");
   const probeId = `healthcheck-${Date.now()}`;
-  const { error: writeError } = await supabase
-    .from("site_content")
-    .upsert({ id: probeId, payload: { probe: true }, updated_at: new Date().toISOString() });
-
-  if (writeError) {
-    bad("could not write", writeError.message);
-  } else {
+  try {
+    await client.query(
+      `INSERT INTO site_content (id, payload, updated_at)
+       VALUES ($1, $2, now())
+       ON CONFLICT (id) DO UPDATE SET payload = EXCLUDED.payload, updated_at = now()`,
+      [probeId, JSON.stringify({ probe: true })]
+    );
     ok("wrote a row");
-    const { data, error: readError } = await supabase
-      .from("site_content")
-      .select("payload")
-      .eq("id", probeId)
-      .maybeSingle();
 
-    if (readError) bad("could not read it back", readError.message);
-    else if (data?.payload?.probe === true) ok("read it back correctly");
-    else bad("read it back but the contents were wrong");
+    const read = await client.query(`SELECT payload FROM site_content WHERE id = $1`, [probeId]);
+    if (read.rows[0] && read.rows[0].payload && read.rows[0].payload.probe === true) {
+      ok("read it back correctly");
+    } else {
+      bad("read it back but the contents were wrong");
+    }
 
-    const { error: deleteError } = await supabase.from("site_content").delete().eq("id", probeId);
-    if (deleteError) bad("could not clean up the probe row", deleteError.message);
-    else ok("cleaned up");
+    await client.query(`DELETE FROM site_content WHERE id = $1`, [probeId]);
+    ok("cleaned up");
+  } catch (err) {
+    bad("write/read cycle failed", err.message);
   }
+
+  await client.end();
 
   console.log("");
   if (failures === 0) {

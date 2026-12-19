@@ -6,7 +6,7 @@ import { noStore, requirePermission } from "@/lib/guard";
  * Database health, for the admin console.
  *
  * Distinguishes "not configured" from "unreachable" on purpose. Every store in
- * this app falls back to in-memory data when Supabase is unavailable, so the
+ * this app falls back to in-memory data when the database is unavailable, so the
  * site keeps rendering and the admin console keeps accepting edits — while
  * nothing is actually being saved. That failure is silent by design, which
  * makes it dangerous: the only defence is saying so plainly where an operator
@@ -34,7 +34,7 @@ export async function GET() {
 
   const start = Date.now();
 
-  if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
+  if (!process.env.DATABASE_URL) {
     return noStore(
       NextResponse.json({
         success: true,
@@ -42,7 +42,7 @@ export async function GET() {
         persisting: false,
         missingTables: [],
         message:
-          "SUPABASE_SERVICE_ROLE_KEY is not set. The site is running entirely from in-memory data — leads, estimates, content and settings are lost when the server restarts.",
+          "DATABASE_URL is not set. The site is running entirely from in-memory data — leads, estimates, content and settings are lost when the server restarts.",
       })
     );
   }
@@ -84,7 +84,7 @@ export async function GET() {
           persisting: false,
           missingTables: [],
           message:
-            "The database did not respond. Check that the Supabase project is running and not paused. Nothing is being saved until it is.",
+            "The database did not respond. Check that PostgreSQL is running and reachable at DATABASE_URL. Nothing is being saved until it is.",
         },
         { status: 503 }
       )

@@ -26,8 +26,7 @@ export default function WebsitePreloader() {
     const isFirst = isFirstLoadRef.current;
     isFirstLoadRef.current = false;
 
-    // Fast, silky smooth counter (~600ms first time, ~380ms afterwards)
-    const duration = isFirst ? 650 : 380;
+    const duration = isFirst ? 560 : 320;
     const startTime = performance.now();
 
     let animationFrameId: number;
@@ -35,8 +34,6 @@ export default function WebsitePreloader() {
     const updateProgress = (currentTime: number) => {
       const elapsed = currentTime - startTime;
       const rawProgress = Math.min(elapsed / duration, 1);
-
-      // Luxurious ease-out cubic curve
       const easeProgress = 1 - Math.pow(1 - rawProgress, 3);
       const currentVal = Math.round(easeProgress * 100);
 
@@ -50,19 +47,18 @@ export default function WebsitePreloader() {
           setIsDone(true);
           setTimeout(() => {
             setShouldRender(false);
-          }, 600); // Wait for transition
-        }, 120);
+          }, 550);
+        }, 100);
       }
     };
 
     animationFrameId = requestAnimationFrame(updateProgress);
 
-    // Safety fallback
     const safetyTimer = setTimeout(() => {
       setProgress(100);
       setIsDone(true);
       setTimeout(() => setShouldRender(false), 200);
-    }, duration + 800);
+    }, duration + 700);
 
     return () => {
       cancelAnimationFrame(animationFrameId);
@@ -73,12 +69,11 @@ export default function WebsitePreloader() {
   const handleSkip = () => {
     setProgress(100);
     setIsDone(true);
-    setTimeout(() => setShouldRender(false), 200);
+    setTimeout(() => setShouldRender(false), 180);
   };
 
   if (!shouldRender) return null;
 
-  // SVG circular radius & circumference
   const radius = 64;
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference - (progress / 100) * circumference;
@@ -86,59 +81,55 @@ export default function WebsitePreloader() {
   return (
     <div
       onClick={handleSkip}
-      className={`fixed inset-0 z-[999999] flex items-center justify-center bg-[#f8fafc] text-slate-900 select-none cursor-pointer transition-all duration-700 ease-[cubic-bezier(0.85,0,0.15,1)] ${
+      className={`fixed inset-0 z-[999999] flex items-center justify-center bg-[#050B1E] text-white select-none cursor-pointer transition-all duration-700 ease-[cubic-bezier(0.85,0,0.15,1)] ${
         isDone
-          ? "opacity-0 pointer-events-none scale-110 blur-xl"
+          ? "opacity-0 pointer-events-none scale-105 blur-md"
           : "opacity-100 scale-100 blur-0"
       }`}
       style={{
         clipPath: isDone ? "circle(0% at 50% 50%)" : "circle(150% at 50% 50%)",
-        transition: "clip-path 0.75s cubic-bezier(0.85, 0, 0.15, 1), opacity 0.6s ease, transform 0.7s cubic-bezier(0.85, 0, 0.15, 1), filter 0.6s ease",
+        transition:
+          "clip-path 0.7s cubic-bezier(0.85, 0, 0.15, 1), opacity 0.55s ease, transform 0.65s cubic-bezier(0.85, 0, 0.15, 1), filter 0.5s ease",
       }}
     >
-      {/* ─── LUXURY LIGHT AMBIENT AURORA BACKGROUND ─── */}
+      {/* Cosmic Navy Aurora & Dot Grid */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {/* Soft, vibrant atmospheric light orbs */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] rounded-full bg-gradient-to-tr from-[#0f7670]/10 via-[#189a91]/8 to-[#5c9556]/10 blur-[120px] animate-pulse" />
-        <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-sky-100/60 blur-[90px]" />
-        <div className="absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-emerald-50/70 blur-[90px]" />
-
-        {/* Subtle geometric dot grid for light theme */}
         <div
-          className="absolute inset-0 opacity-[0.035]"
+          className="absolute inset-0"
           style={{
-            backgroundImage: "radial-gradient(circle at 1.5px 1.5px, #000838 1.5px, transparent 0)",
-            backgroundSize: "36px 36px",
+            background:
+              "radial-gradient(ellipse 55% 45% at 50% 38%, rgba(37, 99, 235, 0.34), transparent 70%), radial-gradient(ellipse 40% 40% at 25% 70%, rgba(124, 58, 237, 0.22), transparent 65%), radial-gradient(ellipse 40% 40% at 78% 65%, rgba(16, 185, 129, 0.16), transparent 65%)",
+          }}
+        />
+        <div
+          className="absolute inset-0 opacity-20"
+          style={{
+            backgroundImage: "radial-gradient(rgba(255,255,255,0.45) 1px, transparent 1px)",
+            backgroundSize: "34px 34px",
           }}
         />
       </div>
 
-      {/* ─── ELEGANT LIGHT CENTER DISPLAY ─── */}
+      {/* Center Display */}
       <div className="relative z-10 flex flex-col items-center justify-center px-6 max-w-sm w-full">
-        
-        {/* 1. KINETIC SVG LIQUID RING + FLOATING EMBLEM */}
+        {/* 1. Kinetic SVG Ring + White Logo Capsule */}
         <div className="relative w-44 h-44 sm:w-48 sm:h-48 flex items-center justify-center">
-          
-          {/* Outer Soft Light Glow */}
-          <div className="absolute inset-2 rounded-full bg-gradient-to-tr from-[#0f7670]/20 to-[#5c9556]/20 blur-xl opacity-80 animate-pulse" />
+          <div className="absolute inset-2 rounded-full bg-gradient-to-tr from-[#2563EB]/30 via-[#7C3AED]/25 to-[#10B981]/25 blur-xl opacity-90 animate-pulse" />
 
-          {/* SVG Progress Circle */}
           <svg className="w-full h-full -rotate-90 transform" viewBox="0 0 160 160">
-            {/* Background track circle */}
             <circle
               cx="80"
               cy="80"
               r={radius}
-              stroke="rgba(0, 8, 56, 0.07)"
+              stroke="rgba(255, 255, 255, 0.1)"
               strokeWidth="3.5"
               fill="transparent"
             />
-            {/* Animated glowing progress stroke */}
             <circle
               cx="80"
               cy="80"
               r={radius}
-              stroke="url(#gradient-brand-light)"
+              stroke="url(#divanex-loader-grad)"
               strokeWidth="4"
               strokeDasharray={circumference}
               strokeDashoffset={strokeDashoffset}
@@ -146,70 +137,60 @@ export default function WebsitePreloader() {
               fill="transparent"
               className="transition-[stroke-dashoffset] duration-75 ease-out"
               style={{
-                filter: "drop-shadow(0 3px 10px rgba(15, 118, 112, 0.4))",
+                filter: "drop-shadow(0 0 12px rgba(59, 130, 246, 0.6))",
               }}
             />
-            {/* SVG Gradient Definition */}
             <defs>
-              <linearGradient id="gradient-brand-light" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#0f7670" />
-                <stop offset="50%" stopColor="#189a91" />
-                <stop offset="100%" stopColor="#5c9556" />
+              <linearGradient id="divanex-loader-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#3B82F6" />
+                <stop offset="50%" stopColor="#8B5CF6" />
+                <stop offset="100%" stopColor="#10B981" />
               </linearGradient>
             </defs>
           </svg>
 
-          {/* Center Light Glass Capsule with Brand Logo */}
-          <div className="absolute inset-7 rounded-full bg-white/90 backdrop-blur-2xl border border-slate-200/90 p-5 flex items-center justify-center shadow-[0_12px_36px_rgba(0,8,56,0.08)] transition-transform duration-500 hover:scale-105">
+          {/* Crisp White Glass Capsule for the Divanex Emblem */}
+          <div className="absolute inset-7 rounded-full bg-white border border-white/25 p-5 flex items-center justify-center shadow-[0_14px_40px_rgba(37,99,235,0.35)]">
             <div className="relative w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center">
               <Image
                 src="/brand-logo-icon.png"
                 alt="Divanex Emblem"
                 width={64}
                 height={64}
-                className="w-full h-full object-contain filter drop-shadow-[0_4px_16px_rgba(15,118,112,0.3)] animate-pulse"
+                className="w-full h-full object-contain"
                 priority
               />
             </div>
           </div>
         </div>
 
-        {/* 2. REFINED BRAND LOGO & TAGLINE */}
+        {/* 2. Brand Title & Tagline */}
         <div className="mt-7 flex flex-col items-center text-center space-y-1.5">
-          <Image
-            src="/divanex-logo.png"
-            alt="Divanex Technologies"
-            width={1400}
-            height={286}
-            sizes="210px"
-            className="w-[190px] sm:w-[220px] h-auto drop-shadow-xs"
-            priority
-          />
-          <p className="text-[11px] font-mono tracking-[0.22em] text-[#0f7670] uppercase font-semibold">
-            Engineering High-Scale Reality
+          <div className="text-[22px] sm:text-[26px] font-medium tracking-[0.22em] text-white uppercase">
+            DIV<span className="text-[#60A5FA]">A</span>NEX
+          </div>
+          <p className="text-[11px] font-mono tracking-[0.2em] text-[#93C5FD] uppercase">
+            AI-Native Software Engineering
           </p>
         </div>
 
-        {/* 3. LUXURY LIGHT NUMERIC PERCENTAGE COUNTER */}
-        <div className="mt-7 flex items-baseline font-mono">
-          <span className="text-4xl sm:text-5xl font-black tracking-tight text-[#000838] drop-shadow-xs">
+        {/* 3. Sleek Numeric Counter */}
+        <div className="mt-6 flex items-baseline font-mono">
+          <span className="text-4xl sm:text-5xl font-normal tracking-tight text-white">
             {progress}
           </span>
-          <span className="ml-1 text-base sm:text-lg font-bold text-[#5c9556]">
-            %
-          </span>
+          <span className="ml-1 text-base sm:text-lg font-medium text-[#34D399]">%</span>
         </div>
 
-        {/* 4. SLEEK MINIMALIST PROGRESS LINE */}
-        <div className="mt-4 w-48 h-[2.5px] bg-slate-200/90 rounded-full overflow-hidden relative shadow-inner">
+        {/* 4. Glowing Royal Blue → Emerald Progress Bar */}
+        <div className="mt-4 w-52 h-[3px] bg-white/10 rounded-full overflow-hidden relative">
           <div
-            className="h-full bg-gradient-to-r from-[#0f7670] via-[#189a91] to-[#5c9556] rounded-full transition-all duration-75 relative shadow-[0_0_8px_rgba(15,118,112,0.4)]"
+            className="h-full bg-gradient-to-r from-[#2563EB] via-[#60A5FA] to-[#10B981] rounded-full transition-all duration-75 shadow-[0_0_12px_rgba(59,130,246,0.65)]"
             style={{ width: `${progress}%` }}
           />
         </div>
 
-        {/* Skip hint */}
-        <span className="mt-6 text-[10px] font-mono tracking-widest text-slate-400 uppercase opacity-75 hover:opacity-100 transition-opacity">
+        <span className="mt-6 text-[10px] font-mono tracking-widest text-[#94A3B8] uppercase opacity-75">
           Click anywhere to skip
         </span>
       </div>

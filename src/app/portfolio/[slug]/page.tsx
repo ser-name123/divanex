@@ -2,8 +2,6 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import CustomCursor from "@/components/CustomCursor";
-import NeuralBackground from "@/components/NeuralBackground";
 import ScrollObserver from "@/components/ScrollObserver";
 import { getContent } from "@/lib/contentStore";
 import CaseStudyDetailClient from "./CaseStudyDetailClient";
@@ -109,7 +107,7 @@ export default async function CaseStudyPage({ params }: Props) {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#f7f9f9] text-slate-900 selection:bg-sky-500 selection:text-white overflow-x-hidden">
+    <div className="relative min-h-screen bg-white text-[#111827] selection:bg-[#2563EB] selection:text-white overflow-x-hidden">
       {/* Dynamic SEO JSON-LD Structured Data */}
       <script
         type="application/ld+json"
@@ -125,8 +123,6 @@ export default async function CaseStudyPage({ params }: Props) {
         }}
       />
 
-      <NeuralBackground />
-      <CustomCursor />
       <ScrollObserver />
 
       {/* Global Navigation Header */}

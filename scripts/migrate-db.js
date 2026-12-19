@@ -34,13 +34,28 @@ if (source === target) {
   process.exit(1);
 }
 
-// Same trust anchor as setup-db: Supabase's own root, never rejectUnauthorized:false.
-const caPath = path.join(__dirname, "supabase-ca.crt");
-const ssl = fs.existsSync(caPath)
-  ? { rejectUnauthorized: true, ca: fs.readFileSync(caPath, "utf8") }
-  : { rejectUnauthorized: true };
+// SSL is resolved per endpoint, so the usual job — pulling from a Supabase
+// source over TLS into a self-hosted PostgreSQL target over a local socket —
+// works without forcing TLS on the side that has none.
+//
+//   <PREFIX>_DATABASE_SSL = "verify" -> trust Supabase's root (supabase-ca.crt)
+//                         = "true"   -> TLS without strict verification
+//                         = unset    -> no TLS (a local target)
+//
+// The source defaults to "verify" (it is usually Supabase); the target to none.
+function sslFor(prefix, fallback) {
+  const mode = process.env[`${prefix}_DATABASE_SSL`] || fallback;
+  if (mode === "verify") {
+    const caPath = path.join(__dirname, "supabase-ca.crt");
+    return fs.existsSync(caPath)
+      ? { rejectUnauthorized: true, ca: fs.readFileSync(caPath, "utf8") }
+      : { rejectUnauthorized: true };
+  }
+  if (mode === "true") return { rejectUnauthorized: false };
+  return false;
+}
 
-const connect = async (url) => {
+const connect = async (url, ssl) => {
   const client = new Client({ connectionString: url, ssl, connectionTimeoutMillis: 30000 });
   await client.connect();
   return client;
@@ -55,8 +70,8 @@ const listTables = async (client) => {
 
 async function main() {
   console.log(DRY_RUN ? "Dry run — nothing will be written.\n" : "");
-  const src = await connect(source);
-  const dst = await connect(target);
+  const src = await connect(source, sslFor("SOURCE", "verify"));
+  const dst = await connect(target, sslFor("TARGET", ""));
   console.log("Connected to both databases.\n");
 
   const srcTables = await listTables(src);

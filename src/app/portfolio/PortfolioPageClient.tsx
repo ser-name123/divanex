@@ -3,6 +3,7 @@
 import Navbar from "@/components/Navbar";
 import type { PortfolioProject } from "@/data/portfolio";
 import PageHeader from "@/components/PageHeader";
+import SuccessStoriesCarouselSection from "@/components/home/SuccessStoriesCarouselSection";
 import PortfolioSection from "@/components/PortfolioSection";
 import IndustryImpactStats from "@/components/portfolio/IndustryImpactStats";
 import ClientRoiAnalysis from "@/components/portfolio/ClientRoiAnalysis";
@@ -12,8 +13,6 @@ import ClientDeliveryTimeline from "@/components/portfolio/ClientDeliveryTimelin
 import PortfolioAuditCriteria from "@/components/portfolio/PortfolioAuditCriteria";
 import CtaBanner from "@/components/CtaBanner";
 import Footer from "@/components/Footer";
-import CustomCursor from "@/components/CustomCursor";
-import NeuralBackground from "@/components/NeuralBackground";
 import ScrollObserver from "@/components/ScrollObserver";
 
 export default function PortfolioPageClient({
@@ -21,44 +20,42 @@ export default function PortfolioPageClient({
   detailSlugs,
 }: {
   projects?: PortfolioProject[];
-  /** Which projects have a case study behind them; the rest do not get a link. */
   detailSlugs?: string[];
 }) {
-
   return (
-    <div className="relative min-h-screen bg-[#f7f9f9] text-slate-900 selection:bg-sky-500 selection:text-white overflow-x-hidden">
-      <NeuralBackground />
-      <CustomCursor />
+    <div className="relative min-h-screen bg-white text-[#111827] selection:bg-[#2563EB] selection:text-white overflow-x-hidden">
       <ScrollObserver />
-
       <Navbar />
 
       <main>
-        {/* Section 1: 2-Column Telemetry Header */}
+        {/* 1. Unified Cosmic Navy 2-Column Header */}
         <PageHeader route="/portfolio" />
 
-        {/* Section 2: Portfolio Showcase Component (Exclusive to /portfolio) */}
+        {/* 1.5. Interactive Client Success Stories with Circular KPI Rings */}
+        <SuccessStoriesCarouselSection />
+
+        {/* 2. Portfolio Showcase Grid */}
         <PortfolioSection items={projects} detailSlugs={detailSlugs} />
 
-        {/* Section 3: Industry Impact Stats (Unique) */}
+        {/* 3. Industry Impact Stats */}
         <IndustryImpactStats />
 
-        {/* Section 4: Verified Client ROI Financial Analysis (Unique) */}
+        {/* 4. Verified Client ROI Financial Analysis */}
         <ClientRoiAnalysis />
 
-        {/* Section 5: Complex Technical & Architectural Case Studies (Unique) */}
+        {/* 5. Complex Technical & Architectural Case Studies */}
         <ArchitectureCaseStudies />
 
-        {/* Section 6: Enterprise Confidentiality & NDA Work Notice (Unique) */}
+        {/* 6. Enterprise Confidentiality & NDA Work Notice */}
         <ConfidentialWorkNotice />
 
-        {/* Section 7: Average Sprint Delivery Timeline (Unique) */}
+        {/* 7. Average Sprint Delivery Timeline */}
         <ClientDeliveryTimeline />
 
-        {/* Section 8: Quality Criteria & Audit Standards (Unique) */}
+        {/* 8. Quality Criteria & Audit Standards */}
         <PortfolioAuditCriteria />
 
-        {/* Section 9: Call to Action */}
+        {/* 9. Call to Action */}
         <CtaBanner route="/portfolio" />
       </main>
 

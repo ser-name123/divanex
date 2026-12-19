@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import SmartLink from "@/components/SmartLink";
 import { ArrowRight, Briefcase, MessageCircle, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { usePageContent } from "@/context/SiteContentContext";
@@ -9,20 +8,9 @@ import RichText from "@/components/RichText";
 
 interface CtaBannerProps {
   onOpenConsultation?: () => void;
-  /**
-   * The page this banner sits on, e.g. "/services". If the admin console has
-   * copy for that route it replaces the site-wide headline.
-   */
   route?: string;
 }
 
-/**
- * Closing call-to-action, shown at the foot of most pages.
- *
- * The copy, both buttons and the WhatsApp number are admin-managed; they were
- * default prop values here, which meant the banner said something different
- * depending on whether a page happened to override them.
- */
 export default function CtaBanner({
   onOpenConsultation: _onOpenConsultation,
   route,
@@ -31,73 +19,85 @@ export default function CtaBanner({
   const override = route ? content.ctaOverrides?.[route] : undefined;
   const banner = { ...content.ctaBanner, ...(override ?? {}) };
   const whatsapp = useSiteConfig().whatsappNumber.replace(/[^0-9]/g, "");
+
   return (
-    <section className="relative py-6 lg:py-8 bg-slate-50/50 border-t border-slate-200/80 overflow-hidden">
-      {/* Background Radial Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[350px] bg-sky-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <div className="relative bg-white py-14 sm:py-16 border-t border-[#E5E7EB]">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          className="relative overflow-hidden rounded-[26px] p-8 sm:p-12 text-center text-white shadow-[0_24px_70px_rgba(5,11,30,0.22)]"
+          style={{
+            background:
+              "linear-gradient(125deg, #050B1E 0%, #0D1E4C 52%, #1D4ED8 100%)",
+          }}
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#3B82F6]/25 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-[#10B981]/18 blur-3xl"
+          />
 
-      <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 relative z-10">
-        <div className="reveal-init rounded-3xl border border-sky-200 p-6 sm:p-8 lg:p-10 bg-white shadow-xl shadow-sky-950/5 relative overflow-hidden text-center max-w-5xl mx-auto">
-          {/* Ambient Lighting */}
-          <div className="absolute top-0 right-0 w-72 h-72 bg-blue-100/60 rounded-full blur-3xl pointer-events-none"></div>
-          <div className="absolute bottom-0 left-0 w-72 h-72 bg-sky-100/60 rounded-full blur-3xl pointer-events-none"></div>
-
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-xs font-mono font-bold text-sky-800 mb-6 shadow-2xs">
-            <Sparkles className="w-3.5 h-3.5 text-sky-600" />
-            <span className="uppercase tracking-wider">{banner.badge}</span>
-          </div>
-
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-slate-900 max-w-3xl mx-auto leading-tight">
-            {banner.title}{" "}
-            <span className="gradient-text font-semibold">{banner.highlight}</span>
-          </h2>
-
-          <p className="text-slate-600 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl mx-auto mt-4 mb-8 font-normal">
-            <RichText inline value={banner.subtitle} />
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <SmartLink
-              href={banner.primaryHref}
-              className="btn-futuristic-primary text-sm sm:text-base !py-3.5 !px-7 !rounded-2xl"
-            >
-              <span>{banner.primaryLabel}</span>
-              <ArrowRight className="w-4 h-4" />
-            </SmartLink>
-
-            <SmartLink
-              href={banner.secondaryHref}
-              className="btn-futuristic-amber text-sm sm:text-base !py-3.5 !px-7 !rounded-2xl"
-            >
-              <Briefcase className="w-4 h-4 text-amber-600" />
-              <span>{banner.secondaryLabel}</span>
-            </SmartLink>
-
-            <a
-              href={`https://wa.me/${whatsapp}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-futuristic-glass text-sm sm:text-base !py-3.5 !px-6 !rounded-2xl"
-            >
-              <MessageCircle className="w-4 h-4 text-emerald-600" />
-              <span>Direct WhatsApp</span>
-            </a>
-          </div>
-
-          {/* SLA badges */}
-          <div className="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-700 font-mono font-medium">
-            <div className="flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
-              <span>100% IP & Code Transfer</span>
+          <div className="relative z-10 max-w-[820px] mx-auto">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[#93C5FD] mb-5">
+              <Sparkles className="w-3.5 h-3.5 text-[#34D399]" />
+              <span>{banner.badge}</span>
             </div>
-            <div className="flex items-center gap-1.5">
-              <Zap className="w-4 h-4 text-sky-600" />
-              <span>24-Hour Scope Response</span>
+
+            <h2
+              className="text-[28px] sm:text-[38px] lg:text-[44px] leading-[1.15] text-white mb-4"
+              style={{ color: "#FFFFFF" }}
+            >
+              {banner.title}{" "}
+              <span className="text-[#93C5FD]">{banner.highlight}</span>
+            </h2>
+
+            <p className="text-[#CBD5E1] text-[15px] sm:text-[16.5px] leading-relaxed max-w-[660px] mx-auto mb-8">
+              <RichText inline value={banner.subtitle} />
+            </p>
+
+            <div className="flex flex-wrap items-center justify-center gap-3.5">
+              <SmartLink
+                href={banner.primaryHref}
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white text-[14.5px] font-semibold shadow-[0_8px_24px_rgba(249,115,22,0.35)] transition-all"
+              >
+                <span>{banner.primaryLabel}</span>
+                <ArrowRight className="w-4 h-4" />
+              </SmartLink>
+
+              <SmartLink
+                href={banner.secondaryHref}
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/18 border border-white/25 text-white text-[14.5px] font-medium transition-all"
+              >
+                <Briefcase className="w-4 h-4 text-[#93C5FD]" />
+                <span>{banner.secondaryLabel}</span>
+              </SmartLink>
+
+              <a
+                href={`https://wa.me/${whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#10B981]/20 hover:bg-[#10B981] border border-[#10B981]/40 text-white text-[14.5px] font-medium transition-all"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Direct WhatsApp</span>
+              </a>
+            </div>
+
+            <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-center gap-6 text-[12.5px] text-[#CBD5E1]">
+              <div className="flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-[#34D399]" />
+                <span>100% IP &amp; Code Transfer</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <Zap className="w-4 h-4 text-[#60A5FA]" />
+                <span>24-Hour Scope Response</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }
