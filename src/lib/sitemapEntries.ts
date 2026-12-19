@@ -52,6 +52,8 @@ const STATIC_ROUTES: Array<{
 }> = [
   { path: "/", label: "Home", priority: 1.0, changeFrequency: "weekly" },
   { path: "/services", label: "Services", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/services/ai-chatbot", label: "AI Chatbot Development", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/live-demo", label: "Live Demo Showcase", priority: 0.9, changeFrequency: "weekly" },
   { path: "/portfolio", label: "Portfolio", priority: 0.9, changeFrequency: "weekly" },
   { path: "/contact", label: "Contact", priority: 0.9, changeFrequency: "monthly" },
   { path: "/blog", label: "Blog", priority: 0.9, changeFrequency: "daily" },

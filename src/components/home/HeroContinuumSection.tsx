@@ -8,15 +8,13 @@ export default function HeroContinuumSection() {
     <section className="relative bg-white overflow-hidden">
       {/* Upper White Hero Zone */}
       <div className="pt-24 sm:pt-32 lg:pt-36 pb-8 sm:pb-12 px-4 sm:px-6 lg:px-8 max-w-[1320px] mx-auto text-center relative z-10">
-        <h1
-          className="anim-fade-up text-[11px] sm:text-[13px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#2563EB] mb-3.5 sm:mb-4"
-        >
+        <div className="anim-fade-up text-[11px] sm:text-[13px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#2563EB] mb-3.5 sm:mb-4">
           CUSTOM SOFTWARE, AI SYSTEMS &amp; CLOUD PLATFORMS • JAIPUR HQ → WORLDWIDE
-        </h1>
-        <p className="anim-fade-up-d1 text-[28px] sm:text-[44px] lg:text-[56px] leading-[1.14] tracking-[-0.025em] text-[#111827] font-normal max-w-[940px] mx-auto">
+        </div>
+        <h1 className="anim-fade-up-d1 text-[28px] sm:text-[44px] lg:text-[56px] leading-[1.14] tracking-[-0.025em] text-[#111827] font-normal max-w-[940px] mx-auto">
           Custom Software, AI &amp; SaaS Solutions
           <br className="hidden sm:inline" /> Built for Growing Businesses
-        </p>
+        </h1>
       </div>
 
       {/* Lower Cosmic Midnight-Blue Zone with Inverted White Trust Cutout Tab */}

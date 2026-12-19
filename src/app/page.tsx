@@ -50,9 +50,18 @@ export default async function Page() {
       "United Kingdom",
       "United Arab Emirates",
       "India",
+      "Hong Kong",
+      "Canada",
       "Europe",
       "Global",
     ],
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: "4.7",
+      bestRating: "5",
+      worstRating: "1",
+      ratingCount: "53",
+    },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Core Tech Engineering Services",

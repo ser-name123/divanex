@@ -77,6 +77,8 @@ export interface SiteSettings {
 export const SEO_MANAGED_ROUTES = [
   { path: "/", label: "Home" },
   { path: "/services", label: "Services" },
+  { path: "/services/ai-chatbot", label: "AI Chatbot Development" },
+  { path: "/live-demo", label: "Live Demo Showcase" },
   { path: "/why-us", label: "Why Us" },
   { path: "/process", label: "Process" },
   { path: "/tech-stack", label: "Tech Stack" },
@@ -116,6 +118,11 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     "Cloud DevOps & Kubernetes Infrastructure",
     "Healthcare HMIS & EHR Software Development",
     "Fintech Core Banking Engineering",
+    "AI Chatbot Development Company",
+    "WhatsApp Business Cloud API Chatbot",
+    "RAG Conversational AI Agents",
+    "Ready-to-Launch White-Label Software Demos",
+    "Custom Software Development Company Jaipur",
     "Full Code Ownership Software Partner",
     "Technical SEO & Conversion Rate Optimization",
   ],
@@ -134,10 +141,10 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   postalCode: "302021",
   addressCountry: "IN",
   socialProfiles: [
-    "https://linkedin.com/company/divanex",
+    "https://www.linkedin.com/company/divanextechnologies/posts/?feedView=all",
     "https://x.com/divanex",
     "https://github.com/ser-name123/divanex",
-    "https://instagram.com/divanex",
+    "https://www.instagram.com/divanextechnologies/",
   ],
 
   discourageSearchEngines: false,
