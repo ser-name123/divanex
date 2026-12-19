@@ -115,9 +115,9 @@ export default function PortfolioSection({
           )}
         </div>
 
-        {/* Category Filter Pills */}
+        {/* Category Filter Pills (Swipeable on mobile) */}
         {!isHome && (
-          <div className="flex flex-wrap items-center gap-2 mb-9">
+          <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 mb-9 overflow-x-auto scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 sm:pb-0">
             {categories.map((cat) => {
               const active = activeCategory === cat;
               const count =
@@ -132,7 +132,7 @@ export default function PortfolioSection({
                     setActiveCategory(cat);
                     setVisibleCount(9);
                   }}
-                  className={`px-4 py-2 rounded-full text-[13px] font-medium border transition-all cursor-pointer ${
+                  className={`px-4 py-2 rounded-full text-[13px] font-medium border transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                     active
                       ? "bg-[#2563EB] border-[#2563EB] text-white shadow-[0_6px_18px_rgba(37,99,235,0.28)]"
                       : "bg-white border-[#E5E7EB] text-[#374151] hover:border-[#BFDBFE] hover:bg-[#EFF6FF]/60 hover:text-[#2563EB]"

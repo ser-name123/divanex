@@ -249,17 +249,17 @@ export default function LiveDemoClient() {
                   </p>
 
                   {/* Dual CTAs */}
-                  <div className="flex flex-wrap items-center gap-3.5 mb-8">
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-3.5 mb-8">
                     <a
                       href="#solutions-catalog"
-                      className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[14.5px] font-semibold shadow-[0_8px_24px_rgba(37,99,235,0.4)] transition-all"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[14.5px] font-semibold shadow-[0_8px_24px_rgba(37,99,235,0.4)] transition-all"
                     >
                       <span>Explore Live Demos</span>
                       <ArrowRight className="w-4 h-4" />
                     </a>
                     <a
                       href="#request-demo"
-                      className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/25 text-white text-[14.5px] font-medium backdrop-blur-xs transition-all"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/25 text-white text-[14.5px] font-medium backdrop-blur-xs transition-all"
                     >
                       <span>Book Free Walkthrough</span>
                     </a>
@@ -984,7 +984,7 @@ export default function LiveDemoClient() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-[24px] max-w-[820px] w-full max-h-[90vh] overflow-y-auto shadow-[0_32px_90px_rgba(0,0,0,0.45)] border border-[#E5E7EB]"
+            className="anim-pop-in bg-white rounded-[24px] max-w-[820px] w-full max-h-[90vh] overflow-y-auto shadow-[0_32px_90px_rgba(0,0,0,0.45)] border border-[#E5E7EB]"
           >
             {/* Modal Header Banner */}
             <div
@@ -1023,7 +1023,7 @@ export default function LiveDemoClient() {
               <p className="text-[14.5px] text-white/85 max-w-[620px]">{selectedDemo.tagline}</p>
 
               {/* Quick KPI Bar */}
-              <div className="mt-5 grid grid-cols-3 gap-3">
+              <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
                 <div className="rounded-xl bg-[#050B1E]/45 border border-white/15 p-3">
                   <div className="text-[18px] font-semibold text-white">
                     {selectedDemo.metricValue}
@@ -1142,7 +1142,8 @@ export default function LiveDemoClient() {
               )}
 
               {modalTab === "compare" && (
-                <div className="rounded-2xl border border-[#E5E7EB] overflow-hidden text-[13.5px]">
+                <div className="overflow-x-auto rounded-2xl border border-[#E5E7EB]">
+                <div className="min-w-[460px] text-[13.5px]">
                   <div className="grid grid-cols-3 bg-[#F8FAFF] border-b border-[#E5E7EB] font-semibold text-[#111827]">
                     <div className="p-3.5">Factor</div>
                     <div className="p-3.5 text-[#6B7280]">Build from Scratch</div>
@@ -1163,6 +1164,7 @@ export default function LiveDemoClient() {
                       <div className="p-3.5 font-semibold text-[#059669]">{ready}</div>
                     </div>
                   ))}
+                </div>
                 </div>
               )}
 

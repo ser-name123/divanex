@@ -651,7 +651,7 @@ export default function AiChatbotClient() {
                 {/* Right: Transactional "Divanex AI Assistant" Chat Mockup + 2 Floating Telemetry Badges */}
                 <div className="lg:col-span-5 relative py-4">
                   {/* Top-Right Floating Badge */}
-                  <div className="hidden sm:flex items-center gap-2.5 absolute -top-2 -right-2 z-20 rounded-xl bg-[#0D1A3B]/95 border border-[#3B82F6]/40 px-3.5 py-2.5 shadow-xl backdrop-blur-md">
+                  <div className="anim-float-slow hidden sm:flex items-center gap-2.5 absolute -top-2 -right-2 z-20 rounded-xl bg-[#0D1A3B]/95 border border-[#3B82F6]/40 px-3.5 py-2.5 shadow-xl backdrop-blur-md">
                     <span className="w-8 h-8 rounded-lg bg-[#10B981]/20 text-[#34D399] flex items-center justify-center">
                       <Zap className="w-4 h-4" />
                     </span>
@@ -723,7 +723,7 @@ export default function AiChatbotClient() {
                   </div>
 
                   {/* Bottom-Left Floating Badge */}
-                  <div className="hidden sm:flex items-center gap-2.5 absolute -bottom-2 -left-3 z-20 rounded-xl bg-[#0D1A3B]/95 border border-white/15 px-3.5 py-2.5 shadow-xl backdrop-blur-md">
+                  <div className="anim-float-delayed hidden sm:flex items-center gap-2.5 absolute -bottom-2 -left-3 z-20 rounded-xl bg-[#0D1A3B]/95 border border-white/15 px-3.5 py-2.5 shadow-xl backdrop-blur-md">
                     <span className="w-8 h-8 rounded-lg bg-[#2563EB]/25 text-[#60A5FA] flex items-center justify-center">
                       <Clock className="w-4 h-4" />
                     </span>
@@ -779,8 +779,8 @@ export default function AiChatbotClient() {
                 </p>
               </div>
 
-              {/* Level 1: 6 Industry Pill Tabs */}
-              <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
+              {/* Level 1: 6 Industry Pill Tabs (swipeable on mobile) */}
+              <div className="flex flex-nowrap sm:flex-wrap items-center justify-start sm:justify-center gap-2 mb-10 overflow-x-auto scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 sm:pb-0">
                 {INDUSTRY_BOTS.map((ind) => {
                   const Icon = ind.icon;
                   const active = ind.id === activeIndustry;
@@ -789,7 +789,7 @@ export default function AiChatbotClient() {
                       key={ind.id}
                       type="button"
                       onClick={() => handleSelectIndustry(ind.id)}
-                      className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-[13.5px] font-medium border transition-all cursor-pointer ${
+                      className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-[13.5px] font-medium border transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                         active
                           ? "bg-[#2563EB] border-[#2563EB] text-white shadow-[0_8px_20px_rgba(37,99,235,0.28)]"
                           : "bg-white border-[#E5E7EB] text-[#374151] hover:border-[#BFDBFE] hover:bg-[#EFF6FF]/60 hover:text-[#2563EB]"
@@ -1001,7 +1001,7 @@ export default function AiChatbotClient() {
                 </h2>
               </div>
 
-              <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
+              <div className="flex flex-nowrap sm:flex-wrap items-center justify-start sm:justify-center gap-2 mb-8 overflow-x-auto scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 sm:pb-0">
                 {CHANNELS.map((ch) => {
                   const Icon = ch.icon;
                   const active = ch.id === activeChannel;
@@ -1010,7 +1010,7 @@ export default function AiChatbotClient() {
                       key={ch.id}
                       type="button"
                       onClick={() => setActiveChannel(ch.id)}
-                      className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-[13.5px] font-medium border transition-all cursor-pointer ${
+                      className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-[13.5px] font-medium border transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                         active
                           ? "bg-[#050B1E] border-[#050B1E] text-white"
                           : "bg-white border-[#E5E7EB] text-[#374151] hover:border-[#BFDBFE] hover:text-[#2563EB]"
@@ -1144,7 +1144,8 @@ export default function AiChatbotClient() {
                     What the Bot Handles vs Your Team
                   </h2>
 
-                  <div className="rounded-2xl bg-white border border-[#E5E7EB] overflow-hidden shadow-xs">
+                  <div className="overflow-x-auto rounded-2xl bg-white border border-[#E5E7EB] shadow-xs">
+                  <div className="min-w-[440px]">
                     <div className="grid grid-cols-2 border-b border-[#E5E7EB] text-[13px] font-semibold">
                       <div className="p-4 bg-[#EFF6FF] text-[#1D4ED8] flex items-center gap-2">
                         <Bot className="w-4 h-4" /> AI Bot Handles
@@ -1164,6 +1165,7 @@ export default function AiChatbotClient() {
                         </div>
                       </div>
                     ))}
+                  </div>
                   </div>
                 </div>
               </div>

@@ -7,14 +7,13 @@ export default function HeroContinuumSection() {
   return (
     <section className="relative bg-white overflow-hidden">
       {/* Upper White Hero Zone */}
-      <div className="pt-28 sm:pt-32 lg:pt-36 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8 max-w-[1320px] mx-auto text-center relative z-10">
+      <div className="pt-24 sm:pt-32 lg:pt-36 pb-8 sm:pb-12 px-4 sm:px-6 lg:px-8 max-w-[1320px] mx-auto text-center relative z-10">
         <h1
-          className="text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.18em] text-[#2563EB] mb-4"
-          style={{ fontSize: "13px" }}
+          className="anim-fade-up text-[11px] sm:text-[13px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#2563EB] mb-3.5 sm:mb-4"
         >
           CUSTOM SOFTWARE, AI SYSTEMS &amp; CLOUD PLATFORMS • JAIPUR HQ → WORLDWIDE
         </h1>
-        <p className="text-[34px] sm:text-[46px] lg:text-[56px] leading-[1.12] tracking-[-0.025em] text-[#111827] font-normal max-w-[940px] mx-auto">
+        <p className="anim-fade-up-d1 text-[28px] sm:text-[44px] lg:text-[56px] leading-[1.14] tracking-[-0.025em] text-[#111827] font-normal max-w-[940px] mx-auto">
           Custom Software, AI &amp; SaaS Solutions
           <br className="hidden sm:inline" /> Built for Growing Businesses
         </p>
@@ -28,7 +27,7 @@ export default function HeroContinuumSection() {
         {/* Cosmic Aurora & Particle Glows */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute inset-0 anim-aurora-drift"
           style={{
             background:
               "radial-gradient(ellipse 65% 50% at 50% 10%, rgba(37, 99, 235, 0.34), transparent 70%), radial-gradient(ellipse 45% 40% at 20% 65%, rgba(124, 58, 237, 0.22), transparent 65%), radial-gradient(ellipse 45% 40% at 82% 60%, rgba(16, 185, 129, 0.14), transparent 65%)",
@@ -104,17 +103,17 @@ export default function HeroContinuumSection() {
           </p>
 
           {/* Dual CTAs */}
-          <div className="flex flex-wrap items-center justify-center gap-3.5 mb-10">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-3.5 mb-10 max-w-[420px] sm:max-w-none mx-auto">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-[10px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[14.5px] font-semibold shadow-[0_8px_24px_rgba(37,99,235,0.4)] transition-all"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-3 rounded-[10px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[14.5px] font-semibold shadow-[0_8px_24px_rgba(37,99,235,0.4)] transition-all"
             >
               <span>Book a Consultation</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
             <Link
               href="/portfolio"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-[10px] bg-white/[0.04] hover:bg-white/[0.1] border border-white/35 text-white text-[14.5px] font-medium backdrop-blur-sm transition-all"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-3 rounded-[10px] bg-white/[0.04] hover:bg-white/[0.1] border border-white/35 text-white text-[14.5px] font-medium backdrop-blur-sm transition-all"
             >
               <span>View Case Studies</span>
             </Link>
@@ -139,7 +138,7 @@ export default function HeroContinuumSection() {
           </div>
 
           {/* Divanex Production Architecture Blueprint Card */}
-          <div className="relative max-w-[1160px] mx-auto rounded-2xl border border-white/12 bg-gradient-to-b from-[#0E1A3B]/90 to-[#070E24]/95 p-4 sm:p-6 shadow-[0_24px_80px_rgba(0,0,0,0.55)] backdrop-blur-md">
+          <div className="anim-fade-up-d2 relative max-w-[1160px] mx-auto rounded-2xl border border-white/12 bg-gradient-to-b from-[#0E1A3B]/90 to-[#070E24]/95 p-4 sm:p-6 shadow-[0_24px_80px_rgba(0,0,0,0.55)] backdrop-blur-md">
             <div className="flex items-center justify-between border-b border-white/10 pb-3.5 mb-5">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#EF4444]/80" />

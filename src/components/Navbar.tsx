@@ -207,6 +207,16 @@ export default function Navbar({ onOpenConsultation: _onOpenConsultation }: Navb
     setMobileMenuOpen(false);
   }, [pathname]);
 
+  // Lock background body scroll while mobile drawer is open
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [mobileMenuOpen]);
+
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(e.target as Node)) {
@@ -430,11 +440,11 @@ export default function Navbar({ onOpenConsultation: _onOpenConsultation }: Navb
           </nav>
 
           {/* Right Action Cluster: Glowing AI Pill + WhatsApp + Start a Project CTA */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <Link
               href="/services/ai-chatbot"
               aria-label="AI Chatbot & Conversational AI"
-              className="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded-full bg-gradient-to-br from-[#2563EB] to-[#7C3AED] text-white text-[12px] font-bold shadow-[0_0_18px_rgba(37,99,235,0.45)] hover:scale-105 transition-transform"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-gradient-to-br from-[#2563EB] to-[#7C3AED] text-white text-[11.5px] font-bold shadow-[0_0_18px_rgba(37,99,235,0.45)] hover:scale-105 transition-transform"
               title="AI Chatbot & Conversational AI"
             >
               AI
@@ -476,7 +486,7 @@ export default function Navbar({ onOpenConsultation: _onOpenConsultation }: Navb
         <div
           onMouseEnter={() => handleMouseEnter("services")}
           onMouseLeave={handleMouseLeave}
-          className="hidden lg:block absolute left-0 right-0 top-full bg-white/98 backdrop-blur-xl border-b border-[#E5E7EB] shadow-[0_24px_64px_rgba(15,23,42,0.12)]"
+          className="anim-pop-in hidden lg:block absolute left-0 right-0 top-full bg-white/98 backdrop-blur-xl border-b border-[#E5E7EB] shadow-[0_24px_64px_rgba(15,23,42,0.12)]"
         >
           <div className="max-w-[1440px] mx-auto px-8 py-7">
             <div className="grid grid-cols-12 gap-5">
@@ -589,7 +599,7 @@ export default function Navbar({ onOpenConsultation: _onOpenConsultation }: Navb
         <div
           onMouseEnter={() => handleMouseEnter("ai")}
           onMouseLeave={handleMouseLeave}
-          className="hidden lg:block absolute left-0 right-0 top-full bg-white/98 backdrop-blur-xl border-b border-[#E5E7EB] shadow-[0_24px_60px_rgba(15,23,42,0.12)]"
+          className="anim-pop-in hidden lg:block absolute left-0 right-0 top-full bg-white/98 backdrop-blur-xl border-b border-[#E5E7EB] shadow-[0_24px_60px_rgba(15,23,42,0.12)]"
         >
           <div className="max-w-[1320px] mx-auto px-8 py-6 grid grid-cols-12 gap-6">
             <div className="col-span-4 rounded-2xl bg-[#050B1E] text-white p-6 relative overflow-hidden flex flex-col justify-between">
@@ -663,7 +673,7 @@ export default function Navbar({ onOpenConsultation: _onOpenConsultation }: Navb
         <div
           onMouseEnter={() => handleMouseEnter(openDropdown)}
           onMouseLeave={handleMouseLeave}
-          className="hidden lg:block absolute left-0 right-0 top-full bg-white/98 backdrop-blur-xl border-b border-[#E5E7EB] shadow-[0_24px_60px_rgba(15,23,42,0.12)]"
+          className="anim-pop-in hidden lg:block absolute left-0 right-0 top-full bg-white/98 backdrop-blur-xl border-b border-[#E5E7EB] shadow-[0_24px_60px_rgba(15,23,42,0.12)]"
         >
           <div className="max-w-[1320px] mx-auto px-8 py-6">
             <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2563EB] mb-4">
@@ -702,7 +712,7 @@ export default function Navbar({ onOpenConsultation: _onOpenConsultation }: Navb
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-t border-[#E5E7EB] max-h-[82vh] overflow-y-auto px-4 py-4 space-y-2 shadow-2xl">
+        <div className="anim-pop-in lg:hidden bg-white border-t border-[#E5E7EB] max-h-[82vh] overflow-y-auto px-4 py-4 space-y-2 shadow-2xl">
           {(
             [
               { key: "ai", label: "AI & Solutions", dot: true },

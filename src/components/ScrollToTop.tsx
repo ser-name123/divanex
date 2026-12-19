@@ -60,7 +60,7 @@ export default function ScrollToTop() {
 
   return (
     <div
-      className={`fixed bottom-24 right-6 sm:bottom-28 sm:right-7 z-40 transition-all duration-500 ease-out ${
+      className={`fixed bottom-20 right-4 sm:bottom-28 sm:right-7 z-40 transition-all duration-500 ease-out ${
         isScrolled
           ? "opacity-100 translate-y-0 pointer-events-auto"
           : "opacity-85 translate-y-0 pointer-events-auto hover:opacity-100"

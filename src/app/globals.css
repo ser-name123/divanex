@@ -221,23 +221,43 @@
 }
 
 html {
-  background-color: #f7f9f9;
-  color: #0a1130;
+  background-color: #ffffff;
+  color: #111827;
   scroll-behavior: auto;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   scrollbar-width: thin;
-  scrollbar-color: rgba(15, 118, 112, 0.5) #eef0f2;
+  scrollbar-color: rgba(37, 99, 235, 0.45) #eef0f2;
 }
 
 body {
-  background: #f7f9f9;
-  color: #0a1130;
+  background: #ffffff;
+  color: #111827;
   font-family: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hide scrollbars cleanly on horizontally swipeable mobile pill strips */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Prevent iOS Safari auto-zoom on inputs/selects/textareas on touch devices */
+@media (max-width: 639px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
 }
 
 /* ======================================================== */
@@ -1466,4 +1486,124 @@ tr:hover,
 [class*="bg-slate-950\/"].text-white {
   background-color: #0a1130 !important;
   color: #ffffff !important;
+}
+
+/* ========================================================================== */
+/* DIVANEX MOTION & MICRO-INTERACTION KIT (GPU-ACCELERATED)                   */
+/* ========================================================================== */
+
+@keyframes divanexFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes divanexPopIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes divanexFloatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes divanexAuroraDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.04);
+    opacity: 1;
+  }
+}
+
+.anim-fade-up {
+  animation: divanexFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-fade-up-d1 {
+  animation: divanexFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.anim-fade-up-d2 {
+  animation: divanexFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+.anim-fade-up-d3 {
+  animation: divanexFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.anim-pop-in {
+  animation: divanexPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-float-slow {
+  animation: divanexFloatSlow 5.5s ease-in-out infinite;
+}
+
+.anim-float-delayed {
+  animation: divanexFloatSlow 6.2s ease-in-out 1.4s infinite;
+}
+
+.anim-aurora-drift {
+  animation: divanexAuroraDrift 11s ease-in-out infinite;
+}
+
+/* Smooth Scroll-Reveal Sections */
+.reveal-section {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-section.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+/* Subtle interactive press feel on buttons */
+button:active:not(:disabled),
+a[class*="rounded-xl"]:active,
+a[class*="rounded-[10px]"]:active {
+  transform: scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-fade-up,
+  .anim-fade-up-d1,
+  .anim-fade-up-d2,
+  .anim-fade-up-d3,
+  .anim-pop-in,
+  .anim-float-slow,
+  .anim-float-delayed,
+  .anim-aurora-drift {
+    animation: none !important;
+  }
+
+  .reveal-section,
+  .reveal-init {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }

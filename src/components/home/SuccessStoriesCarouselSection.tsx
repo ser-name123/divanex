@@ -96,8 +96,8 @@ function CircularKpiRing({ value, label, pct, color }: StoryOutcome) {
 
   return (
     <div className="flex flex-col items-center text-center">
-      <div className="relative w-22 h-22 flex items-center justify-center">
-        <svg className="w-22 h-22 -rotate-90" viewBox="0 0 84 84" aria-hidden="true">
+      <div className="relative w-18 h-18 sm:w-22 sm:h-22 flex items-center justify-center">
+        <svg className="w-18 h-18 sm:w-22 sm:h-22 -rotate-90" viewBox="0 0 84 84" aria-hidden="true">
           <circle
             cx="42"
             cy="42"
@@ -116,11 +116,12 @@ function CircularKpiRing({ value, label, pct, color }: StoryOutcome) {
             strokeLinecap="round"
             strokeDasharray={circumference}
             strokeDashoffset={dashOffset}
+            className="transition-[stroke-dashoffset] duration-700 ease-out"
           />
         </svg>
-        <span className="absolute text-[15px] font-semibold text-white">{value}</span>
+        <span className="absolute text-[13px] sm:text-[15px] font-semibold text-white">{value}</span>
       </div>
-      <span className="text-[11.5px] text-[#CBD5E1] mt-2 leading-snug max-w-[100px]">
+      <span className="text-[11px] sm:text-[11.5px] text-[#CBD5E1] mt-2 leading-snug max-w-[96px]">
         {label}
       </span>
     </div>
@@ -269,7 +270,7 @@ export default function SuccessStoriesCarouselSection() {
                 handover.
               </p>
 
-              <div className="grid grid-cols-3 gap-4 py-4">
+              <div className="grid grid-cols-3 gap-2 sm:gap-4 py-4">
                 {story.outcomes.map((o) => (
                   <CircularKpiRing key={o.label} {...o} />
                 ))}

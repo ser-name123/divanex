@@ -514,7 +514,7 @@ export default function Footer() {
 
             {/* Oversized Signature Brand Wordmark */}
             <div className="pt-7 pb-1 text-center select-none overflow-hidden">
-              <div className="text-[24px] sm:text-[40px] lg:text-[56px] font-semibold tracking-[0.26em] uppercase leading-none text-white/[0.12]">
+              <div className="text-[clamp(1.15rem,4.6vw,3.5rem)] font-semibold tracking-[0.14em] sm:tracking-[0.26em] uppercase leading-none text-white/[0.12] whitespace-nowrap">
                 DIV<span className="text-[#3B82F6]/45">A</span>NEX{" "}
                 <span className="text-white/[0.08]">TECHNOLOGIES</span>
               </div>

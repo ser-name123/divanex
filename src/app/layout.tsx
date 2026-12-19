@@ -5,6 +5,7 @@ import SecurityConsoleShield from "@/components/SecurityConsoleShield";
 import ScrollToTop from "@/components/ScrollToTop";
 import PageTransitionManager from "@/components/PageTransitionManager";
 import WebsitePreloader from "@/components/WebsitePreloader";
+import ScrollObserver from "@/components/ScrollObserver";
 import AiChatWidget from "@/components/chat/AiChatWidget";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { CurrencyProvider } from "@/context/CurrencyContext";
@@ -138,6 +139,7 @@ export default async function RootLayout({
         <SiteContentProvider navigation={navigation} pages={pages} sections={sections}>
         <CurrencyProvider>
           <WebsitePreloader />
+          <ScrollObserver />
           <Suspense fallback={null}>
             <PageTransitionManager />
           </Suspense>

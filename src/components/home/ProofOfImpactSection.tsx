@@ -133,28 +133,28 @@ export default function ProofOfImpactSection({
                 </div>
 
                 {/* 3-Column Bottom Stat Row */}
-                <div className="grid grid-cols-3 gap-3.5">
-                  <div className="rounded-2xl bg-[#F0F5FF] border border-[#DBEAFE] p-4">
-                    <div className="text-[26px] sm:text-[30px] font-semibold text-[#111827] leading-none">
+                <div className="grid grid-cols-3 gap-2.5 sm:gap-3.5">
+                  <div className="rounded-2xl bg-[#F0F5FF] border border-[#DBEAFE] p-3 sm:p-4">
+                    <div className="text-[22px] sm:text-[30px] font-semibold text-[#111827] leading-none">
                       10+
                     </div>
-                    <div className="text-[12.5px] font-medium text-[#4B5563] mt-1.5">
+                    <div className="text-[11px] sm:text-[12.5px] font-medium text-[#4B5563] mt-1.5">
                       Years Senior Exp
                     </div>
                   </div>
-                  <div className="rounded-2xl bg-[#EFFBF4] border border-[#D1FAE5] p-4">
-                    <div className="text-[26px] sm:text-[30px] font-semibold text-[#111827] leading-none">
+                  <div className="rounded-2xl bg-[#EFFBF4] border border-[#D1FAE5] p-3 sm:p-4">
+                    <div className="text-[22px] sm:text-[30px] font-semibold text-[#111827] leading-none">
                       96%
                     </div>
-                    <div className="text-[12.5px] font-medium text-[#4B5563] mt-1.5">
+                    <div className="text-[11px] sm:text-[12.5px] font-medium text-[#4B5563] mt-1.5">
                       Client Return Rate
                     </div>
                   </div>
-                  <div className="rounded-2xl bg-[#FFF7ED] border border-[#FFEDD5] p-4">
-                    <div className="text-[26px] sm:text-[30px] font-semibold text-[#111827] leading-none">
+                  <div className="rounded-2xl bg-[#FFF7ED] border border-[#FFEDD5] p-3 sm:p-4">
+                    <div className="text-[22px] sm:text-[30px] font-semibold text-[#111827] leading-none">
                       53
                     </div>
-                    <div className="text-[12.5px] font-medium text-[#4B5563] mt-1.5">
+                    <div className="text-[11px] sm:text-[12.5px] font-medium text-[#4B5563] mt-1.5">
                       Verified Reviews
                     </div>
                   </div>
@@ -162,7 +162,7 @@ export default function ProofOfImpactSection({
               </div>
 
               {/* Review Ratings Strip */}
-              <div className="grid grid-cols-3 gap-3 pt-4 border-t border-[#F3F4F6]">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-4 border-t border-[#F3F4F6]">
                 {RATINGS.map((r) => (
                   <Link
                     key={r.platform}
