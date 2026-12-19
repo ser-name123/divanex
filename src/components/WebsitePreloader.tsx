@@ -26,7 +26,7 @@ export default function WebsitePreloader() {
     const isFirst = isFirstLoadRef.current;
     isFirstLoadRef.current = false;
 
-    const duration = isFirst ? 560 : 320;
+    const duration = isFirst ? 420 : 240;
     const startTime = performance.now();
 
     let animationFrameId: number;
@@ -58,7 +58,7 @@ export default function WebsitePreloader() {
       setProgress(100);
       setIsDone(true);
       setTimeout(() => setShouldRender(false), 200);
-    }, duration + 700);
+    }, duration + 400);
 
     return () => {
       cancelAnimationFrame(animationFrameId);

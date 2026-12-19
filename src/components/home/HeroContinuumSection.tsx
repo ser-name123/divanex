@@ -76,18 +76,6 @@ export default function HeroContinuumSection() {
 
         {/* Divanex Engineering Core Showcase */}
         <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-16 sm:pb-20 text-center">
-          <div className="inline-flex flex-col items-center gap-2 mb-5">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#93C5FD]">
-              DIVANEX TECHNOLOGIES
-            </span>
-            <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-white/[0.06] border border-white/10 backdrop-blur-md">
-              <Sparkles className="w-4 h-4 text-[#60A5FA]" />
-              <span className="text-[18px] sm:text-[20px] font-semibold tracking-tight bg-gradient-to-r from-[#60A5FA] via-[#C084FC] to-[#34D399] bg-clip-text text-transparent">
-                5 Core Engineering Disciplines
-              </span>
-            </div>
-          </div>
-
           <h2
             className="text-[28px] sm:text-[38px] lg:text-[44px] leading-[1.18] tracking-[-0.02em] text-white font-medium max-w-[860px] mx-auto mb-5"
             style={{ color: "#FFFFFF" }}
@@ -95,10 +83,9 @@ export default function HeroContinuumSection() {
             Ship Production SaaS, AI Systems &amp; Enterprise Platforms Faster
           </h2>
 
-          <p className="text-[15px] sm:text-[16.5px] leading-[1.7] text-[#CBD5E1] max-w-[760px] mx-auto mb-8">
-            Engineering across Custom SaaS, AI &amp; Workflow Automation, Web &amp; Mobile Apps,
-            Enterprise ERP &amp; CRM, and Healthcare HMIS / Marketplace Systems—built by principal
-            engineers in Jaipur for ambitious teams worldwide.
+          <p className="text-[15px] sm:text-[16.5px] leading-[1.7] text-[#CBD5E1] max-w-[680px] mx-auto mb-8">
+            Principal engineers building Custom SaaS, AI automation, web &amp; mobile apps and
+            enterprise ERP/CRM systems for ambitious teams worldwide.
           </p>
 
           {/* Dual CTAs */}

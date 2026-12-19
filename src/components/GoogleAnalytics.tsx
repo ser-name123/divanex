@@ -16,8 +16,9 @@ import { usePathname } from "next/navigation";
  * strict nonce policy, which would refuse the script and log an error on every
  * admin page load.
  *
- * `afterInteractive` keeps the tag off the critical path — it is measurement,
- * not content, and the mobile LCP here has no room to spare.
+ * `lazyOnload` keeps the tag off the critical path entirely — it loads during
+ * browser idle after the page is interactive. It is measurement, not content,
+ * and the mobile LCP here has no room to spare.
  */
 
 const ID_PATTERN = /^G-[A-Z0-9]{4,}$/i;
@@ -34,10 +35,10 @@ export default function GoogleAnalytics({ measurementId }: { measurementId: stri
     <>
       <Script
         id="ga-loader"
-        strategy="afterInteractive"
+        strategy="lazyOnload"
         src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`}
       />
-      <Script id="ga-config" strategy="afterInteractive">
+      <Script id="ga-config" strategy="lazyOnload">
         {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());

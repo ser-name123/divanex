@@ -31,6 +31,16 @@ const BUDGET_OPTIONS = [
   "Not sure / Need estimation",
 ];
 
+const PROJECT_TYPE_OPTIONS = [
+  "Custom Software / SaaS Platform",
+  "AI & Workflow Automation",
+  "Web Application",
+  "Mobile App (iOS / Android)",
+  "Enterprise ERP / CRM",
+  "E-commerce / Marketplace",
+  "Other / Not sure yet",
+];
+
 export default function GetInTouchSection() {
   const router = useRouter();
   const siteConfig = useSiteConfig();
@@ -42,6 +52,7 @@ export default function GetInTouchSection() {
     name: "",
     phone: "",
     email: "",
+    projectType: "",
     budget: "",
     message: "",
   });
@@ -69,7 +80,7 @@ export default function GetInTouchSection() {
         name: formData.name,
         email: formData.email,
         phone: formData.phone ? `${countryCode} ${formData.phone}` : "",
-        service: "Custom Software & AI Engineering Inquiry",
+        service: formData.projectType || "Custom Software & AI Engineering Inquiry",
         budget: formData.budget || "Not specified",
         timeline: "Immediate / Flexible",
         message: attachedFileName
@@ -364,6 +375,30 @@ export default function GetInTouchSection() {
                       ))}
                     </select>
                   </div>
+                </div>
+
+                {/* Row 3: Project Type */}
+                <div>
+                  <label
+                    htmlFor="nh-project-type"
+                    className="block text-[12.5px] font-medium text-[#374151] mb-1.5"
+                  >
+                    Project Type
+                  </label>
+                  <select
+                    id="nh-project-type"
+                    name="projectType"
+                    value={formData.projectType}
+                    onChange={handleChange}
+                    className="w-full rounded-xl border border-[#D1D5DB] focus:border-[#2563EB] bg-[#F9FAFB] focus:bg-white px-3.5 py-2.5 text-[14px] text-[#111827] outline-none cursor-pointer transition-colors"
+                  >
+                    <option value="">What do you want to build?</option>
+                    {PROJECT_TYPE_OPTIONS.map((p) => (
+                      <option key={p} value={p}>
+                        {p}
+                      </option>
+                    ))}
+                  </select>
                 </div>
 
                 {/* Dashed File Upload Box */}
