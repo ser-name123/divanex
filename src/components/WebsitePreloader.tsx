@@ -1,32 +1,37 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
-import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 
 export default function WebsitePreloader() {
-  const pathname = usePathname();
   const [progress, setProgress] = useState(0);
   const [isDone, setIsDone] = useState(false);
-  const [shouldRender, setShouldRender] = useState(true);
-  const [isMounted, setIsMounted] = useState(false);
-  const isFirstLoadRef = useRef(true);
+  // Starts hidden on purpose: the server HTML and the first client paint carry
+  // the real page, so the hero is the Largest Contentful Paint instead of this
+  // overlay. The intro then plays once per browser session, mounted after
+  // hydration, as a flourish over content that has already painted.
+  const [shouldRender, setShouldRender] = useState(false);
 
   useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!isMounted) return;
+    let alreadyShown = false;
+    try {
+      alreadyShown = sessionStorage.getItem("divanex:intro-shown") === "1";
+    } catch {
+      // Private mode or storage disabled: just skip the intro quietly.
+      alreadyShown = true;
+    }
+    if (alreadyShown) return;
+    try {
+      sessionStorage.setItem("divanex:intro-shown", "1");
+    } catch {
+      /* ignore */
+    }
 
     setProgress(0);
     setIsDone(false);
     setShouldRender(true);
 
-    const isFirst = isFirstLoadRef.current;
-    isFirstLoadRef.current = false;
-
-    const duration = isFirst ? 420 : 240;
+    const duration = 420;
     const startTime = performance.now();
 
     let animationFrameId: number;
@@ -64,7 +69,7 @@ export default function WebsitePreloader() {
       cancelAnimationFrame(animationFrameId);
       clearTimeout(safetyTimer);
     };
-  }, [pathname, isMounted]);
+  }, []);
 
   const handleSkip = () => {
     setProgress(100);
