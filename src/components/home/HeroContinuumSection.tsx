@@ -42,38 +42,6 @@ export default function HeroContinuumSection() {
           }}
         />
 
-        {/* Inverted White Trust Cutout Tab protruding from top */}
-        <div className="relative z-20 flex justify-center px-4">
-          <div className="relative bg-white rounded-b-[28px] px-6 sm:px-10 pt-2 pb-5 shadow-[0_14px_40px_rgba(0,0,0,0.28)] border-x border-b border-[#E5E7EB]/80 max-w-full">
-            <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#6B7280] text-center mb-3">
-              DIVANEX ENGINEERING GUARANTEES
-            </div>
-            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
-              {/* 100% Code & IP Ownership Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#111827] text-white text-[12px] font-semibold shadow-xs">
-                <ShieldCheck className="w-4 h-4 text-[#34D399]" />
-                <span>100% IP &amp; Code Ownership</span>
-                <span className="text-[10px] font-normal text-[#9CA3AF] border-l border-white/20 pl-2">
-                  Zero Lock-In
-                </span>
-              </div>
-
-              <span className="hidden sm:block w-px h-6 bg-[#E5E7EB]" />
-
-              {/* Verified Client Ratings Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#FFF5EB] border border-[#FED7AA] text-[#111827] text-[12px] font-semibold">
-                <span className="w-4 h-4 rounded-full bg-[#F97316] text-white flex items-center justify-center text-[10px] font-bold">
-                  ★
-                </span>
-                <span>4.7★ Google, Clutch &amp; Upwork</span>
-                <span className="text-[10px] font-medium text-[#9A3412] border-l border-[#FDBA74] pl-2">
-                  53 Reviews
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-
         {/* Divanex Engineering Core Showcase */}
         <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-16 sm:pb-20 text-center">
           <h2
@@ -106,22 +74,27 @@ export default function HeroContinuumSection() {
             </Link>
           </div>
 
-          {/* 3-Item Checkmark Trust Strip */}
-          <div className="flex flex-col md:flex-row items-center justify-center gap-3 md:gap-0 text-[13px] sm:text-[13.5px] text-[#CBD5E1] mb-12">
-            <div className="flex items-center gap-2 md:px-5">
+          {/* Consolidated trust strip — four distinct, non-repeated proofs */}
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] sm:text-[13.5px] text-[#CBD5E1] mb-12">
+            <span className="inline-flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-[#34D399] shrink-0" />
+              100% Source-Code &amp; IP Ownership
+            </span>
+            <span className="hidden md:inline w-px h-4 bg-white/20" />
+            <span className="inline-flex items-center gap-2">
+              <span className="text-[#FBBF24]">★</span>
+              4.7 — Google, Clutch &amp; Upwork (53 reviews)
+            </span>
+            <span className="hidden md:inline w-px h-4 bg-white/20" />
+            <span className="inline-flex items-center gap-2">
               <Check className="w-4 h-4 text-[#34D399] shrink-0" />
-              <span>Day-1 100% Source Code &amp; IP Assignment</span>
-            </div>
-            <span className="hidden md:block w-px h-4 bg-white/20" />
-            <div className="flex items-center gap-2 md:px-5">
+              50+ Projects Delivered
+            </span>
+            <span className="hidden md:inline w-px h-4 bg-white/20" />
+            <span className="inline-flex items-center gap-2">
               <Check className="w-4 h-4 text-[#34D399] shrink-0" />
-              <span>14-Day Architecture &amp; Discovery Sprints</span>
-            </div>
-            <span className="hidden md:block w-px h-4 bg-white/20" />
-            <div className="flex items-center gap-2 md:px-5">
-              <Check className="w-4 h-4 text-[#34D399] shrink-0" />
-              <span>50+ Projects Delivered • 30-Day Free Hypercare</span>
-            </div>
+              30-Day Free Hypercare
+            </span>
           </div>
 
           {/* Divanex Production Architecture Blueprint Card */}
