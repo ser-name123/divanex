@@ -711,6 +711,14 @@ export async function handleIngressEvent(request: Request) {
               <span>View Case Studies</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </Link>
+
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white border border-slate-200 hover:border-sky-500 text-slate-800 hover:text-sky-600 shadow-xs transition-all hover:scale-105"
+            >
+              <span>Explore Our Services</span>
+              <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
+            </Link>
           </div>
         </div>
 

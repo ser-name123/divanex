@@ -1,5 +1,3 @@
-"use client";
-
 const DIFFERENCE_CARDS = [
   {
     kicker: "DAY-1 RIGHTS",

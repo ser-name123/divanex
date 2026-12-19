@@ -187,6 +187,24 @@ export default function PortfolioSection({
                       }}
                     />
 
+                    {project.imageUrl && (
+                      <>
+                        <img
+                          src={project.imageUrl}
+                          alt={`${project.title} — ${project.clientSubtitle}`}
+                          loading="lazy"
+                          width={640}
+                          height={368}
+                          className="absolute inset-0 w-full h-full object-cover"
+                        />
+                        {/* Scrim so the badges and impact metric stay legible over any screenshot. */}
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-0 bg-gradient-to-t from-[#050B1E]/85 via-[#050B1E]/25 to-[#050B1E]/40"
+                        />
+                      </>
+                    )}
+
                     <div className="relative z-10 flex items-center justify-between gap-2">
                       <span className="px-2.5 py-1 rounded-full bg-white text-[#111827] text-[11px] font-semibold shadow-xs">
                         {project.category}

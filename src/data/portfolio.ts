@@ -9,6 +9,11 @@ export interface PortfolioProject {
   impactMetric: string;
   impactLabel: string;
   techStack: string[];
+  /** Optional real screenshot for the card header. A local path under /public
+   *  (e.g. "/portfolio/fynito.jpg") or an absolute URL. When absent the card
+   *  falls back to its brand gradient, so this can be filled in per project as
+   *  approved screenshots become available. */
+  imageUrl?: string;
   gradient: string;
   imagePlaceholderColor: string;
   themeColor: string;

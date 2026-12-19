@@ -1,5 +1,3 @@
-"use client";
-
 import { Building2, Bot, Layers, Stethoscope, Navigation, ShieldCheck } from "lucide-react";
 
 const OUTCOMES = [

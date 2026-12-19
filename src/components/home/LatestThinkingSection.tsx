@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { Calendar, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { BlogPost } from "@/data/blogData";
