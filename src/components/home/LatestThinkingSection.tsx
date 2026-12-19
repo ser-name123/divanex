@@ -121,13 +121,14 @@ export default function LatestThinkingSection({ posts }: { posts?: BlogPost[] })
                 <div className="mt-5 pt-4 border-t border-[#F3F4F6]">
                   <Link
                     href={`/blog/${post.slug}`}
-                    aria-label={`Read more: ${post.title}`}
                     className="inline-flex items-center gap-2 text-[13.5px] font-semibold text-[#111827] group-hover:text-[#2563EB] transition-colors"
                   >
                     <span className="w-7 h-7 rounded-full border border-[#E5E7EB] group-hover:border-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white flex items-center justify-center transition-all">
                       <ArrowRight className="w-3.5 h-3.5" />
                     </span>
-                    <span>Read More</span>
+                    <span>
+                      Read More<span className="sr-only"> — {post.title}</span>
+                    </span>
                   </Link>
                 </div>
               </div>
