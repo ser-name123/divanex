@@ -407,12 +407,26 @@ export default function BlogPostDetailClient({ post, relatedPosts }: BlogPostDet
                 <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-medium">
                   Part of the Divanex Principal Architecture pod specializing in high-concurrency cloud systems, distributed databases, HL7 integrations, and enterprise AI workflows.
                 </p>
-                <div className="pt-1">
+                <div className="pt-1 flex flex-wrap items-center gap-x-4 gap-y-1.5">
                   <Link
                     href="/contact"
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-700 hover:text-sky-900 hover:underline"
                   >
                     <span>Connect directly for architectural guidance</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                  <Link
+                    href="/services"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-sky-700 hover:underline"
+                  >
+                    <span>Explore our services</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                  <Link
+                    href="/portfolio"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-sky-700 hover:underline"
+                  >
+                    <span>See related case studies</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>

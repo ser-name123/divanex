@@ -81,8 +81,8 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   supportEmail: "business@divanextechnologies.com",
   careersEmail: "hr@divanextechnologies.com",
   securityEmail: "security@divanextechnologies.com",
-  contactPhone: "+91-6375073511",
-  whatsappNumber: "+919571618625",
+  contactPhone: "+91 63750 73511",
+  whatsappNumber: "+91 95716 18625",
   whatsappGreeting:
     "Hello Divanex! I would like to inquire about your digital & tech solutions for my business.",
   officeAddress: "Office 104, Vaishali Tower 2nd, Nursery Circle, Vaishali Nagar Jaipur 302021",

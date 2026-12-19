@@ -134,7 +134,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   logoUrl: "/brand-logo-icon.png",
   foundingYear: "2021",
   contactEmail: "business@divanextechnologies.com",
-  contactPhone: "+91-6375073511",
+  contactPhone: "+91 63750 73511",
   streetAddress: "Office 104, Vaishali Tower 2nd, Nursery Circle, Vaishali Nagar",
   addressLocality: "Jaipur",
   addressRegion: "Rajasthan",

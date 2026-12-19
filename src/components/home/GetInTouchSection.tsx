@@ -211,7 +211,7 @@ export default function GetInTouchSection() {
                         onClick={() => trackEvent("contact_call", { location: "home_get_in_touch", region: "hk" })}
                         className="block text-[13.5px] font-medium text-[#CBD5E1] hover:text-white transition-colors"
                       >
-                        Hong Kong (APAC): +852-90270926
+                        Hong Kong (APAC): +852 9027 0926
                       </a>
                     </div>
                   </div>
