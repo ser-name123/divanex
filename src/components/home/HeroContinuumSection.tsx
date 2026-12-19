@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowUpRight, Check, Sparkles, Cpu, ShieldCheck, Layers } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 export default function HeroContinuumSection() {
   return (
@@ -104,6 +105,7 @@ export default function HeroContinuumSection() {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-3.5 mb-10 max-w-[420px] sm:max-w-none mx-auto">
             <Link
               href="/contact"
+              onClick={() => trackEvent("book_consultation", { location: "hero" })}
               className="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-3 rounded-[10px] bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[14.5px] font-semibold shadow-[0_8px_24px_rgba(37,99,235,0.4)] transition-all"
             >
               <span>Book a Consultation</span>

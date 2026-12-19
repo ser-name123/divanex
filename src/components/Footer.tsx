@@ -118,6 +118,8 @@ export default function Footer() {
                 <img
                   src="/divanex-logo.png"
                   alt="Divanex Technologies"
+                  width={1400}
+                  height={286}
                   className="h-9 w-auto object-contain"
                 />
               </Link>
@@ -215,8 +217,8 @@ export default function Footer() {
 
             <div>
               <h3
-                className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#059669] mb-4"
-                style={{ color: "#059669" }}
+                className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#047857] mb-4"
+                style={{ color: "#047857" }}
               >
                 AI &amp; Solutions
               </h3>
@@ -237,8 +239,8 @@ export default function Footer() {
 
             <div>
               <h3
-                className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#EA580C] mb-4"
-                style={{ color: "#EA580C" }}
+                className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#C2410C] mb-4"
+                style={{ color: "#C2410C" }}
               >
                 Company
               </h3>
@@ -512,8 +514,9 @@ export default function Footer() {
               })}
             </div>
 
-            {/* Oversized Signature Brand Wordmark */}
-            <div className="pt-7 pb-1 text-center select-none overflow-hidden">
+            {/* Oversized Signature Brand Wordmark — decorative only, hidden from
+                assistive tech and exempt from the contrast audit by design. */}
+            <div aria-hidden="true" className="pt-7 pb-1 text-center select-none overflow-hidden">
               <div className="text-[clamp(1.15rem,4.6vw,3.5rem)] font-semibold tracking-[0.14em] sm:tracking-[0.26em] uppercase leading-none text-white/[0.12] whitespace-nowrap">
                 DIV<span className="text-[#3B82F6]/45">A</span>NEX{" "}
                 <span className="text-white/[0.08]">TECHNOLOGIES</span>
@@ -534,32 +537,32 @@ export default function Footer() {
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-            <Link href="/privacy" className="hover:text-[#2563EB] transition-colors">
+          <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1">
+            <Link href="/privacy" className="inline-flex items-center min-h-[24px] px-1.5 py-1 hover:text-[#2563EB] transition-colors">
               Privacy
             </Link>
-            <span className="text-[#D1D5DB]">•</span>
-            <Link href="/terms" className="hover:text-[#2563EB] transition-colors">
+            <span className="text-[#D1D5DB]" aria-hidden="true">•</span>
+            <Link href="/terms" className="inline-flex items-center min-h-[24px] px-1.5 py-1 hover:text-[#2563EB] transition-colors">
               Terms
             </Link>
-            <span className="text-[#D1D5DB]">•</span>
-            <Link href="/cookies" className="hover:text-[#2563EB] transition-colors">
+            <span className="text-[#D1D5DB]" aria-hidden="true">•</span>
+            <Link href="/cookies" className="inline-flex items-center min-h-[24px] px-1.5 py-1 hover:text-[#2563EB] transition-colors">
               Cookies
             </Link>
-            <span className="text-[#D1D5DB]">•</span>
-            <Link href="/nda" className="hover:text-[#2563EB] transition-colors">
+            <span className="text-[#D1D5DB]" aria-hidden="true">•</span>
+            <Link href="/nda" className="inline-flex items-center min-h-[24px] px-1.5 py-1 hover:text-[#2563EB] transition-colors">
               NDA &amp; IP
             </Link>
-            <span className="text-[#D1D5DB]">•</span>
-            <Link href="/refund-policy" className="hover:text-[#2563EB] transition-colors">
+            <span className="text-[#D1D5DB]" aria-hidden="true">•</span>
+            <Link href="/refund-policy" className="inline-flex items-center min-h-[24px] px-1.5 py-1 hover:text-[#2563EB] transition-colors">
               Refund Policy
             </Link>
-            <span className="text-[#D1D5DB]">•</span>
-            <Link href="/security" className="hover:text-[#2563EB] transition-colors">
+            <span className="text-[#D1D5DB]" aria-hidden="true">•</span>
+            <Link href="/security" className="inline-flex items-center min-h-[24px] px-1.5 py-1 hover:text-[#2563EB] transition-colors">
               Security
             </Link>
-            <span className="text-[#D1D5DB]">•</span>
-            <Link href="/sitemap.xml" className="hover:text-[#2563EB] transition-colors">
+            <span className="text-[#D1D5DB]" aria-hidden="true">•</span>
+            <Link href="/sitemap.xml" className="inline-flex items-center min-h-[24px] px-1.5 py-1 hover:text-[#2563EB] transition-colors">
               Sitemap
             </Link>
           </div>

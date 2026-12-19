@@ -6,6 +6,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import { getContent } from "@/lib/contentStore";
 import { Icon } from "@/lib/iconRegistry";
 import { formFlow, isFormKind, type FormKind } from "@/data/formSettings";
+import ConversionBeacon from "./ConversionBeacon";
 
 /**
  * Where every website form lands once its submission is stored.
@@ -50,6 +51,8 @@ export default async function ThankYouPage({ searchParams }: PageProps) {
 
   return (
     <main className="relative min-h-screen bg-slate-50 pt-28 pb-20 sm:pt-32 sm:pb-24 overflow-hidden">
+      {/* Counts the lead once the submission has actually landed here. */}
+      <ConversionBeacon formKind={kind} />
       {/* Soft wash behind the card, purely decorative. */}
       <div
         aria-hidden="true"

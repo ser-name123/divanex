@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSiteConfig } from "@/context/SiteConfigContext";
 import { mailtoHref, maskEmail, maskPhone, telHref, whatsappUrl } from "@/lib/contactLinks";
+import { trackEvent } from "@/lib/analytics";
 import {
   Send,
   MessageCircle,
@@ -137,6 +138,7 @@ export default function ContactSection() {
                 href={whatsappDirectUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent("contact_whatsapp", { location: "contact_page" })}
                 className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-md shadow-emerald-600/25 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4" />
@@ -213,6 +215,7 @@ export default function ContactSection() {
                   {phoneRevealed && (
                     <a
                       href={telHref(CONTACT_PHONE)}
+                      onClick={() => trackEvent("contact_call", { location: "contact_page" })}
                       className="text-[11px] font-mono font-bold text-cyan-700 bg-white border border-slate-200 px-2 py-1 rounded-md hover:bg-cyan-50 transition-all"
                     >
                       Call Now
@@ -223,6 +226,7 @@ export default function ContactSection() {
                 {phoneRevealed ? (
                   <a
                     href={telHref(CONTACT_PHONE)}
+                    onClick={() => trackEvent("contact_call", { location: "contact_page" })}
                     className="text-xs sm:text-sm font-bold text-slate-900 hover:text-cyan-700 block truncate"
                   >
                     {CONTACT_PHONE}

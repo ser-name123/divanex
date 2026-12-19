@@ -82,12 +82,21 @@ export default function LatestThinkingSection({ posts }: { posts?: BlogPost[] })
                 href={`/blog/${post.slug}`}
                 className="block aspect-[16/10] overflow-hidden bg-[#F3F4F6]"
               >
-                <img
-                  src={post.coverImage}
-                  alt={post.title}
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
+                {post.coverImage ? (
+                  <img
+                    src={post.coverImage}
+                    alt={post.title}
+                    loading="lazy"
+                    width={640}
+                    height={400}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                ) : (
+                  <div
+                    aria-hidden="true"
+                    className="w-full h-full bg-gradient-to-br from-[#1E3A8A] via-[#2563EB] to-[#0EA5E9]"
+                  />
+                )}
               </Link>
 
               <div className="p-6 flex flex-col flex-1 justify-between">
@@ -112,6 +121,7 @@ export default function LatestThinkingSection({ posts }: { posts?: BlogPost[] })
                 <div className="mt-5 pt-4 border-t border-[#F3F4F6]">
                   <Link
                     href={`/blog/${post.slug}`}
+                    aria-label={`Read more: ${post.title}`}
                     className="inline-flex items-center gap-2 text-[13.5px] font-semibold text-[#111827] group-hover:text-[#2563EB] transition-colors"
                   >
                     <span className="w-7 h-7 rounded-full border border-[#E5E7EB] group-hover:border-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white flex items-center justify-center transition-all">

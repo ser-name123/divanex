@@ -4,6 +4,7 @@ import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useSiteConfig } from "@/context/SiteConfigContext";
 import { mailtoHref, telHref, whatsappUrl } from "@/lib/contactLinks";
+import { trackEvent } from "@/lib/analytics";
 import {
   Mail,
   Phone,
@@ -189,12 +190,14 @@ export default function GetInTouchSection() {
                       <div className="text-[11.5px] text-[#94A3B8] font-medium">Call Us</div>
                       <a
                         href={telHref(siteConfig.contactPhone)}
+                        onClick={() => trackEvent("contact_call", { location: "home_get_in_touch", region: "in_ae_ca" })}
                         className="block text-[14.5px] font-semibold text-white hover:text-[#93C5FD] transition-colors"
                       >
                         India / UAE / Canada: {siteConfig.contactPhone}
                       </a>
                       <a
                         href="tel:+85290270926"
+                        onClick={() => trackEvent("contact_call", { location: "home_get_in_touch", region: "hk" })}
                         className="block text-[13.5px] font-medium text-[#CBD5E1] hover:text-white transition-colors"
                       >
                         Hong Kong (APAC): +852-90270926
@@ -209,6 +212,7 @@ export default function GetInTouchSection() {
                   href={waLink}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent("contact_whatsapp", { location: "home_get_in_touch" })}
                   className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#10B981]/20 hover:bg-[#10B981] border border-[#10B981]/40 text-white text-[13.5px] font-semibold transition-all"
                 >
                   <MessageCircle className="w-4 h-4" />
